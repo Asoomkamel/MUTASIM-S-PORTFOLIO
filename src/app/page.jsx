@@ -18,7 +18,7 @@ const i18n = {
     links: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
     about: {
       heading: "About",
-      text: "Top-ranked Computer & Control Engineering graduate from Sana'a University (1st in class, 4 consecutive years, 90%). I architect intelligent systems that bridge hardware and software — from custom PCB design and ESP32 real-time firmware, through ROS 2 autonomous navigation stacks, to production ML pipelines and full-stack web applications. My capstone project coordinated a fleet of 6 autonomous robots with SLAM navigation, YOLOv8 perception, and voice-driven human–robot interaction.",
+      text: "Top-ranked Computer & Control Engineering graduate from Sana'a University (1st in class, 4 consecutive years)with 90%. I architect intelligent systems that bridge hardware and software — from custom PCB design and ESP32 real-time firmware, through ROS 2 autonomous navigation stacks, to production ML pipelines and full-stack web applications. My capstone project coordinated a fleet of 6 autonomous robots with SLAM navigation, YOLOv8 perception, and voice-driven human–robot interaction.",
     },
     skills: { heading: "Skills" },
     journey: {
@@ -74,7 +74,7 @@ const i18n = {
     links: { email: "بريد", linkedin: "لينكدإن", github: "جيتهب" },
     about: {
       heading: "نبذة عني",
-      text: "خريج متميز من قسم هندسة الحاسوب والتحكم بجامعة صنعاء (الأول على الدفعة لأربع سنوات متتالية، بنسبة 90%). أصمم وأبني أنظمة ذكية تجمع بين العتاد والبرمجيات — من تصميم الدوائر الالكترونية (PCB) وبرمجة المتحكمات الدقيقة ESP32، مرورًا بأنظمة الملاحة الذاتية باستخدام ROS 2، وصولًا إلى خطوط إنتاج نماذج الذكاء الاصطناعي وتطبيقات الويب المتكاملة. مشروع تخرجي قام بتنسيق أسطول من 6 روبوتات مستقلة باستخدام ملاحة SLAM وكشف YOLOv8 والتفاعل الصوتي بين الإنسان والروبوت.",
+      text: "خريج متميز من قسم هندسة الحاسوب والتحكم بجامعة صنعاء (الأول على الدفعة لأربع سنوات متتالية) بنسبة 90%. أصمم وأبني أنظمة ذكية تجمع بين العتاد والبرمجيات — من تصميم الدوائر الالكترونية (PCB) وبرمجة المتحكمات الدقيقة ESP32، مرورًا بأنظمة الملاحة الذاتية باستخدام ROS 2، وصولًا إلى خطوط إنتاج نماذج الذكاء الاصطناعي وتطبيقات الويب المتكاملة. مشروع تخرجي قام بتنسيق أسطول من 6 روبوتات مستقلة باستخدام ملاحة SLAM وكشف YOLOv8 والتفاعل الصوتي بين الإنسان والروبوت.",
     },
     skills: { heading: "المهارات" },
     journey: {
