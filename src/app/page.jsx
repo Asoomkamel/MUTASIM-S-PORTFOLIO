@@ -1,6 +1,24 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import {
+  Bot, Cpu, Brain, Globe, Mail, Linkedin, Github,
+  Sun, Moon, Languages, Award, ArrowUpRight,
+  GraduationCap, Factory, Sparkles, CircuitBoard,
+  ChevronDown, ChevronUp, MapPin, Phone,
+  Boxes, Trophy, BarChart3, Layers
+} from "lucide-react";
+
+// ─── CATEGORY ICON MAP ───
+const CAT_ICONS = {
+  robotics: Bot,
+  ai: Brain,
+  embedded: CircuitBoard,
+  fullstack: Globe,
+};
+
+// ─── STAT ICON MAP ───
+const STAT_ICONS = [Boxes, Bot, Brain, Trophy];
 
 // ─── BILINGUAL CONTENT ───
 const i18n = {
@@ -24,12 +42,12 @@ const i18n = {
     journey: {
       heading: "Journey",
       items: [
-        { year: "2026", title: "B.Eng. Graduated — 1st in Class", desc: "Computer & Control Engineering, Sana'a University (90%)" },
-        { year: "2026", title: "MARS Capstone Completed", desc: "Multi-Agent Robotic System — Team Lead" },
-        { year: "2025", title: "Shamlan Factory Training", desc: "Siemens PLC programming on live industrial equipment" },
-        { year: "2024-25", title: "AI/ML Projects", desc: "RAG chatbots, image captioning, face recognition, credit risk models" },
-        { year: "2023-24", title: "Embedded & IoT Projects", desc: "Solar tracker, fuel filling system, robotic arm, runway lighting" },
-        { year: "2020", title: "University Started", desc: "Began B.Eng. at Sana'a University" },
+        { year: "2026", title: "B.Eng. Graduated — 1st in Class", desc: "Computer & Control Engineering, Sana'a University (90%)", icon: GraduationCap },
+        { year: "2026", title: "MARS Capstone Completed", desc: "Multi-Agent Robotic System — Team Lead", icon: Bot },
+        { year: "2025", title: "Shamlan Factory Training", desc: "Siemens PLC programming on live industrial equipment", icon: Factory },
+        { year: "2024-25", title: "AI/ML Projects", desc: "RAG chatbots, image captioning, face recognition, credit risk models", icon: Brain },
+        { year: "2023-24", title: "Embedded & IoT Projects", desc: "Solar tracker, fuel filling system, robotic arm, runway lighting", icon: CircuitBoard },
+        { year: "2020", title: "University Started", desc: "Began B.Eng. at Sana'a University", icon: Sparkles },
       ],
     },
     projects: {
@@ -80,12 +98,12 @@ const i18n = {
     journey: {
       heading: "المسيرة",
       items: [
-        { year: "٢٠٢٦", title: "تخرج بكالوريوس — الأول على الدفعة", desc: "هندسة الحاسوب والتحكم، جامعة صنعاء (٩٠٪)" },
-        { year: "٢٠٢٦", title: "إتمام مشروع التخرج MARS", desc: "نظام روبوتي متعدد الوكلاء — قائد الفريق" },
-        { year: "٢٠٢٥", title: "تدريب في مصنع شملان", desc: "برمجة PLC سيمنز على معدات صناعية حقيقية" },
-        { year: "٢٠٢٤-٢٥", title: "مشاريع الذكاء الاصطناعي", desc: "روبوتات محادثة RAG، توصيف الصور، التعرف على الوجوه، نماذج المخاطر الائتمانية" },
-        { year: "٢٠٢٣-٢٤", title: "مشاريع الأنظمة المدمجة وإنترنت الأشياء", desc: "متتبع شمسي، نظام تعبئة وقود، ذراع روبوتية، إضاءة مدرج" },
-        { year: "٢٠٢٠", title: "بدء الدراسة الجامعية", desc: "التحق ببرنامج بكالوريوس الهندسة في جامعة صنعاء" },
+        { year: "٢٠٢٦", title: "تخرج بكالوريوس — الأول على الدفعة", desc: "هندسة الحاسوب والتحكم، جامعة صنعاء (٩٠٪)", icon: GraduationCap },
+        { year: "٢٠٢٦", title: "إتمام مشروع التخرج MARS", desc: "نظام روبوتي متعدد الوكلاء — قائد الفريق", icon: Bot },
+        { year: "٢٠٢٥", title: "تدريب في مصنع شملان", desc: "برمجة PLC سيمنز على معدات صناعية حقيقية", icon: Factory },
+        { year: "٢٠٢٤-٢٥", title: "مشاريع الذكاء الاصطناعي", desc: "روبوتات محادثة RAG، توصيف الصور، التعرف على الوجوه، نماذج المخاطر الائتمانية", icon: Brain },
+        { year: "٢٠٢٣-٢٤", title: "مشاريع الأنظمة المدمجة وإنترنت الأشياء", desc: "متتبع شمسي، نظام تعبئة وقود، ذراع روبوتية، إضاءة مدرج", icon: CircuitBoard },
+        { year: "٢٠٢٠", title: "بدء الدراسة الجامعية", desc: "التحق ببرنامج بكالوريوس الهندسة في جامعة صنعاء", icon: Sparkles },
       ],
     },
     projects: {
@@ -121,17 +139,16 @@ const i18n = {
 const PROJECTS_DATA = [
   {
     catKey: "robotics",
-    icon: "\u{1F916}",
     items: [
       {
         title: { en: "MARS: Multi-Agent Robotic System", ar: "MARS: نظام روبوتي متعدد الوكلاء" },
-        tag: { en: "CAPSTONE", ar: "\u0645\u0634\u0631\u0648\u0639 \u062A\u062E\u0631\u062C" },
+        tag: { en: "CAPSTONE", ar: "مشروع تخرج" },
         desc: {
           en: "AI-driven multi-robot logistics platform for indoor environments. 3-tier architecture: PC fleet manager, RPi5 perception bridge, ESP32 real-time control. SLAM navigation, YOLOv8 perception, voice HRI (Whisper + Gemini), custom PCBs, Gazebo simulation.",
           ar: "منصة لوجستية روبوتية متعددة الوكلاء مدعومة بالذكاء الاصطناعي للبيئات الداخلية. بنية من 3 طبقات: مدير الأسطول على الحاسوب، جسر الإدراك على RPi5، تحكم فوري على ESP32. ملاحة SLAM، كشف YOLOv8، تفاعل صوتي (Whisper + Gemini)، دوائر مطبوعة مخصصة، محاكاة Gazebo."
         },
         tech: ["ROS 2", "Nav2", "YOLOv8", "Micro-ROS", "ESP32", "FreeRTOS", "Docker", "Gazebo"],
-        metrics: { en: ["6 robots", "\u00B12cm accuracy", "0 collisions", "30% faster"], ar: ["٦ روبوتات", "دقة \u00B1٢سم", "٠ تصادمات", "أسرع بـ٣٠٪"] },
+        metrics: { en: ["6 robots", "±2cm accuracy", "0 collisions", "30% faster"], ar: ["٦ روبوتات", "دقة ±٢سم", "٠ تصادمات", "أسرع بـ٣٠٪"] },
         github: "https://github.com/Asoomkamel/MARS-Multi-Agent-Robotic-System",
       },
       {
@@ -174,133 +191,29 @@ const PROJECTS_DATA = [
   },
   {
     catKey: "ai",
-    icon: "\u{1F9E0}",
     items: [
-      {
-        title: { en: "Local AI RAG Chatbot", ar: "روبوت محادثة RAG محلي" },
-        desc: {
-          en: "Privacy-first RAG pipeline with ChromaDB + Ollama (Llama 3.2, DeepSeek-R1). FastAPI backend, Streamlit UI, Docker deployment.",
-          ar: "خط أنابيب RAG يركز على الخصوصية مع ChromaDB و Ollama. واجهة FastAPI خلفية، واجهة Streamlit، نشر Docker."
-        },
-        tech: ["LangChain", "ChromaDB", "Ollama", "FastAPI", "Streamlit", "Docker"],
-        github: "https://github.com/Asoomkamel/-Local-AI-RAG-Chatbot",
-      },
-      {
-        title: { en: "AI Image Captioning", ar: "توصيف الصور بالذكاء الاصطناعي" },
-        desc: {
-          en: "CNN-RNN with attention mechanism. VGG16 + LSTM achieving BLEU-4 = 0.28 on 10K+ pairs. Flask app.",
-          ar: "CNN-RNN مع آلية الانتباه. VGG16 + LSTM بمعدل BLEU-4 = 0.28 على أكثر من 10 آلاف زوج. تطبيق Flask."
-        },
-        tech: ["PyTorch", "VGG16", "LSTM", "Flask"],
-        metrics: { en: ["BLEU-4: 0.28", "35% faster training"], ar: ["BLEU-4: 0.28", "تدريب أسرع بـ٣٥٪"] },
-        github: "https://github.com/Asoomkamel/image-captioning-project-with-pytorch-",
-      },
-      {
-        title: { en: "Face Recognition Attendance", ar: "نظام حضور بالتعرف على الوجوه" },
-        desc: {
-          en: "97.3% accuracy at 25 FPS real-time. FaceNet transfer learning, PostgreSQL + Tkinter.",
-          ar: "دقة ٩٧.٣٪ بمعدل ٢٥ إطار/ثانية. نقل تعلم FaceNet، قاعدة بيانات PostgreSQL مع واجهة Tkinter."
-        },
-        tech: ["OpenCV", "FaceNet", "PostgreSQL", "Tkinter"],
-        metrics: { en: ["97.3% accuracy", "25 FPS"], ar: ["دقة ٩٧.٣٪", "٢٥ إطار/ثانية"] },
-        github: "https://github.com/Asoomkamel/face_app",
-      },
-      {
-        title: { en: "Credit Risk Prediction", ar: "نموذج التنبؤ بالمخاطر الائتمانية" },
-        desc: {
-          en: "93% accuracy, 94% recall with SMOTE-Tomek + Optuna. Streamlit web app.",
-          ar: "دقة ٩٣٪، استدعاء ٩٤٪ مع SMOTE-Tomek + Optuna. تطبيق ويب Streamlit."
-        },
-        tech: ["Scikit-learn", "XGBoost", "Optuna", "Streamlit"],
-        metrics: { en: ["93% accuracy", "94% recall"], ar: ["دقة ٩٣٪", "استدعاء ٩٤٪"] },
-        github: "https://github.com/Asoomkamel/credit-risk-prediction-model",
-      },
-      {
-        title: { en: "Diabetes & Fire Prediction", ar: "التنبؤ بالسكري وحرائق الغابات" },
-        desc: {
-          en: "Diabetes: 92% accuracy. Forest Fire: >98% recall, <200ms inference. Flask deployment.",
-          ar: "السكري: دقة ٩٢٪. حرائق الغابات: استدعاء >٩٨٪، استدلال <٢٠٠ مللي ثانية. نشر Flask."
-        },
-        tech: ["Scikit-learn", "SVM", "XGBoost", "Flask"],
-        github: "https://github.com/Asoomkamel/forest-fire-prediction",
-      },
+      { title: { en: "Local AI RAG Chatbot", ar: "روبوت محادثة RAG محلي" }, desc: { en: "Privacy-first RAG pipeline with ChromaDB + Ollama (Llama 3.2, DeepSeek-R1). FastAPI backend, Streamlit UI, Docker deployment.", ar: "خط أنابيب RAG يركز على الخصوصية مع ChromaDB و Ollama. واجهة FastAPI خلفية، واجهة Streamlit، نشر Docker." }, tech: ["LangChain", "ChromaDB", "Ollama", "FastAPI", "Streamlit", "Docker"], github: "https://github.com/Asoomkamel/-Local-AI-RAG-Chatbot" },
+      { title: { en: "AI Image Captioning", ar: "توصيف الصور بالذكاء الاصطناعي" }, desc: { en: "CNN-RNN with attention mechanism. VGG16 + LSTM achieving BLEU-4 = 0.28 on 10K+ pairs. Flask app.", ar: "CNN-RNN مع آلية الانتباه. VGG16 + LSTM بمعدل BLEU-4 = 0.28 على أكثر من 10 آلاف زوج. تطبيق Flask." }, tech: ["PyTorch", "VGG16", "LSTM", "Flask"], metrics: { en: ["BLEU-4: 0.28", "35% faster training"], ar: ["BLEU-4: 0.28", "تدريب أسرع بـ٣٥٪"] }, github: "https://github.com/Asoomkamel/image-captioning-project-with-pytorch-" },
+      { title: { en: "Face Recognition Attendance", ar: "نظام حضور بالتعرف على الوجوه" }, desc: { en: "97.3% accuracy at 25 FPS real-time. FaceNet transfer learning, PostgreSQL + Tkinter.", ar: "دقة ٩٧.٣٪ بمعدل ٢٥ إطار/ثانية. نقل تعلم FaceNet، قاعدة بيانات PostgreSQL مع واجهة Tkinter." }, tech: ["OpenCV", "FaceNet", "PostgreSQL", "Tkinter"], metrics: { en: ["97.3% accuracy", "25 FPS"], ar: ["دقة ٩٧.٣٪", "٢٥ إطار/ثانية"] }, github: "https://github.com/Asoomkamel/face_app" },
+      { title: { en: "Credit Risk Prediction", ar: "نموذج التنبؤ بالمخاطر الائتمانية" }, desc: { en: "93% accuracy, 94% recall with SMOTE-Tomek + Optuna. Streamlit web app.", ar: "دقة ٩٣٪، استدعاء ٩٤٪ مع SMOTE-Tomek + Optuna. تطبيق ويب Streamlit." }, tech: ["Scikit-learn", "XGBoost", "Optuna", "Streamlit"], metrics: { en: ["93% accuracy", "94% recall"], ar: ["دقة ٩٣٪", "استدعاء ٩٤٪"] }, github: "https://github.com/Asoomkamel/credit-risk-prediction-model" },
+      { title: { en: "Diabetes & Fire Prediction", ar: "التنبؤ بالسكري وحرائق الغابات" }, desc: { en: "Diabetes: 92% accuracy. Forest Fire: >98% recall, <200ms inference. Flask deployment.", ar: "السكري: دقة ٩٢٪. حرائق الغابات: استدعاء >٩٨٪، استدلال <٢٠٠ مللي ثانية. نشر Flask." }, tech: ["Scikit-learn", "SVM", "XGBoost", "Flask"], github: "https://github.com/Asoomkamel/forest-fire-prediction" },
     ],
   },
   {
     catKey: "embedded",
-    icon: "\u26A1",
     items: [
-      {
-        title: { en: "Dual-Axis Solar Tracker", ar: "متتبع شمسي ثنائي المحور" },
-        desc: {
-          en: "Arduino + ESP8266 WiFi solar tracking with RemoteXY. Custom voltage regulator.",
-          ar: "تتبع شمسي بـ Arduino + ESP8266 WiFi مع RemoteXY. منظم جهد مخصص."
-        },
-        tech: ["Arduino", "ESP8266", "RemoteXY"],
-        metrics: { en: ["+25-35% energy"], ar: ["+٢٥-٣٥٪ طاقة"] },
-        github: "https://github.com/Asoomkamel/dual-axis-solar-tracker-arduino-esp8266",
-      },
-      {
-        title: { en: "Automated Fuel-Filling System", ar: "نظام تعبئة وقود آلي" },
-        desc: {
-          en: "RFID auth, PID dispensing, 4 sensors, LabVIEW + IoT interface. -60% manual oversight.",
-          ar: "مصادقة RFID، توزيع PID، ٤ مستشعرات، واجهة LabVIEW + IoT. تقليل الإشراف اليدوي بـ٦٠٪."
-        },
-        tech: ["Arduino", "LabVIEW", "RFID", "PID", "IoT"],
-        github: "https://github.com/Asoomkamel/Automated-Fuel-Filling-Machine-Unified",
-      },
-      {
-        title: { en: "Airport Runway Lighting (6-Zone)", ar: "إضاءة مدرج مطار (٦ مناطق)" },
-        desc: {
-          en: "PWM dimming with current sensing. Arduino + Siemens TIA Portal PLC + Proteus.",
-          ar: "تعتيم PWM مع استشعار التيار. Arduino + سيمنز TIA Portal PLC + Proteus."
-        },
-        tech: ["Arduino", "TIA Portal", "PLC", "Proteus"],
-        github: "https://github.com/Asoomkamel/airport-lighting-simulation-arduino-plc",
-      },
-      {
-        title: { en: "Automated Production Line", ar: "خط إنتاج آلي" },
-        desc: {
-          en: "Siemens S7-300 + Factory IO. 6-stage workflow from sorting to distribution.",
-          ar: "سيمنز S7-300 + Factory IO. سير عمل من ٦ مراحل من الفرز إلى التوزيع."
-        },
-        tech: ["Siemens S7-300", "TIA Portal", "Factory IO"],
-        github: "https://github.com/Asoomkamel/Automated-production-Line-with-Integrated-Warehouse",
-      },
-      {
-        title: { en: "8-Bit Digital Computer", ar: "حاسوب رقمي ٨ بت" },
-        desc: {
-          en: "Custom 8-bit CPU: ISA, hardwired control, Python assembler. Logisim + VHDL.",
-          ar: "وحدة معالجة ٨ بت مخصصة: مجموعة تعليمات، وحدة تحكم سلكية، مجمّع Python. Logisim + VHDL."
-        },
-        tech: ["Logisim", "VHDL", "Python"],
-        github: "https://github.com/Asoomkamel/-Digital-Computer-Design",
-      },
+      { title: { en: "Dual-Axis Solar Tracker", ar: "متتبع شمسي ثنائي المحور" }, desc: { en: "Arduino + ESP8266 WiFi solar tracking with RemoteXY. Custom voltage regulator.", ar: "تتبع شمسي بـ Arduino + ESP8266 WiFi مع RemoteXY. منظم جهد مخصص." }, tech: ["Arduino", "ESP8266", "RemoteXY"], metrics: { en: ["+25-35% energy"], ar: ["+٢٥-٣٥٪ طاقة"] }, github: "https://github.com/Asoomkamel/dual-axis-solar-tracker-arduino-esp8266" },
+      { title: { en: "Automated Fuel-Filling System", ar: "نظام تعبئة وقود آلي" }, desc: { en: "RFID auth, PID dispensing, 4 sensors, LabVIEW + IoT interface. -60% manual oversight.", ar: "مصادقة RFID، توزيع PID، ٤ مستشعرات، واجهة LabVIEW + IoT. تقليل الإشراف اليدوي بـ٦٠٪." }, tech: ["Arduino", "LabVIEW", "RFID", "PID", "IoT"], github: "https://github.com/Asoomkamel/Automated-Fuel-Filling-Machine-Unified" },
+      { title: { en: "Airport Runway Lighting (6-Zone)", ar: "إضاءة مدرج مطار (٦ مناطق)" }, desc: { en: "PWM dimming with current sensing. Arduino + Siemens TIA Portal PLC + Proteus.", ar: "تعتيم PWM مع استشعار التيار. Arduino + سيمنز TIA Portal PLC + Proteus." }, tech: ["Arduino", "TIA Portal", "PLC", "Proteus"], github: "https://github.com/Asoomkamel/airport-lighting-simulation-arduino-plc" },
+      { title: { en: "Automated Production Line", ar: "خط إنتاج آلي" }, desc: { en: "Siemens S7-300 + Factory IO. 6-stage workflow from sorting to distribution.", ar: "سيمنز S7-300 + Factory IO. سير عمل من ٦ مراحل من الفرز إلى التوزيع." }, tech: ["Siemens S7-300", "TIA Portal", "Factory IO"], github: "https://github.com/Asoomkamel/Automated-production-Line-with-Integrated-Warehouse" },
+      { title: { en: "8-Bit Digital Computer", ar: "حاسوب رقمي ٨ بت" }, desc: { en: "Custom 8-bit CPU: ISA, hardwired control, Python assembler. Logisim + VHDL.", ar: "وحدة معالجة ٨ بت مخصصة: مجموعة تعليمات، وحدة تحكم سلكية، مجمّع Python. Logisim + VHDL." }, tech: ["Logisim", "VHDL", "Python"], github: "https://github.com/Asoomkamel/-Digital-Computer-Design" },
     ],
   },
   {
     catKey: "fullstack",
-    icon: "\u{1F310}",
     items: [
-      {
-        title: { en: "Golden Purity \u2014 E-Commerce", ar: "الجودة الذهبية \u2014 متجر إلكتروني" },
-        desc: {
-          en: "Production Arabic RTL e-commerce. 9 payment gateways, Google Maps checkout, admin dashboard, automated emails.",
-          ar: "متجر إلكتروني عربي RTL جاهز للإنتاج. ٩ بوابات دفع، دفع عبر خرائط جوجل، لوحة تحكم إدارية، إشعارات بريد إلكتروني آلية."
-        },
-        tech: ["Next.js 15", "TypeScript", "Supabase", "Tailwind CSS", "Vercel"],
-        metrics: { en: ["9 payment methods", "Full admin"], ar: ["٩ طرق دفع", "لوحة إدارة كاملة"] },
-        github: "https://github.com/Asoomkamel/golden-purity",
-      },
-      {
-        title: { en: "Hospital Management System", ar: "نظام إدارة المستشفيات" },
-        desc: {
-          en: "Java hospital system with linked list data structures for doctor/patient/appointment management.",
-          ar: "نظام مستشفى بـ Java مع هياكل بيانات القوائم المرتبطة لإدارة الأطباء والمرضى والمواعيد."
-        },
-        tech: ["Java", "DSA", "Linked Lists"],
-        github: "https://github.com/Asoomkamel/Hospital-management-system-with-Java-Data-structure-and-Algorithm-main",
-      },
+      { title: { en: "Golden Purity — E-Commerce", ar: "الجودة الذهبية — متجر إلكتروني" }, desc: { en: "Production Arabic RTL e-commerce. 9 payment gateways, Google Maps checkout, admin dashboard, automated emails.", ar: "متجر إلكتروني عربي RTL جاهز للإنتاج. ٩ بوابات دفع، دفع عبر خرائط جوجل، لوحة تحكم إدارية، إشعارات بريد إلكتروني آلية." }, tech: ["Next.js 15", "TypeScript", "Supabase", "Tailwind CSS", "Vercel"], metrics: { en: ["9 payment methods", "Full admin"], ar: ["٩ طرق دفع", "لوحة إدارة كاملة"] }, github: "https://github.com/Asoomkamel/golden-purity" },
+      { title: { en: "Hospital Management System", ar: "نظام إدارة المستشفيات" }, desc: { en: "Java hospital system with linked list data structures for doctor/patient/appointment management.", ar: "نظام مستشفى بـ Java مع هياكل بيانات القوائم المرتبطة لإدارة الأطباء والمرضى والمواعيد." }, tech: ["Java", "DSA", "Linked Lists"], github: "https://github.com/Asoomkamel/Hospital-management-system-with-Java-Data-structure-and-Algorithm-main" },
     ],
   },
 ];
@@ -363,9 +276,12 @@ function ProjectCard({ project, lang, viewText, index }) {
           padding: "2px 8px", borderRadius: 4, letterSpacing: lang === "ar" ? 0 : 1,
         }}>{t(project.tag)}</span>
       )}
-      <h4 style={{ margin: "0 0 6px", fontSize: 15, fontWeight: 700, color: "var(--text)", paddingRight: project.tag && lang === "en" ? 80 : 0, paddingLeft: project.tag && lang === "ar" ? 80 : 0 }}>
-        {t(project.title)}
-      </h4>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+        <h4 style={{ margin: 0, fontSize: 15, fontWeight: 700, color: "var(--text)", paddingRight: project.tag && lang === "en" ? 80 : 0, paddingLeft: project.tag && lang === "ar" ? 80 : 0 }}>
+          {t(project.title)}
+        </h4>
+        {open ? <ChevronUp size={14} style={{ color: "var(--muted)", flexShrink: 0 }} /> : <ChevronDown size={14} style={{ color: "var(--muted)", flexShrink: 0 }} />}
+      </div>
       <p style={{ margin: "0 0 10px", fontSize: 13, lineHeight: 1.6, color: "var(--muted)" }}>
         {t(project.desc)}
       </p>
@@ -384,9 +300,12 @@ function ProjectCard({ project, lang, viewText, index }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 10 }}>
               {metrics.map((m, i) => (
                 <span key={i} style={{
+                  display: "inline-flex", alignItems: "center", gap: 4,
                   fontSize: 12, fontWeight: 700, color: "var(--accent2)",
                   background: "var(--metric-bg)", padding: "3px 10px", borderRadius: 6,
-                }}>{m}</span>
+                }}>
+                  <BarChart3 size={12} strokeWidth={2} /> {m}
+                </span>
               ))}
             </div>
           )}
@@ -396,8 +315,7 @@ function ProjectCard({ project, lang, viewText, index }) {
             textDecoration: "none", padding: "6px 14px", borderRadius: 8,
             background: "var(--tag-bg)", border: "1px solid var(--tag-border)",
           }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            {viewText}
+            <Github size={15} strokeWidth={1.8} /> {viewText}
           </a>
         </div>
       )}
@@ -458,14 +376,17 @@ export default function Portfolio() {
           transition: "all 0.3s", boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
           fontFamily: lang === "en" ? "'Noto Kufi Arabic', sans-serif" : "'Sora', sans-serif",
         }}>
-          {t.toggleLabel}
+          <Languages size={15} strokeWidth={1.8} /> {t.toggleLabel}
         </button>
         <button onClick={() => setTheme(dark ? "light" : "dark")} style={{
           width: 36, height: 36, borderRadius: "50%", border: "1px solid var(--border)",
-          background: "var(--card)", cursor: "pointer", fontSize: 16,
+          background: "var(--card)", cursor: "pointer",
           display: "flex", alignItems: "center", justifyContent: "center",
           transition: "all 0.3s", boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-        }}>{dark ? "\u2600\uFE0F" : "\uD83C\uDF19"}</button>
+          color: "var(--accent)",
+        }}>
+          {dark ? <Sun size={16} strokeWidth={1.8} /> : <Moon size={16} strokeWidth={1.8} />}
+        </button>
       </div>
 
       {/* HERO */}
@@ -474,9 +395,12 @@ export default function Portfolio() {
           width: 80, height: 80, borderRadius: "50%", margin: "0 auto 20px",
           background: "linear-gradient(135deg, var(--accent), var(--accent2))",
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: 36, animation: "float 3s ease-in-out infinite",
+          animation: "float 3s ease-in-out infinite",
           boxShadow: `0 8px 30px ${dark ? "rgba(108,140,255,0.3)" : "rgba(46,91,255,0.2)"}`,
-        }}>{"\uD83E\uDD16"}</div>
+          color: "#fff",
+        }}>
+          <Cpu size={36} strokeWidth={1.5} />
+        </div>
         <h1 style={{
           fontSize: 32, fontWeight: 800, letterSpacing: lang === "ar" ? 0 : -1,
           animation: "fadeUp 0.6s ease",
@@ -488,16 +412,18 @@ export default function Portfolio() {
         <p style={{ fontSize: 12, color: "var(--accent)", marginTop: 10, fontWeight: 600, animation: "fadeUp 0.6s ease 0.25s both" }}>{t.hero.cta}</p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 24, animation: "fadeUp 0.6s ease 0.3s both", flexWrap: "wrap" }}>
           {[
-            { icon: "\uD83D\uDCE7", label: t.links.email, href: "mailto:mutasimalkamil@gmail.com" },
-            { icon: "\uD83D\uDCBC", label: t.links.linkedin, href: "https://linkedin.com/in/mutasim-al-kamil" },
-            { icon: "\uD83D\uDC19", label: t.links.github, href: "https://github.com/Asoomkamel" },
+            { icon: Mail, label: t.links.email, href: "mailto:mutasimalkamil@gmail.com" },
+            { icon: Linkedin, label: t.links.linkedin, href: "https://linkedin.com/in/mutasim-al-kamil" },
+            { icon: Github, label: t.links.github, href: "https://github.com/Asoomkamel" },
           ].map((link, i) => (
             <a key={i} href={link.href} target="_blank" rel="noopener noreferrer" style={{
               display: "inline-flex", alignItems: "center", gap: 6,
               padding: "8px 18px", borderRadius: 10, fontSize: 13, fontWeight: 600,
               background: "var(--card)", border: "1px solid var(--border)",
               color: "var(--text)", textDecoration: "none", transition: "all 0.2s",
-            }}>{link.icon} {link.label}</a>
+            }}>
+              <link.icon size={15} strokeWidth={1.8} /> {link.label}
+            </a>
           ))}
         </div>
       </div>
@@ -519,20 +445,28 @@ export default function Portfolio() {
       {/* JOURNEY */}
       <div style={{ maxWidth: 780, margin: "0 auto", padding: "30px 24px" }}>
         <h2 style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: lang === "ar" ? 1 : 3, color: "var(--accent)", fontWeight: 700, marginBottom: 20 }}>{t.journey.heading}</h2>
-        <div style={{ position: "relative", paddingLeft: lang === "ar" ? 0 : 28, paddingRight: lang === "ar" ? 28 : 0 }}>
-          <div style={{ position: "absolute", [lang === "ar" ? "right" : "left"]: 7, top: 4, bottom: 4, width: 2, background: "var(--border)" }} />
-          {t.journey.items.map((item, i) => (
-            <div key={i} style={{ marginBottom: 20, position: "relative", animation: `slideIn 0.5s ease ${i * 0.1}s both` }}>
-              <div style={{
-                position: "absolute", [lang === "ar" ? "right" : "left"]: -24, top: 4, width: 12, height: 12,
-                borderRadius: "50%", border: "2px solid var(--accent)",
-                background: i === 0 ? "var(--accent)" : "var(--bg)",
-              }} />
-              <span style={{ fontSize: 11, fontWeight: 700, color: "var(--accent)", letterSpacing: 1 }}>{item.year}</span>
-              <h4 style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", margin: "2px 0" }}>{item.title}</h4>
-              <p style={{ fontSize: 13, color: "var(--muted)" }}>{item.desc}</p>
-            </div>
-          ))}
+        <div style={{ position: "relative", paddingLeft: lang === "ar" ? 0 : 36, paddingRight: lang === "ar" ? 36 : 0 }}>
+          <div style={{ position: "absolute", [lang === "ar" ? "right" : "left"]: 11, top: 4, bottom: 4, width: 2, background: "var(--border)" }} />
+          {t.journey.items.map((item, i) => {
+            const JourneyIcon = item.icon;
+            return (
+              <div key={i} style={{ marginBottom: 22, position: "relative", animation: `slideIn 0.5s ease ${i * 0.1}s both` }}>
+                <div style={{
+                  position: "absolute", [lang === "ar" ? "right" : "left"]: -32, top: 2,
+                  width: 24, height: 24, borderRadius: "50%",
+                  border: "2px solid var(--accent)",
+                  background: i === 0 ? "var(--accent)" : "var(--bg)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  color: i === 0 ? "#fff" : "var(--accent)",
+                }}>
+                  <JourneyIcon size={12} strokeWidth={2} />
+                </div>
+                <span style={{ fontSize: 11, fontWeight: 700, color: "var(--accent)", letterSpacing: 1 }}>{item.year}</span>
+                <h4 style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", margin: "2px 0" }}>{item.title}</h4>
+                <p style={{ fontSize: 13, color: "var(--muted)" }}>{item.desc}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -540,28 +474,39 @@ export default function Portfolio() {
       <div style={{ maxWidth: 780, margin: "0 auto", padding: "30px 24px 20px" }}>
         <h2 style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: lang === "ar" ? 1 : 3, color: "var(--accent)", fontWeight: 700, marginBottom: 16 }}>{t.projects.heading}</h2>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
-          {[{ label: t.projects.filterAll, value: "all" }, ...PROJECTS_DATA.map(c => ({ label: c.icon + " " + t.categories[c.catKey], value: c.catKey }))].map(f => (
-            <button key={f.value} onClick={() => setActiveCategory(f.value)} style={{
-              padding: "6px 16px", borderRadius: 20, border: "1px solid var(--border)",
-              background: activeCategory === f.value ? "var(--accent)" : "var(--card)",
-              color: activeCategory === f.value ? "#fff" : "var(--muted)",
-              fontSize: 12, fontWeight: 600, cursor: "pointer", transition: "all 0.2s",
-              fontFamily: "inherit",
-            }}>{f.label}</button>
-          ))}
+          {[
+            { label: t.projects.filterAll, value: "all", icon: Layers },
+            ...PROJECTS_DATA.map(c => ({ label: t.categories[c.catKey], value: c.catKey, icon: CAT_ICONS[c.catKey] }))
+          ].map(f => {
+            const FilterIcon = f.icon;
+            return (
+              <button key={f.value} onClick={() => setActiveCategory(f.value)} style={{
+                padding: "6px 16px", borderRadius: 20, border: "1px solid var(--border)",
+                background: activeCategory === f.value ? "var(--accent)" : "var(--card)",
+                color: activeCategory === f.value ? "#fff" : "var(--muted)",
+                fontSize: 12, fontWeight: 600, cursor: "pointer", transition: "all 0.2s",
+                fontFamily: "inherit", display: "inline-flex", alignItems: "center", gap: 5,
+              }}>
+                <FilterIcon size={13} strokeWidth={1.8} /> {f.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {filteredProjects.map((cat, ci) => (
-        <div key={ci} style={{ maxWidth: 780, margin: "0 auto", padding: "0 24px 30px" }}>
-          <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}>
-            {cat.icon} {t.categories[cat.catKey]}
-          </h3>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
-            {cat.items.map((p, pi) => <ProjectCard key={pi} project={p} lang={lang} viewText={t.projects.viewGithub} index={pi} />)}
+      {filteredProjects.map((cat, ci) => {
+        const CatIcon = CAT_ICONS[cat.catKey];
+        return (
+          <div key={ci} style={{ maxWidth: 780, margin: "0 auto", padding: "0 24px 30px" }}>
+            <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", marginBottom: 14, display: "flex", alignItems: "center", gap: 8 }}>
+              <CatIcon size={20} strokeWidth={1.8} style={{ color: "var(--accent)" }} /> {t.categories[cat.catKey]}
+            </h3>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+              {cat.items.map((p, pi) => <ProjectCard key={pi} project={p} lang={lang} viewText={t.projects.viewGithub} index={pi} />)}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
 
       {/* STATS */}
       <div style={{ maxWidth: 780, margin: "20px auto", padding: "30px 24px", display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 16 }}>
@@ -570,19 +515,23 @@ export default function Portfolio() {
           { num: "6", label: t.stats.robots },
           { num: "10+", label: t.stats.models },
           { num: lang === "ar" ? "\u0661" : "1st", label: t.stats.rank },
-        ].map((s, i) => (
-          <div key={i} style={{
-            background: "var(--card)", border: "1px solid var(--border)",
-            borderRadius: 12, padding: 20, textAlign: "center", animation: `fadeUp 0.5s ease ${i * 0.1}s both`,
-          }}>
-            <div style={{
-              fontSize: 28, fontWeight: 800,
-              background: "linear-gradient(135deg, var(--accent), var(--accent2))",
-              WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-            }}>{s.num}</div>
-            <div style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, marginTop: 4, textTransform: lang === "ar" ? "none" : "uppercase", letterSpacing: lang === "ar" ? 0 : 1 }}>{s.label}</div>
-          </div>
-        ))}
+        ].map((s, i) => {
+          const StatIcon = STAT_ICONS[i];
+          return (
+            <div key={i} style={{
+              background: "var(--card)", border: "1px solid var(--border)",
+              borderRadius: 12, padding: 20, textAlign: "center", animation: `fadeUp 0.5s ease ${i * 0.1}s both`,
+            }}>
+              <StatIcon size={20} strokeWidth={1.8} style={{ color: "var(--accent)", margin: "0 auto 8px", display: "block" }} />
+              <div style={{
+                fontSize: 28, fontWeight: 800,
+                background: "linear-gradient(135deg, var(--accent), var(--accent2))",
+                WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
+              }}>{s.num}</div>
+              <div style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, marginTop: 4, textTransform: lang === "ar" ? "none" : "uppercase", letterSpacing: lang === "ar" ? 0 : 1 }}>{s.label}</div>
+            </div>
+          );
+        })}
       </div>
 
       {/* CERTS */}
@@ -595,7 +544,7 @@ export default function Portfolio() {
               background: "var(--card)", border: "1px solid var(--border)",
               color: "var(--muted)", display: "flex", alignItems: "center", gap: 8,
             }}>
-              <span style={{ color: "var(--accent)", fontSize: 15 }}>{"\u2726"}</span> {c}
+              <Award size={15} strokeWidth={1.8} style={{ color: "var(--accent)", flexShrink: 0 }} /> {c}
             </div>
           ))}
         </div>
@@ -604,11 +553,29 @@ export default function Portfolio() {
       {/* FOOTER */}
       <div style={{ textAlign: "center", padding: "40px 24px 30px", borderTop: "1px solid var(--border)", marginTop: 40 }}>
         <p style={{ fontSize: 13, color: "var(--muted)" }}>{t.footer.open}</p>
-        <p style={{ fontSize: 12, color: "var(--muted)", marginTop: 8, opacity: 0.6 }}>{t.footer.location}</p>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 8, opacity: 0.6, flexWrap: "wrap" }}>
+          <MapPin size={12} style={{ color: "var(--muted)" }} />
+          <span style={{ fontSize: 12, color: "var(--muted)" }}>{lang === "ar" ? "صنعاء، اليمن" : "Sana'a, Yemen"}</span>
+          <span style={{ fontSize: 12, color: "var(--muted)" }}>·</span>
+          <Mail size={12} style={{ color: "var(--muted)" }} />
+          <span style={{ fontSize: 12, color: "var(--muted)" }}>mutasimalkamil@gmail.com</span>
+          <span style={{ fontSize: 12, color: "var(--muted)" }}>·</span>
+          <Phone size={12} style={{ color: "var(--muted)" }} />
+          <span style={{ fontSize: 12, color: "var(--muted)" }}>+967-776-725-574</span>
+        </div>
         <div style={{ display: "flex", gap: 16, justifyContent: "center", marginTop: 16 }}>
-          <a href="https://github.com/Asoomkamel" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--accent)", textDecoration: "none", fontWeight: 600 }}>GitHub {"\u2197"}</a>
-          <a href="https://linkedin.com/in/mutasim-al-kamil" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--accent)", textDecoration: "none", fontWeight: 600 }}>LinkedIn {"\u2197"}</a>
-          <a href="mailto:mutasimalkamil@gmail.com" style={{ fontSize: 13, color: "var(--accent)", textDecoration: "none", fontWeight: 600 }}>{lang === "ar" ? "بريد" : "Email"} {"\u2197"}</a>
+          {[
+            { icon: Github, label: "GitHub", href: "https://github.com/Asoomkamel" },
+            { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/mutasim-al-kamil" },
+            { icon: Mail, label: lang === "ar" ? "بريد" : "Email", href: "mailto:mutasimalkamil@gmail.com" },
+          ].map((link, i) => (
+            <a key={i} href={link.href} target="_blank" rel="noopener noreferrer" style={{
+              display: "inline-flex", alignItems: "center", gap: 5,
+              fontSize: 13, color: "var(--accent)", textDecoration: "none", fontWeight: 600,
+            }}>
+              <link.icon size={14} strokeWidth={1.8} /> {link.label} <ArrowUpRight size={12} strokeWidth={2} />
+            </a>
+          ))}
         </div>
       </div>
     </div>
