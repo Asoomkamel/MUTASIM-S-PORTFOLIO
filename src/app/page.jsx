@@ -738,8 +738,8 @@ export default function Portfolio() {
         }
 
         .hero-avatar {
-          width: 120px;
-          height: 120px;
+          width: 160px;
+          height: 160px;
           border-radius: 50%;
           margin: 0 auto 20px;
           background: linear-gradient(135deg, var(--accent), var(--accent2));
