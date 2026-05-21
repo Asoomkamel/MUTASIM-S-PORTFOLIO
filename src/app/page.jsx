@@ -738,8 +738,8 @@ export default function Portfolio() {
         }
 
         .hero-avatar {
-          width: 80px;
-          height: 80px;
+          width: 120px;
+          height: 120px;
           border-radius: 50%;
           margin: 0 auto 20px;
           background: linear-gradient(135deg, var(--accent), var(--accent2));
@@ -749,6 +749,8 @@ export default function Portfolio() {
           color: #fff;
           animation: float 3s ease-in-out infinite;
           box-shadow: 0 8px 30px rgba(108,140,255,0.25);
+          overflow: hidden;
+          border: 3px solid var(--accent);
         }
 
         .hero-title {
@@ -1425,7 +1427,16 @@ export default function Portfolio() {
 
       <header className="hero">
         <div className="hero-avatar" aria-hidden="true">
-          <Cpu size={36} strokeWidth={1.5} />
+          <img 
+            src="/profile.jpg" 
+            alt={t.hero.name} 
+            style={{ 
+              width: '100%', 
+              height: '100%', 
+              borderRadius: '50%', 
+              objectFit: 'cover' 
+            }} 
+          />
         </div>
         <h1 className="hero-title">{t.hero.name}</h1>
         <p className="hero-role">{t.hero.title}</p>
