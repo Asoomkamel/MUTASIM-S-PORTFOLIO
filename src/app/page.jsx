@@ -77,6 +77,7 @@ const i18n = {
       skills: "Skills",
       journey: "Journey",
       projects: "Projects",
+      pubs: "Publications",
       certs: "Certifications",
       contact: "Contact",
     },
@@ -161,6 +162,15 @@ const i18n = {
         "Deep Learning with PyTorch",
       ],
     },
+    pubs: {
+      heading: "Publications",
+      items: [
+        {
+          title: "MARS: A Three-Tier ROS 2 Multi-Robot Service System with YOLO-RGB-D Semantic Navigation and Dual ESP32 Embedded Control",
+          status: "Manuscript completed; submission to peer-reviewed venue in progress.",
+        },
+      ],
+    },
     footer: {
       open: "Open to remote & international opportunities",
       location: "Sana'a, Yemen",
@@ -175,6 +185,7 @@ const i18n = {
       skills: "المهارات",
       journey: "المسيرة",
       projects: "المشاريع",
+      pubs: "المنشورات",
       certs: "الشهادات",
       contact: "تواصل",
     },
@@ -257,6 +268,15 @@ const i18n = {
         "أنظمة الطاقة الشمسية والخلايا الكهروضوئية",
         "برمجة PLC سيمنز TIA Portal",
         "التعلم العميق مع PyTorch",
+      ],
+    },
+    pubs: {
+      heading: "المنشورات",
+      items: [
+        {
+          title: "MARS: نظام خدمة روبوتي متعدد ROS 2 ثلاثي الطبقات مع ملاحة دلالية YOLO-RGB-D وتحكم مدمج مزدوج ESP32",
+          status: "اكتملت المخطوطة؛ جاري التقديم للمجلات العلمية المحكمة.",
+        },
       ],
     },
     footer: {
@@ -618,6 +638,7 @@ export default function Portfolio() {
     { href: "#skills", label: t.nav.skills },
     { href: "#journey", label: t.nav.journey },
     { href: "#projects", label: t.nav.projects },
+    { href: "#pubs", label: t.nav.pubs },
     { href: "#certs", label: t.nav.certs },
     { href: "#contact", label: t.nav.contact },
   ];
@@ -899,6 +920,7 @@ export default function Portfolio() {
 
         .skills-grid,
         .project-grid,
+        .pubs-grid,
         .cert-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1227,6 +1249,7 @@ export default function Portfolio() {
           letter-spacing: 0;
         }
 
+        .pub-card,
         .cert-card {
           padding: 11px 14px;
           border-radius: 10px;
@@ -1238,6 +1261,18 @@ export default function Portfolio() {
           align-items: center;
           gap: 9px;
           line-height: 1.55;
+        }
+
+        .pub-card {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 4px;
+        }
+
+        .pub-status {
+          font-size: 11px;
+          opacity: 0.8;
+          font-style: italic;
         }
 
         .cert-card svg {
@@ -1337,6 +1372,7 @@ export default function Portfolio() {
 
           .skills-grid,
           .project-grid,
+          .pubs-grid,
           .cert-grid {
             grid-template-columns: 1fr;
           }
@@ -1571,6 +1607,21 @@ export default function Portfolio() {
             </article>
           );
         })}
+      </section>
+
+      <section id="pubs" className="section">
+        <h2 className="section-heading">{t.pubs.heading}</h2>
+        <div className="pubs-grid">
+          {t.pubs.items.map((pub) => (
+            <div className="pub-card" key={pub.title}>
+              <div style={{ display: 'flex', gap: '9px', alignItems: 'center' }}>
+                <Award size={15} strokeWidth={1.8} aria-hidden="true" />
+                <span style={{ fontWeight: 700, color: 'var(--text)' }}>{pub.title}</span>
+              </div>
+              <p className="pub-status">{pub.status}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section id="certs" className="section">
