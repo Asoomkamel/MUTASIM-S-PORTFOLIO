@@ -76,11 +76,12 @@ const projects = [
 ];
 
 const githubProjects = [
-  { repo: "MARS-Multi-Agent-Robotic-System", title: "MARS — Multi-Agent Robotic System", category: "Robotics & AI", tech: "ROS 2 · Nav2 · YOLOv8 · ESP32", description: "Multi-robot logistics platform with AI perception and real-time control." },
-  { repo: "golden-purity", title: "Golden Purity — Arabic E-commerce", category: "Full-stack Commerce", tech: "Next.js · Supabase · TypeScript", description: "Arabic RTL commerce experience for water purification products." },
+  { repo: "MARS-Multi-Agent-Robotic-System", image: "/mars-robot-real.png", title: "MARS — Multi-Agent Robotic System", category: "Robotics & AI", tech: "ROS 2 · Nav2 · YOLOv8 · ESP32", description: "Multi-robot logistics platform with AI perception and real-time control." },
+  { repo: "golden-purity", image: "/golden-purity-real.png", title: "Golden Purity — Arabic E-commerce", category: "Full-stack Commerce", tech: "Next.js · Supabase · TypeScript", description: "Arabic RTL commerce experience for water purification products." },
   { repo: "Local-AI-RAG-Chatbot", title: "Local AI RAG Chatbot", category: "AI & Data", tech: "Python · FastAPI · ChromaDB · Ollama", description: "Private document Q&A system with local inference and semantic retrieval." },
-  { repo: "ESP32-microROS-Mobile-Robot", title: "ESP32 micro-ROS Mobile Robot", category: "Embedded Robotics", tech: "ESP32 · micro-ROS · FreeRTOS · C++", description: "Differential-drive robot with encoder odometry and RFID integration." },
-  { repo: "Automated-Fuel-Filling-Machine-Unified", title: "Automated Fuel Filling Machine", category: "Industrial Automation", tech: "Arduino · LabVIEW · RFID · PID · IoT", description: "IoT-integrated fuel dispensing system with smart monitoring." },
+  { repo: "ESP32-microROS-Mobile-Robot", image: "/mars-robot-real.png", title: "ESP32 micro-ROS Mobile Robot", category: "Embedded Robotics", tech: "ESP32 · micro-ROS · FreeRTOS · C++", description: "Differential-drive robot with encoder odometry and RFID integration." },
+  { repo: "Automated-Fuel-Filling-Machine-Unified", image: "/fuel-machine-real.jpg", title: "Automated Fuel Filling Machine", category: "Industrial Automation", tech: "Arduino · LabVIEW · RFID · PID · IoT", description: "IoT-integrated fuel dispensing system with smart monitoring." },
+  { repo: "Robotic-Arm-with-Smartphone-Control", image: "/robotic-arm-design.png", title: "Robotic Arm with Smartphone Control", category: "Robotics & Embedded", tech: "Arduino · Servo Motors · Bluetooth · CAD", description: "A multi-joint robotic arm designed for smartphone-controlled movement." },
   { repo: "dual-axis-solar-tracker-arduino-esp8266", title: "Dual-Axis Solar Tracker", category: "Embedded Systems", tech: "Arduino · ESP8266 · RemoteXY", description: "Wi-Fi connected solar tracking prototype with remote monitoring." },
   { repo: "airport-lighting-simulation-arduino-plc", title: "Airport Runway Lighting", category: "Control Systems", tech: "Arduino · Siemens PLC · TIA Portal", description: "Six-zone runway lighting simulation with PWM dimming and sensing." },
   { repo: "Hospital-management-system-with-Java-Data-structure-and-Algorithm-main", title: "Hospital Management System", category: "Software Engineering", tech: "Java · Data Structures · Algorithms", description: "Desktop hospital workflow system for doctors, patients, and appointments." },
@@ -163,7 +164,7 @@ export default function Home() {
       <section className="github-section section-pad" id="github-projects">
         <div className="section-heading"><div><SectionLabel index="02">GitHub projects</SectionLabel><h2>More things I’ve <em>built</em>.</h2></div><p>Browse the public repositories behind my work. Click any project to open its GitHub repository.</p></div>
         <div className="github-projects-grid">{githubProjects.map((project) => <a className="github-project-card" key={project.repo} href={`https://github.com/Asoomkamel/${project.repo}`} target="_blank" rel="noreferrer">
-          <div className="github-project-image"><img src={`https://opengraph.githubassets.com/1/Asoomkamel/${project.repo}`} alt={`${project.title} GitHub repository preview`} /><span className="github-project-open"><GithubIcon size={16} /> Open repository <ArrowUpRight size={15} /></span></div>
+          <div className="github-project-image"><img src={project.image || `https://opengraph.githubassets.com/1/Asoomkamel/${project.repo}`} alt={`${project.title} project image`} /><span className="github-project-open"><GithubIcon size={16} /> Open repository <ArrowUpRight size={15} /></span></div>
           <div className="github-project-body"><span className="github-project-category">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><span className="github-project-tech">{project.tech}</span></div>
         </a>)}</div>
       </section>
