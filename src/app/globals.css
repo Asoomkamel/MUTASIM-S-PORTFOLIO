@@ -215,3 +215,24 @@ body { font-size: 16px; }
 .site-footer { font-size:10px; line-height:1.5; }
 @media (max-width:900px) { .hero { padding-top:105px; } .hero-visual { min-height:300px; } .section-heading { gap:24px; } }
 @media (max-width:680px) { .site-nav { position:sticky; } .hero { padding:82px 22px 66px; } .hero h1 { max-width:340px; font-size:clamp(39px,11vw,54px); } .hero-lede { font-size:17px; line-height:1.6; } .hero-visual { min-height:245px; margin-top:10px; } .hero-index { margin-top:24px; } .section-pad { padding-top:74px; padding-bottom:74px; } .section-pad:before { top:22px; } .section-heading { display:block; margin-bottom:30px; } .section-heading > p { max-width:100%; margin-top:18px; font-size:15px; } .proof-strip { grid-template-columns:1fr 1fr; gap:20px; } .proof-intro { grid-column:span 2; display:block; } .proof-intro p { margin-top:11px; } .metric { padding-left:13px; } .projects-grid { grid-template-columns:1fr; gap:40px; } .project-featured { grid-column:auto; display:block; } .project-featured .project-image { min-height:250px; } .project-meta { display:block; } .project-meta span { display:block; } .project-meta span:last-child { text-align:left; margin-top:5px; } .project-card p { font-size:14px; } .skill-row { min-height:94px; } .skill-row p { font-size:11px; } .timeline-item { grid-template-columns:70px 24px 1fr; } .timeline-item h3 { font-size:16px; } .timeline-item p { font-size:14px; } .contact-section { min-height:0; padding-top:75px; padding-bottom:75px; } .contact-details { width:100%; } }
+
+/* GitHub project gallery: readable repository cards with image-first navigation. */
+.github-section { background:#0f1427; color:#f0eff8; }
+.github-section:after { content:''; position:absolute; top:0; bottom:0; left:calc(clamp(24px,8vw,140px) + 112px); width:1px; background:rgba(203,205,238,.14); pointer-events:none; }
+.github-projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; position:relative; z-index:1; }
+.github-project-card { display:block; overflow:hidden; background:#0a0d1b; border:1px solid rgba(203,205,238,.16); transition:transform .22s var(--ease), border-color .22s ease, background .22s ease; }
+.github-project-card:hover { transform:translateY(-5px); border-color:rgba(141,124,255,.8); background:#10152a; }
+.github-project-card:focus-visible { outline:2px solid #b9b0ff; outline-offset:5px; }
+.github-project-image { aspect-ratio:16/9; position:relative; overflow:hidden; background:#080b16; }
+.github-project-image:after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 36%,rgba(6,8,17,.9)); pointer-events:none; }
+.github-project-image img { width:100%; height:100%; object-fit:cover; display:block; opacity:.86; transition:transform .35s var(--ease),opacity .25s ease; }
+.github-project-card:hover .github-project-image img { transform:scale(1.04); opacity:1; }
+.github-project-open { position:absolute; left:14px; bottom:12px; z-index:2; display:flex; align-items:center; gap:7px; color:#fff; font:10px 'IBM Plex Mono'; text-transform:uppercase; letter-spacing:.06em; }
+.github-project-open svg:first-child { color:#b9b0ff; }
+.github-project-body { padding:18px 18px 20px; }
+.github-project-category { color:#b9b0ff; font:10px 'IBM Plex Mono'; letter-spacing:.09em; text-transform:uppercase; }
+.github-project-body h3 { margin:9px 0 7px; color:#f5f3ff; font:600 20px/1.15 'Space Grotesk'; letter-spacing:-.035em; }
+.github-project-body p { min-height:48px; margin:0 0 15px; color:#b4b5c8; font-size:14px; line-height:1.55; }
+.github-project-tech { display:block; padding-top:12px; border-top:1px solid rgba(203,205,238,.13); color:#9295b1; font:10px/1.55 'IBM Plex Mono'; }
+@media (max-width:1000px) { .github-projects-grid { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:680px) { .github-section:after { display:none; } .github-projects-grid { grid-template-columns:1fr; gap:18px; } .github-project-body { padding:16px; } .github-project-body h3 { font-size:19px; } .github-project-body p { min-height:0; font-size:14px; } }
