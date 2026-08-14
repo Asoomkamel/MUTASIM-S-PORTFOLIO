@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 
+
 function GithubIcon({ size = 16, ...props }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.92 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" /></svg>; }
 function LinkedinIcon({ size = 16, ...props }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.024-3.037-1.85-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.353V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.604 0 4.267 2.371 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM7.114 20.452H3.557V9h3.557v11.452z" /></svg>; }
 
@@ -119,9 +120,9 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="hero-copy">
           <div className="hero-profile"><img src="/profile.jpg" alt="Mutasim Makin" /><span>MM / 01</span></div><div className="eyebrow"><span className="pulse-dot" /> AVAILABLE FOR SELECTED ROLES / 2026</div>
-          <h1>I build the layer where <em>intelligent systems</em> become useful.</h1>
-          <p className="hero-lede">Computer & Control Engineer working across full-stack commerce, technical SEO, AI/ML, robotics, and embedded systems.</p>
-          <div className="hero-actions"><a className="button button-primary" href="#work">Inspect the work <ArrowUpRight size={17} /></a><a className="text-link" href="mailto:mutasimalkamil@gmail.com">Start a conversation <ChevronRight size={16} /></a></div>
+          <h1>I build <em>useful digital products</em> and intelligent systems.</h1>
+          <p className="hero-lede">Computer & Control Engineer focused on full-stack products, e-commerce, technical SEO, AI, robotics, and embedded systems.</p>
+          <div className="hero-actions"><a className="button button-primary" href="#work">View my work <ArrowUpRight size={17} /></a><a className="text-link" href="mailto:mutasimalkamil@gmail.com">Contact me <ChevronRight size={16} /></a></div>
         </div>
         <div className="hero-visual">
           <img src="/coastal-precision-reference.png" alt="Abstract technical contour drawing representing Mutasim's systems work" />
@@ -132,7 +133,7 @@ export default function Home() {
       </section>
 
       <section className="proof-strip" id="about">
-        <div className="proof-intro"><SectionLabel index="00">The short version</SectionLabel><p>I work best at the seam between a hard technical problem and the person who needs a clear, working product.</p></div>
+        <div className="proof-intro"><SectionLabel index="00">Profile</SectionLabel><p>I turn complex engineering ideas into clear, working products.</p></div>
         <div className="metric"><strong>01</strong><span>in class<br />4 years</span></div>
         <div className="metric"><strong>06</strong><span>robots<br />coordinated</span></div>
         <div className="metric"><strong>09</strong><span>payment methods<br />in one store</span></div>
@@ -140,8 +141,8 @@ export default function Home() {
       </section>
 
       <section className="work-section section-pad" id="work">
-        <div className="section-heading"><div><SectionLabel index="01">Selected systems</SectionLabel><h2>Built to be <em>used</em>, not just shown.</h2></div><p>Four directions, one through-line: translate complex systems into focused interfaces, measurable outcomes, and reliable physical behavior.</p></div>
-        <div className="filter-row"><span>INDEX / {visibleProjects.length.toString().padStart(2, "0")} SYSTEMS</span><div>{[["all", "All work"], ["commerce", "Commerce"], ["ai", "AI"], ["robotics", "Robotics"], ["embedded", "Embedded"]].map(([key, label]) => <button className={filter === key ? "active" : ""} key={key} onClick={() => setFilter(key)}>{label}</button>)}</div></div>
+        <div className="section-heading"><div><SectionLabel index="01">Projects</SectionLabel><h2>Selected <em>work</em>.</h2></div><p>Explore projects across software, AI, robotics, e-commerce, and embedded systems.</p></div>
+        <div className="filter-row"><span>INDEX / {visibleProjects.length.toString().padStart(2, "0")} SYSTEMS</span><div>{[["all", "All"], ["commerce", "E-commerce"], ["ai", "AI / ML"], ["robotics", "Robotics"], ["embedded", "Embedded"]].map(([key, label]) => <button className={filter === key ? "active" : ""} key={key} onClick={() => setFilter(key)}>{label}</button>)}</div></div>
         <div className="projects-grid">{visibleProjects.map((project, index) => <article className={`project-card ${index === 0 ? "project-featured" : ""}`} key={project.id} onClick={() => setSelected(project)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setSelected(project)}>
           <div className="project-image"><img src={project.image} alt="" /><span className="project-kicker">{project.kicker}</span><span className="project-arrow"><ArrowUpRight size={20} /></span></div>
           <div className="project-meta"><span>{project.category}</span><span>{project.outcome}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-stack">{project.stack}</div>
@@ -149,18 +150,18 @@ export default function Home() {
       </section>
 
       <section className="capabilities section-pad" id="capabilities">
-        <div className="capability-aside"><SectionLabel index="02">Capabilities</SectionLabel><h2>Range is useful when the <em>problem</em> is real.</h2><p>From a ROS navigation stack to a product page that earns a click, I like understanding the whole system.</p><a href="/Mutasim_Makin_CV_Reordered.pdf" className="download-link">Download CV <Download size={15} /></a></div>
+        <div className="capability-aside"><SectionLabel index="02">Skills</SectionLabel><h2>What I <em>do</em>.</h2><p>Engineering, digital products, SEO, and automation—organized around practical outcomes.</p><a href="/Mutasim_Makin_CV_Reordered.pdf" className="download-link">Download CV <Download size={15} /></a></div>
         <div className="skill-list">{skills.map(({ label, iconUrl, iconAlt, items }, i) => <div className="skill-row" key={label}><span className="skill-number">0{i + 1}</span><span className="tech-icon"><img src={iconUrl} alt={iconAlt} /></span><div><h3>{label}</h3><p>{items}</p></div><Check size={16} className="skill-check" /></div>)}</div>
       </section>
 
       <section className="journey section-pad" id="journey">
-        <div className="section-heading"><div><SectionLabel index="03">Journey</SectionLabel><h2>A timeline of <em>making</em>.</h2></div><p>Engineering education, live equipment, independent experiments, and a steady shift toward products that meet people where they are.</p></div>
+        <div className="section-heading"><div><SectionLabel index="03">Journey</SectionLabel><h2>Experience & <em>education</em>.</h2></div><p>A short timeline of the work and learning behind these projects.</p></div>
         <div className="timeline">{timeline.map(([year, title, desc]) => <div className="timeline-item" key={title}><span className="timeline-year">{year}</span><span className="timeline-line" /><div><h3>{title}</h3><p>{desc}</p></div></div>)}</div>
       </section>
 
       <section className="contact-section" id="contact">
         <div className="contact-orbit"><div className="orbit-ring ring-one" /><div className="orbit-ring ring-two" /><div className="orbit-dot" /></div>
-        <div className="contact-copy"><SectionLabel index="04">Next signal</SectionLabel><h2>Have a system worth <em>building</em>?</h2><p>I'm open to e-commerce, technical SEO, full-stack, AI automation, robotics, and digital product roles in Saudi Arabia or remotely.</p><a className="button button-copper" href="mailto:mutasimalkamil@gmail.com">Email Mutasim <Mail size={17} /></a></div>
+        <div className="contact-copy"><SectionLabel index="04">Contact</SectionLabel><h2>Let’s build something <em>useful</em>.</h2><p>Open to full-stack, e-commerce, SEO, AI automation, robotics, and digital product roles.</p><a className="button button-copper" href="mailto:mutasimalkamil@gmail.com">Email Mutasim <Mail size={17} /></a></div>
         <div className="contact-details"><a href="mailto:mutasimalkamil@gmail.com"><Mail size={16} /> mutasimalkamil@gmail.com</a><a href="https://www.linkedin.com/in/mutasim-al-kamil" target="_blank" rel="noreferrer"><LinkedinIcon size={16} /> LinkedIn / mutasim-al-kamil</a><a href="https://github.com/Asoomkamel" target="_blank" rel="noreferrer"><GithubIcon size={16} /> GitHub / Asoomkamel</a><span><MapPin size={16} /> Riyadh, Saudi Arabia · open to remote</span></div>
       </section>
 

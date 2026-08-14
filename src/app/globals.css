@@ -168,3 +168,50 @@ body { background:#090b16; color:#e8e6f5; }
 .orbit-ring { border-color:rgba(141,124,255,.4); }
 .orbit-dot { background:#8d7cff; box-shadow:0 0 0 7px rgba(141,124,255,.14); }
 @media (max-width:680px) { .hero-profile { margin-bottom:19px; } .hero-profile img { width:54px; height:54px; } }
+
+/* Readability pass: calm hierarchy, larger type, shorter measures, and less decorative density. */
+html { scroll-padding-top: 82px; }
+body { font-size: 16px; }
+.site-nav { position:sticky; top:0; background:rgba(9,11,22,.94); border-bottom:1px solid rgba(203,205,238,.14); }
+.nav-links { gap:clamp(12px,1.8vw,28px); }
+.nav-links a { font-size:11px; letter-spacing:.08em; }
+.hero { min-height:680px; padding-top:120px; padding-bottom:90px; }
+.hero h1 { max-width:650px; font-size:clamp(42px,5.5vw,72px); line-height:1.04; letter-spacing:-.055em; }
+.hero-lede { max-width:560px; color:#d2d3e3; font-size:19px; line-height:1.65; margin-top:24px; }
+.eyebrow { margin-bottom:22px; letter-spacing:.09em; }
+.hero-visual { min-height:390px; }
+.hero-index { bottom:18px; }
+.section-pad { padding-top:92px; padding-bottom:92px; }
+.section-pad:before { top:25px; }
+.section-heading { align-items:flex-start; margin-bottom:38px; }
+.section-heading h2,.capability-aside h2,.contact-copy h2 { max-width:560px; font-size:clamp(32px,4vw,54px); line-height:1.06; letter-spacing:-.045em; }
+.section-heading > p { max-width:390px; font-size:16px; line-height:1.7; }
+.proof-strip { padding-top:28px; padding-bottom:28px; }
+.proof-intro p { max-width:330px; font-size:15px; line-height:1.65; }
+.metric span { font-size:10px; line-height:1.5; }
+.filter-row { font-size:11px; padding:15px 0; margin-bottom:20px; }
+.filter-row button { font-size:11px; padding:6px 0; }
+.projects-grid { gap:48px 28px; }
+.project-card:before { content:'PROJECT'; font-size:9px; }
+.project-image { min-height:230px; }
+.project-featured .project-image { min-height:330px; }
+.project-meta { margin-top:13px; font-size:10px; line-height:1.45; }
+.project-card h3 { font-size:clamp(22px,2.5vw,31px); line-height:1.08; margin-top:10px; }
+.project-card p { max-width:590px; font-size:15px; line-height:1.7; color:#65777c; }
+.project-stack { font-size:10px; line-height:1.65; }
+.capabilities { gap:clamp(40px,7vw,100px); }
+.capability-aside p { max-width:390px; font-size:16px; line-height:1.7; }
+.skill-row { min-height:82px; grid-template-columns:30px 34px 1fr 18px; gap:13px; }
+.skill-row:after { display:none; }
+.skill-row h3 { font-size:18px; }
+.skill-row p { max-width:560px; font-size:12px; line-height:1.6; }
+.timeline-item { min-height:88px; }
+.timeline-item:after { display:none; }
+.timeline-item h3 { font-size:18px; }
+.timeline-item p { font-size:15px; line-height:1.55; }
+.contact-section { min-height:520px; padding-top:86px; padding-bottom:86px; }
+.contact-copy p { max-width:500px; font-size:18px; line-height:1.65; }
+.contact-details a,.contact-details span { font-size:12px; line-height:1.5; }
+.site-footer { font-size:10px; line-height:1.5; }
+@media (max-width:900px) { .hero { padding-top:105px; } .hero-visual { min-height:300px; } .section-heading { gap:24px; } }
+@media (max-width:680px) { .site-nav { position:sticky; } .hero { padding:82px 22px 66px; } .hero h1 { max-width:340px; font-size:clamp(39px,11vw,54px); } .hero-lede { font-size:17px; line-height:1.6; } .hero-visual { min-height:245px; margin-top:10px; } .hero-index { margin-top:24px; } .section-pad { padding-top:74px; padding-bottom:74px; } .section-pad:before { top:22px; } .section-heading { display:block; margin-bottom:30px; } .section-heading > p { max-width:100%; margin-top:18px; font-size:15px; } .proof-strip { grid-template-columns:1fr 1fr; gap:20px; } .proof-intro { grid-column:span 2; display:block; } .proof-intro p { margin-top:11px; } .metric { padding-left:13px; } .projects-grid { grid-template-columns:1fr; gap:40px; } .project-featured { grid-column:auto; display:block; } .project-featured .project-image { min-height:250px; } .project-meta { display:block; } .project-meta span { display:block; } .project-meta span:last-child { text-align:left; margin-top:5px; } .project-card p { font-size:14px; } .skill-row { min-height:94px; } .skill-row p { font-size:11px; } .timeline-item { grid-template-columns:70px 24px 1fr; } .timeline-item h3 { font-size:16px; } .timeline-item p { font-size:14px; } .contact-section { min-height:0; padding-top:75px; padding-bottom:75px; } .contact-details { width:100%; } }
