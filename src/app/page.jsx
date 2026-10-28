@@ -44,7 +44,12 @@ const projects = [
     category: "Robotics & AI",
     tags: ["robotics", "ai"],
     kicker: "01 / CAPSTONE SYSTEM",
-    image: "/mars-project-art.png",
+    image: "/mars-robot-real.png",
+    gallery: [
+      "/mars-robot-real.png",
+      "/mars-fleet-dashboard.png",
+      "/mars-architecture.png",
+    ],
     outcome: "6 robots · <150 ms perception · ±2 cm control",
     description:
       "A centralized AI-driven logistics platform for indoor environments, connecting a PC fleet manager, Raspberry Pi bridge, and ESP32 real-time controllers with real-time YOLOv8 perception.",
@@ -55,8 +60,12 @@ const projects = [
     title: "SuhobERP & Soullight / Enterprise Operations & Commerce",
     category: "Enterprise & Full-Stack",
     tags: ["enterprise", "commerce", "web"],
-    kicker: "02 / ENTERPRISE PLATFORM",
-    image: "/coastal-precision-reference.png",
+    kicker: "02 / ENTERPRISE ECOSYSTEM",
+    image: "/suhob-platform-real.png",
+    gallery: [
+      "/suhob-platform-real.png",
+      "/suhob-hero2.png",
+    ],
     outcome: "5,500+ items · Live GPS Dispatch · Arabic RTL",
     description:
       "A production multi-portal ecosystem: Laravel 12 REST API backend, Arabic RTL Nuxt 3 storefront with live autocomplete search, and a Vue 3 operations dashboard with real-time technician GPS tracking.",
@@ -68,7 +77,11 @@ const projects = [
     category: "E-commerce & SEO",
     tags: ["commerce", "web"],
     kicker: "03 / DIGITAL PRODUCT",
-    image: "/golden-purity-project-art.png",
+    image: "/golden-purity-real.png",
+    gallery: [
+      "/golden-purity-real.png",
+      "/golden-purity-project-art.png",
+    ],
     outcome: "Arabic RTL · 9 payment methods · analytics-ready",
     description:
       "A full-stack Arabic RTL e-commerce experience for water purification products, with a conversion-aware catalog, checkout, admin analytics, maps, and automation.",
@@ -81,6 +94,9 @@ const projects = [
     tags: ["ai", "web"],
     kicker: "04 / INTELLIGENCE LAYER",
     image: "/ai-rag-project-art.png",
+    gallery: [
+      "/ai-rag-project-art.png",
+    ],
     outcome: "Local inference · semantic chunking · privacy-first",
     description:
       "A local document Q&A system that connects semantic retrieval, vector storage, and local language models through a focused FastAPI and Streamlit interface.",
@@ -92,10 +108,15 @@ const projects = [
     category: "Embedded & Industrial",
     tags: ["embedded"],
     kicker: "05 / PHYSICAL COMPUTING",
-    image: "/coastal-precision-reference.png",
+    image: "/fuel-machine-real.png",
+    gallery: [
+      "/fuel-machine-real.png",
+      "/robotic-arm-real.png",
+      "/coastal-precision-reference.png",
+    ],
     outcome: "PLC · FreeRTOS · sensors · physical prototypes",
     description:
-      "A body of embedded and industrial work spanning micro-ROS robots, Siemens PLC sequences, RFID automation, solar tracking, and custom electronics repair.",
+      "A body of embedded and industrial work spanning micro-ROS robots, Siemens PLC sequences, automated fuel dispensing, solar tracking, and custom electronics.",
     stack: "C++ · ESP32 · Arduino · Siemens TIA Portal · MQTT · SolidWorks",
   },
 ];
@@ -103,12 +124,12 @@ const projects = [
 const githubProjects = [
   { repo: "MARS-Multi-Agent-Robotic-System", image: "/mars-robot-real.png", title: "MARS — Multi-Agent Robotic System", category: "Robotics & AI", tech: "ROS 2 · Nav2 · YOLOv8 · ESP32", description: "Multi-robot logistics platform with AI perception and real-time control." },
   { repo: "golden-purity", image: "/golden-purity-real.png", title: "Golden Purity — Arabic E-commerce", category: "Full-stack Commerce", tech: "Next.js · Supabase · TypeScript", description: "Arabic RTL commerce experience for water purification products." },
+  { repo: "Automated-Fuel-Filling-Machine-Unified", image: "/fuel-machine-real.png", title: "Automated Fuel Filling Machine", category: "Industrial Automation", tech: "Arduino · LabVIEW · RFID · PID · IoT", description: "IoT-integrated fuel dispensing system with smart monitoring." },
+  { repo: "Robotic-Arm-with-Smartphone-Control", image: "/robotic-arm-real.png", title: "Robotic Arm with Smartphone Control", category: "Robotics & Embedded", tech: "Arduino · Servo Motors · Bluetooth · CAD", description: "A multi-joint robotic arm designed for smartphone-controlled movement." },
   { repo: "image-captioning-project-with-pytorch", title: "PyTorch Image Captioning", category: "Deep Learning & Vision", tech: "PyTorch · CNN · Sequence Modeling · OpenCV", description: "Deep learning neural network generating descriptive natural captions from complex images." },
-  { repo: "Local-AI-RAG-Chatbot", title: "Local AI RAG Chatbot", category: "AI & Data", tech: "Python · FastAPI · ChromaDB · Ollama", description: "Private document Q&A system with local inference and semantic retrieval." },
-  { repo: "forest-fire-prediction", title: "Forest Fire Prediction Pipeline", category: "Machine Learning & APIs", tech: "Python · Scikit-Learn · Flask · PostgreSQL", description: "End-to-end predictive machine learning pipeline with automated data preprocessing and web API." },
+  { repo: "Local-AI-RAG-Chatbot", image: "/ai-rag-project-art.png", title: "Local AI RAG Chatbot", category: "AI & Data", tech: "Python · FastAPI · ChromaDB · Ollama", description: "Private document Q&A system with local inference and semantic retrieval." },
   { repo: "ESP32-microROS-Mobile-Robot", image: "/mars-robot-real.png", title: "ESP32 micro-ROS Mobile Robot", category: "Embedded Robotics", tech: "ESP32 · micro-ROS · FreeRTOS · C++", description: "Differential-drive robot with encoder odometry and RFID integration." },
-  { repo: "Automated-Fuel-Filling-Machine-Unified", image: "/fuel-machine-real.jpg", title: "Automated Fuel Filling Machine", category: "Industrial Automation", tech: "Arduino · LabVIEW · RFID · PID · IoT", description: "IoT-integrated fuel dispensing system with smart monitoring." },
-  { repo: "Robotic-Arm-with-Smartphone-Control", image: "/robotic-arm-design.png", title: "Robotic Arm with Smartphone Control", category: "Robotics & Embedded", tech: "Arduino · Servo Motors · Bluetooth · CAD", description: "A multi-joint robotic arm designed for smartphone-controlled movement." },
+  { repo: "forest-fire-prediction", title: "Forest Fire Prediction Pipeline", category: "Machine Learning & APIs", tech: "Python · Scikit-Learn · Flask · PostgreSQL", description: "End-to-end predictive machine learning pipeline with automated data preprocessing and web API." },
   { repo: "dual-axis-solar-tracker-arduino-esp8266", title: "Dual-Axis Solar Tracker", category: "Embedded Systems", tech: "Arduino · ESP8266 · RemoteXY", description: "Wi-Fi connected solar tracking prototype with remote monitoring." },
   { repo: "airport-lighting-simulation-arduino-plc", title: "Airport Runway Lighting", category: "Control Systems", tech: "Arduino · Siemens PLC · TIA Portal", description: "Six-zone runway lighting simulation with PWM dimming and sensing." },
   { repo: "Hospital-management-system-with-Java-Data-structure-and-Algorithm-main", title: "Hospital Management System", category: "Software Engineering", tech: "Java · Data Structures · Algorithms", description: "Desktop hospital workflow system for doctors, patients, and appointments." },
@@ -139,8 +160,14 @@ function SectionLabel({ children, index }) {
 export default function Home() {
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState(null);
+  const [modalImage, setModalImage] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const visibleProjects = useMemo(() => filter === "all" ? projects : projects.filter((project) => project.tags.includes(filter)), [filter]);
+
+  const openProject = (project) => {
+    setSelected(project);
+    setModalImage(project.image);
+  };
 
   const nav = ["about", "work", "capabilities", "journey", "contact"];
   return (
@@ -170,7 +197,7 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-visual">
-          <img src="/coastal-precision-reference.png" alt="Abstract technical contour drawing representing Mutasim's systems work" />
+          <img src="/mars-robot-real.png" alt="MARS Robotics capstone system built by Mutasim Makin" />
           <div className="hero-stamp"><span>MM</span><small>ENGINEERING<br />PORTFOLIO<br />SA / REMOTE</small></div>
           <div className="hero-readout"><span>LIVE READOUT</span><strong>01.26</strong><small>BUILD / SHIP / LEARN</small></div>
         </div>
@@ -188,7 +215,7 @@ export default function Home() {
       <section className="work-section section-pad" id="work">
         <div className="section-heading"><div><SectionLabel index="01">Projects</SectionLabel><h2>Selected <em>work</em>.</h2></div><p>Explore production systems across enterprise software, AI, robotics, e-commerce, and embedded computing.</p></div>
         <div className="filter-row"><span>INDEX / {visibleProjects.length.toString().padStart(2, "0")} SYSTEMS</span><div>{[["all", "All"], ["enterprise", "Enterprise & Web"], ["commerce", "E-commerce"], ["ai", "AI / ML"], ["robotics", "Robotics"], ["embedded", "Embedded"]].map(([key, label]) => <button className={filter === key ? "active" : ""} key={key} onClick={() => setFilter(key)}>{label}</button>)}</div></div>
-        <div className="projects-grid">{visibleProjects.map((project, index) => <article className={`project-card ${index === 0 ? "project-featured" : ""}`} key={project.id} onClick={() => setSelected(project)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setSelected(project)}>
+        <div className="projects-grid">{visibleProjects.map((project, index) => <article className={`project-card ${index === 0 ? "project-featured" : ""}`} key={project.id} onClick={() => openProject(project)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && openProject(project)}>
           <div className="project-image"><img src={project.image} alt="" /><span className="project-kicker">{project.kicker}</span><span className="project-arrow"><ArrowUpRight size={20} /></span></div>
           <div className="project-meta"><span>{project.category}</span><span>{project.outcome}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-stack">{project.stack}</div>
         </article>)}</div>
@@ -219,7 +246,7 @@ export default function Home() {
           <h2>Let’s build something <em>useful</em>.</h2>
           <p>Available for full-stack engineering, enterprise SaaS/ERPs, e-commerce, AI automation, and robotics contracts.</p>
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-            <a className="button button-copper" href="mailto:mutasimalkamil@gmail.com">Email Mutasim <Mail size={17} /></a>
+            <a className="button button-primary" href="mailto:mutasimalkamil@gmail.com">Email Mutasim <Mail size={17} /></a>
             <a className="button button-outline" href="https://www.upwork.com" target="_blank" rel="noreferrer"><Briefcase size={15} /> Hire on Upwork</a>
           </div>
         </div>
@@ -234,7 +261,45 @@ export default function Home() {
 
       <footer className="site-footer"><span>© 2026 Mutasim Makin Ahmed Abdullah Mohammed</span><span>Designed as a working document, not a monument.</span><span>↑ <a href="#top">Back to top</a></span></footer>
 
-      {selected && <div className="modal-backdrop" onClick={() => setSelected(null)}><div className="project-modal" onClick={(e) => e.stopPropagation()}><button className="modal-close" onClick={() => setSelected(null)} aria-label="Close project"><X size={18} /></button><img src={selected.image} alt="" /><div className="modal-content"><span className="project-kicker">{selected.kicker}</span><h2>{selected.title}</h2><p>{selected.description}</p><div className="modal-outcome"><span>OUTCOME</span><strong>{selected.outcome}</strong></div><div className="project-stack">{selected.stack}</div><a className="button button-primary" href="https://github.com/Asoomkamel" target="_blank" rel="noreferrer">See more on GitHub <ExternalLink size={15} /></a></div></div></div>}
+      {selected && (
+        <div className="modal-backdrop" onClick={() => setSelected(null)}>
+          <div className="project-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelected(null)} aria-label="Close project">
+              <X size={18} />
+            </button>
+            <div className="modal-media">
+              <img src={modalImage || selected.image} alt={selected.title} />
+              {selected.gallery && selected.gallery.length > 1 && (
+                <div className="modal-thumbnails">
+                  {selected.gallery.map((imgSrc, i) => (
+                    <button
+                      key={i}
+                      className={`modal-thumb ${modalImage === imgSrc ? "active" : ""}`}
+                      onClick={() => setModalImage(imgSrc)}
+                      type="button"
+                    >
+                      <img src={imgSrc} alt="" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="modal-content">
+              <span className="project-kicker">{selected.kicker}</span>
+              <h2>{selected.title}</h2>
+              <p>{selected.description}</p>
+              <div className="modal-outcome">
+                <span>OUTCOME</span>
+                <strong>{selected.outcome}</strong>
+              </div>
+              <div className="project-stack">{selected.stack}</div>
+              <a className="button button-primary" href="https://github.com/Asoomkamel" target="_blank" rel="noreferrer">
+                See more on GitHub <ExternalLink size={15} />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

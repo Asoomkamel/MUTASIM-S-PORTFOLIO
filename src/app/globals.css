@@ -869,8 +869,8 @@ em {
 .project-modal {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  max-width: 920px;
+  grid-template-columns: 1.1fr 1fr;
+  max-width: 960px;
   width: 100%;
   background: var(--bg-surface);
   color: var(--text-title);
@@ -880,7 +880,57 @@ em {
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.25);
   animation: modalIn 0.22s var(--ease);
 }
-.project-modal > img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; background: #dcd6cc; }
+.modal-media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #dcd6cc;
+  min-height: 420px;
+}
+.modal-media > img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  transition: opacity 0.2s ease;
+}
+.modal-thumbnails {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(24, 24, 24, 0.75);
+  backdrop-filter: blur(8px);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.modal-thumb {
+  width: 58px;
+  height: 40px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #181818;
+  opacity: 0.65;
+  transition: all 0.2s ease;
+}
+.modal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.modal-thumb.active, .modal-thumb:hover {
+  border-color: #ffffff;
+  opacity: 1;
+}
 .modal-content { padding: 40px; align-self: center; }
 .modal-content h2 { font: 700 32px / 1.1 'Space Grotesk'; letter-spacing: -0.04em; margin: 12px 0; color: var(--text-title); }
 .modal-content p { color: var(--text-muted); font-size: 15px; line-height: 1.65; }
@@ -966,6 +1016,6 @@ em {
   .timeline-item { grid-template-columns: 75px 24px 1fr; }
   .site-footer { flex-direction: column; gap: 10px; padding: 20px; }
   .project-modal { grid-template-columns: 1fr; max-height: 90vh; overflow: auto; }
-  .project-modal > img { min-height: 180px; max-height: 220px; }
+  .modal-media, .modal-media > img { min-height: 220px; max-height: 290px; }
   .modal-content { padding: 26px 20px; }
 }
