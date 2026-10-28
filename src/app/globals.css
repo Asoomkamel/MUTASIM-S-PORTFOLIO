@@ -1,30 +1,31 @@
 /* ==========================================================================
-   MUTASIM MAKIN — KOHAKU MINIMAL PORTFOLIO DESIGN SYSTEM
-   Palette & Atmosphere Inspired by Kohaku (Japanese Minimalist Carbon & Amber)
+   MUTASIM MAKIN — TRUE KOHAKU DESIGN SYSTEM
+   Exact Japanese Minimalist Warm Linen / Sand / Cream Editorial Palette
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Kohaku Signature Palette Tokens */
-  --bg-base: #121517;              /* Deep Carbon Canvas */
-  --bg-surface: #181c1f;           /* Card & Module Surface */
-  --bg-surface-elevated: #21262a;  /* Hover / Elevated State */
-  --bg-glass: rgba(24, 28, 31, 0.88);
+  /* True Kohaku Warm Sand / Cream Palette */
+  --bg-base: #ebe5dc;              /* Warm Linen / Sand Paper Ground */
+  --bg-subtle: #e3ddd3;            /* Slightly darker sand divider */
+  --bg-surface: #f5f1eb;           /* Light Cream Card Surface */
+  --bg-surface-elevated: #ffffff;  /* Pure White Elevated Hover */
   
-  --line: rgba(229, 230, 235, 0.09);
-  --line-strong: rgba(229, 230, 235, 0.22);
+  --line: rgba(26, 26, 26, 0.1);   /* Soft Charcoal Border */
+  --line-strong: rgba(26, 26, 26, 0.22);
   
   /* Typography Colors */
-  --text-title: #f0f2f5;           /* Crisp Pure Platinum */
-  --text-main: #e5e6eb;            /* Primary Body Text */
-  --text-muted: #a0a2ac;           /* Cool Muted Gray */
-  --text-dim: #777a88;             /* Subtle Labels */
+  --text-title: #181818;           /* Deep Charcoal Black */
+  --text-main: #383838;            /* High-contrast Charcoal Body */
+  --text-muted: #5f5f65;           /* Soft Charcoal Gray */
+  --text-dim: #82828a;             /* Secondary Labels */
   
-  /* Kohaku Accent Colors */
-  --accent-white: #e5e6eb;         /* High-Contrast Interactive */
-  --accent-amber: #e5a467;         /* Warm Amber / Kohaku Jewel */
-  --accent-amber-subtle: rgba(229, 164, 103, 0.12);
-  --emerald: #10b981;              /* Available Status */
+  /* Kohaku Accents */
+  --pill-bg: #ebd4c0;              /* Soft Warm Peach/Terracotta Pill */
+  --pill-text: #543720;            /* Warm Dark Wood */
+  --accent-amber: #cf7732;         /* Warm Earthy Amber Accent */
+  --accent-dark: #181818;          /* Solid Charcoal Black */
+  --emerald: #15803d;              /* Natural Green Status */
   
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -41,13 +42,6 @@ body {
   margin: 0;
   color: var(--text-main);
   background-color: var(--bg-base);
-  background-image: 
-    radial-gradient(ellipse 70% 480px at 50% -40px, rgba(229, 164, 103, 0.08), transparent 70%),
-    radial-gradient(circle at 10% 40%, rgba(229, 230, 235, 0.02), transparent 45%),
-    linear-gradient(rgba(229, 230, 235, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(229, 230, 235, 0.015) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-  background-attachment: fixed;
   font-family: 'IBM Plex Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
   font-size: 16px;
@@ -55,12 +49,12 @@ body {
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
-::selection { background: var(--accent-white); color: #121517; }
+::selection { background: var(--pill-bg); color: var(--text-title); }
 
 .site-shell { overflow: hidden; position: relative; }
 
 /* --------------------------------------------------------------------------
-   NAVIGATION (Kohaku Minimal Bar)
+   NAVIGATION (Kohaku Clean Minimal)
    -------------------------------------------------------------------------- */
 .site-nav {
   height: 76px;
@@ -71,20 +65,20 @@ button { font: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(18, 21, 23, 0.92);
-  backdrop-filter: blur(14px);
+  background: rgba(235, 229, 220, 0.94);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
 
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   background: var(--bg-surface);
-  border-radius: 4px;
+  border-radius: 8px;
 }
 .brand-mark img { width: 24px; height: 24px; object-fit: contain; }
 .brand strong { display: block; font-family: 'Space Grotesk'; font-size: 15px; letter-spacing: -0.02em; color: var(--text-title); }
@@ -95,36 +89,38 @@ button { font: inherit; color: inherit; }
   color: var(--text-muted);
   font: 11px 'IBM Plex Mono';
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   transition: color 0.2s ease;
 }
-.nav-links a span { color: var(--accent-amber); margin-right: 6px; font-size: 9px; }
+.nav-links a span { color: var(--text-dim); margin-right: 6px; font-size: 9px; }
 .nav-links a:hover { color: var(--text-title); }
+
+/* The Signature Kohaku "Let's Talk" Pill Button */
 .nav-links .nav-contact {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #121517;
-  background: var(--accent-white);
-  border: 1px solid var(--accent-white);
-  padding: 7px 15px;
-  border-radius: 4px;
+  color: #ffffff;
+  background: var(--text-title);
+  border: 1px solid var(--text-title);
+  padding: 8px 18px;
+  border-radius: 9999px;
   font-weight: 600;
   transition: all 0.2s ease;
 }
 .nav-links .nav-contact:hover {
-  background: #ffffff;
+  background: #333333;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
-.mobile-menu { display: none; background: none; border: 0; color: white; cursor: pointer; }
+.mobile-menu { display: none; background: none; border: 0; color: var(--text-title); cursor: pointer; }
 
 /* --------------------------------------------------------------------------
    HERO SECTION
    -------------------------------------------------------------------------- */
 .hero {
   min-height: 680px;
-  padding: 125px clamp(24px, 8vw, 140px) 80px;
+  padding: 120px clamp(24px, 8vw, 140px) 80px;
   display: grid;
   grid-template-columns: minmax(320px, 1.05fr) minmax(360px, 0.95fr);
   gap: clamp(30px, 6vw, 90px);
@@ -146,50 +142,46 @@ button { font: inherit; color: inherit; }
   height: 64px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
 .hero-profile span {
-  color: var(--accent-amber);
+  color: var(--pill-text);
   font: 10px 'IBM Plex Mono';
-  letter-spacing: 0.14em;
-  background: var(--accent-amber-subtle);
-  padding: 4px 10px;
-  border-radius: 3px;
-  border: 1px solid rgba(229, 164, 103, 0.25);
+  letter-spacing: 0.12em;
+  background: var(--pill-bg);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-weight: 600;
 }
 
+/* Kohaku Signature Tag Pill */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  color: var(--text-muted);
+  gap: 8px;
+  color: var(--pill-text);
   font: 11px 'IBM Plex Mono';
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: rgba(229, 230, 235, 0.04);
-  border: 1px solid var(--line);
+  background: var(--pill-bg);
   padding: 6px 14px;
-  border-radius: 4px;
+  border-radius: 9999px;
   margin-bottom: 24px;
+  font-weight: 600;
 }
 .pulse-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--emerald);
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
-  animation: pulseGlow 2.4s infinite;
-}
-@keyframes pulseGlow {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(1.15); }
+  box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.2);
 }
 
 .hero h1 {
   max-width: 680px;
   margin: 0;
-  font: 700 clamp(42px, 5.5vw, 74px) / 1.04 'Space Grotesk';
+  font: 700 clamp(44px, 5.5vw, 76px) / 1.02 'Space Grotesk';
   letter-spacing: -0.05em;
   color: var(--text-title);
 }
@@ -207,55 +199,53 @@ em {
   margin: 24px 0 34px;
 }
 
-.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 
 /* --------------------------------------------------------------------------
-   KOHAKU BUTTONS
+   KOHAKU BUTTONS (Clean Rounded Minimal)
    -------------------------------------------------------------------------- */
 .button {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 13px 22px;
+  padding: 13px 24px;
   font: 600 11px 'IBM Plex Mono';
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  border-radius: 4px;
+  border-radius: 9999px;
   cursor: pointer;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 .button:hover { transform: translateY(-2px); }
 
-/* Signature Kohaku High-Contrast Button */
 .button-primary {
-  background: var(--accent-white);
-  color: #121517;
-  border: 1px solid var(--accent-white);
+  background: var(--text-title);
+  color: #ffffff;
+  border: 1px solid var(--text-title);
 }
 .button-primary:hover {
-  background: #ffffff;
-  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.18);
+  background: #333333;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
 .button-copper {
-  background: var(--bg-surface-elevated);
+  background: var(--bg-surface);
   color: var(--text-title);
   border: 1px solid var(--line-strong);
 }
 .button-copper:hover {
-  background: #2b3238;
-  border-color: var(--accent-amber);
-  color: var(--accent-amber);
+  background: var(--text-title);
+  color: #ffffff;
+  border-color: var(--text-title);
 }
 
 .button-outline {
   background: transparent;
-  color: var(--text-main);
-  border: 1px solid var(--line-strong);
+  color: var(--text-title);
+  border: 1px solid var(--text-title);
 }
 .button-outline:hover {
-  background: rgba(229, 230, 235, 0.05);
-  border-color: var(--accent-white);
+  background: var(--text-title);
   color: #ffffff;
 }
 
@@ -263,13 +253,13 @@ em {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: var(--text-muted);
+  color: var(--text-title);
   font: 11px 'IBM Plex Mono';
   border-bottom: 1px solid var(--line-strong);
   padding-bottom: 4px;
   transition: all 0.2s ease;
 }
-.text-link:hover { color: var(--accent-white); border-color: var(--accent-white); }
+.text-link:hover { border-color: var(--text-title); }
 
 /* --------------------------------------------------------------------------
    HERO VISUAL
@@ -295,10 +285,9 @@ em {
   height: 100%;
   max-height: 480px;
   object-fit: cover;
-  opacity: 0.85;
-  mix-blend-mode: screen;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
 }
 .hero-stamp {
   position: absolute;
@@ -312,8 +301,8 @@ em {
   display: grid;
   place-items: center;
   text-align: center;
-  color: var(--accent-amber);
-  background: rgba(18, 21, 23, 0.9);
+  color: var(--text-title);
+  background: rgba(235, 229, 220, 0.94);
   backdrop-filter: blur(8px);
 }
 .hero-stamp span { font: 700 32px 'Space Grotesk'; }
@@ -323,7 +312,7 @@ em {
   width: 150px;
   font: 8px/1.5 'IBM Plex Mono';
   letter-spacing: 0.12em;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 .hero-readout {
   position: absolute;
@@ -332,11 +321,11 @@ em {
   display: grid;
   gap: 4px;
   padding: 14px 18px;
-  border-left: 2px solid var(--accent-amber);
   background: var(--bg-surface);
   border: 1px solid var(--line);
   border-left: 2px solid var(--accent-amber);
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 .hero-readout span { font: 9px 'IBM Plex Mono'; color: var(--text-dim); }
 .hero-readout strong { font: 700 28px 'Space Grotesk'; color: var(--text-title); letter-spacing: -0.05em; }
@@ -358,7 +347,7 @@ em {
 .proof-strip {
   display: grid;
   grid-template-columns: 1.4fr repeat(4, 1fr);
-  padding: 28px clamp(24px, 8vw, 140px);
+  padding: 32px clamp(24px, 8vw, 140px);
   gap: 25px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -371,19 +360,17 @@ em {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: var(--accent-amber);
+  color: var(--pill-text);
   font: 10px 'IBM Plex Mono';
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  background: var(--pill-bg);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-weight: 600;
+  width: fit-content;
 }
-.section-label:before {
-  content: '';
-  width: 20px;
-  height: 1px;
-  background: var(--accent-amber);
-  display: block;
-}
-.section-label span:first-child { color: var(--text-dim); }
+.section-label span:first-child { color: var(--pill-text); }
 
 .metric {
   border-left: 1px solid var(--line);
@@ -407,7 +394,7 @@ em {
    FEATURED WORK SECTION (Kohaku Minimal Cards)
    -------------------------------------------------------------------------- */
 .section-pad {
-  padding: 95px clamp(24px, 8vw, 140px);
+  padding: 100px clamp(24px, 8vw, 140px);
   position: relative;
 }
 .section-pad:before {
@@ -449,21 +436,20 @@ em {
   align-items: center;
   color: var(--text-dim);
   border-top: 1px solid var(--line);
-  padding: 16px 0;
-  margin-bottom: 26px;
+  padding: 18px 0;
+  margin-bottom: 30px;
   font: 11px 'IBM Plex Mono';
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.filter-row div { display: flex; gap: 12px; flex-wrap: wrap; }
+.filter-row div { display: flex; gap: 10px; flex-wrap: wrap; }
 .filter-row button {
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
   background: var(--bg-surface);
   color: var(--text-muted);
   cursor: pointer;
-  padding: 6px 14px;
-  border-radius: 4px;
-  border: 1px solid var(--line);
+  padding: 7px 16px;
+  border-radius: 9999px;
   transition: all 0.2s ease;
 }
 .filter-row button:hover {
@@ -471,30 +457,32 @@ em {
   border-color: var(--line-strong);
 }
 .filter-row button.active {
-  color: #121517;
-  background: var(--accent-white);
-  border-color: var(--accent-white);
+  color: #ffffff;
+  background: var(--text-title);
+  border-color: var(--text-title);
   font-weight: 600;
 }
 
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  gap: 32px;
 }
 .project-card {
   cursor: pointer;
   position: relative;
   background: var(--bg-surface);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 24px;
-  transition: transform 0.22s var(--ease), border-color 0.22s ease, background 0.22s ease;
+  border-radius: 12px;
+  padding: 26px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+  transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .project-card:hover {
   transform: translateY(-4px);
   border-color: var(--line-strong);
   background: var(--bg-surface-elevated);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.07);
 }
 .project-card:focus-visible { outline: 2px solid var(--accent-amber); outline-offset: 5px; }
 
@@ -502,60 +490,60 @@ em {
   grid-column: span 2;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 32px;
+  gap: 34px;
   align-items: center;
 }
 .project-image {
   min-height: 250px;
   position: relative;
   overflow: hidden;
-  background: #0d0f11;
-  border-radius: 4px;
+  background: #dcd6cc;
+  border-radius: 8px;
 }
-.project-featured .project-image { min-height: 340px; }
+.project-featured .project-image { min-height: 350px; }
 .project-image img {
   width: 100%;
   height: 100%;
   position: absolute;
   inset: 0;
   object-fit: cover;
-  opacity: 0.88;
-  transition: transform 0.45s var(--ease), opacity 0.3s ease;
+  transition: transform 0.45s var(--ease);
 }
-.project-card:hover .project-image img { transform: scale(1.03); opacity: 1; }
+.project-card:hover .project-image img { transform: scale(1.03); }
 
 .project-kicker {
   position: absolute;
   left: 14px;
   top: 14px;
-  color: var(--accent-amber);
+  color: var(--pill-text);
   font: 10px 'IBM Plex Mono';
   letter-spacing: 0.1em;
-  background: rgba(18, 21, 23, 0.92);
-  padding: 4px 10px;
-  border-radius: 3px;
-  border: 1px solid rgba(229, 164, 103, 0.25);
+  background: var(--pill-bg);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-weight: 600;
   z-index: 2;
 }
 .project-arrow {
   position: absolute;
   right: 14px;
   bottom: 14px;
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line-strong);
-  background: rgba(18, 21, 23, 0.85);
-  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
   color: var(--text-title);
   z-index: 2;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
 }
 .project-card:hover .project-arrow {
-  background: var(--accent-white);
-  border-color: var(--accent-white);
-  color: #121517;
+  background: var(--text-title);
+  border-color: var(--text-title);
+  color: #ffffff;
+  transform: scale(1.05);
 }
 
 .project-meta {
@@ -601,7 +589,7 @@ em {
 .github-projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 24px;
   position: relative;
   z-index: 1;
 }
@@ -610,25 +598,26 @@ em {
   overflow: hidden;
   background: var(--bg-base);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  transition: transform 0.22s var(--ease), border-color 0.22s ease;
+  border-radius: 10px;
+  transition: transform 0.22s var(--ease), border-color 0.22s ease, box-shadow 0.22s ease;
 }
 .github-project-card:hover {
   transform: translateY(-4px);
   border-color: var(--line-strong);
   background: var(--bg-surface-elevated);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
 }
 .github-project-image {
   aspect-ratio: 16 / 9;
   position: relative;
   overflow: hidden;
-  background: #0d0f11;
+  background: #dcd6cc;
 }
 .github-project-image:after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(18, 21, 23, 0.95));
+  background: linear-gradient(180deg, transparent 40%, rgba(24, 24, 24, 0.8));
   pointer-events: none;
 }
 .github-project-image img {
@@ -636,10 +625,9 @@ em {
   height: 100%;
   object-fit: cover;
   display: block;
-  opacity: 0.88;
-  transition: transform 0.35s var(--ease), opacity 0.25s ease;
+  transition: transform 0.35s var(--ease);
 }
-.github-project-card:hover .github-project-image img { transform: scale(1.04); opacity: 1; }
+.github-project-card:hover .github-project-image img { transform: scale(1.04); }
 .github-project-open {
   position: absolute;
   left: 14px;
@@ -653,9 +641,9 @@ em {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.github-project-open svg:first-child { color: var(--accent-amber); }
-.github-project-body { padding: 18px 20px 22px; }
-.github-project-category { color: var(--accent-amber); font: 10px 'IBM Plex Mono'; letter-spacing: 0.1em; text-transform: uppercase; }
+.github-project-open svg:first-child { color: var(--pill-bg); }
+.github-project-body { padding: 20px 22px 24px; }
+.github-project-category { color: var(--accent-amber); font: 10px 'IBM Plex Mono'; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
 .github-project-body h3 {
   margin: 8px 0 7px;
   color: var(--text-title);
@@ -698,15 +686,16 @@ em {
   display: inline-flex;
   gap: 8px;
   align-items: center;
-  color: var(--accent-white);
-  border-bottom: 1px solid var(--line-strong);
+  color: var(--text-title);
+  border-bottom: 1px solid var(--text-title);
   padding-bottom: 6px;
   font: 11px 'IBM Plex Mono';
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  font-weight: 600;
   transition: all 0.2s ease;
 }
-.download-link:hover { border-color: var(--accent-white); }
+.download-link:hover { opacity: 0.7; }
 
 .skill-list { border-top: 1px solid var(--line); }
 .skill-row {
@@ -720,13 +709,13 @@ em {
 }
 .skill-number { color: var(--accent-amber); font: 11px 'IBM Plex Mono'; font-weight: 600; }
 .tech-icon {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   background: var(--bg-surface);
-  border-radius: 4px;
+  border-radius: 8px;
 }
 .tech-icon img { width: 18px; height: 18px; object-fit: contain; }
 .skill-row h3 { font: 600 18px 'Space Grotesk'; margin: 0 0 4px; color: var(--text-title); }
@@ -750,19 +739,18 @@ em {
 .timeline-line {
   width: 8px;
   height: 8px;
-  border: 1px solid var(--accent-amber);
+  border: 2px solid var(--text-title);
   border-radius: 50%;
   position: relative;
-  background: var(--bg-base);
+  background: var(--bg-surface);
 }
 .timeline-line:after {
   content: '';
   position: absolute;
-  left: 3px;
+  left: 2px;
   top: 8px;
   height: 80px;
   border-left: 1px dotted var(--line-strong);
-  opacity: 0.6;
 }
 .timeline-item:last-child .timeline-line:after { display: none; }
 .timeline-item h3 { font: 600 18px 'Space Grotesk'; margin: 0 0 4px; color: var(--text-title); }
@@ -801,8 +789,9 @@ em {
   z-index: 2;
   background: var(--bg-surface);
   border: 1px solid var(--line);
-  padding: 24px;
-  border-radius: 6px;
+  padding: 26px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 }
 .contact-details a, .contact-details span {
   display: flex;
@@ -810,7 +799,7 @@ em {
   gap: 12px;
   color: var(--text-muted);
   font: 12px 'IBM Plex Mono';
-  padding-bottom: 10px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
   transition: color 0.2s ease;
 }
@@ -823,20 +812,20 @@ em {
   height: 580px;
   right: -120px;
   bottom: -180px;
-  opacity: 0.25;
+  opacity: 0.18;
   pointer-events: none;
 }
 .orbit-ring {
   position: absolute;
   inset: 0;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--text-title);
   border-radius: 50%;
   transform: rotate(25deg) skewX(-15deg);
 }
 .ring-two {
   inset: 70px -20px;
   transform: rotate(-18deg) skewX(12deg);
-  border-color: var(--line);
+  border-color: var(--accent-amber);
 }
 .orbit-dot {
   position: absolute;
@@ -856,13 +845,13 @@ em {
   justify-content: space-between;
   gap: 20px;
   border-top: 1px solid var(--line);
-  padding: 22px clamp(24px, 8vw, 140px);
+  padding: 24px clamp(24px, 8vw, 140px);
   color: var(--text-dim);
-  background: #0f1214;
+  background: var(--bg-subtle);
   font: 10px 'IBM Plex Mono';
   letter-spacing: 0.06em;
 }
-.site-footer a { color: var(--accent-amber); }
+.site-footer a { color: var(--text-title); font-weight: 600; }
 
 /* --------------------------------------------------------------------------
    PROJECT MODAL
@@ -874,8 +863,8 @@ em {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(14, 17, 19, 0.88);
-  backdrop-filter: blur(10px);
+  background: rgba(24, 24, 24, 0.6);
+  backdrop-filter: blur(8px);
 }
 .project-modal {
   position: relative;
@@ -885,13 +874,13 @@ em {
   width: 100%;
   background: var(--bg-surface);
   color: var(--text-title);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.25);
   animation: modalIn 0.22s var(--ease);
 }
-.project-modal > img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; background: #0d0f11; }
+.project-modal > img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; background: #dcd6cc; }
 .modal-content { padding: 40px; align-self: center; }
 .modal-content h2 { font: 700 32px / 1.1 'Space Grotesk'; letter-spacing: -0.04em; margin: 12px 0; color: var(--text-title); }
 .modal-content p { color: var(--text-muted); font-size: 15px; line-height: 1.65; }
@@ -901,28 +890,28 @@ em {
   margin: 24px 0;
   display: grid;
   gap: 4px;
-  background: var(--accent-amber-subtle);
-  border-radius: 0 4px 4px 0;
+  background: var(--pill-bg);
+  border-radius: 0 6px 6px 0;
 }
-.modal-outcome span { color: var(--accent-amber); font: 9px 'IBM Plex Mono'; letter-spacing: 0.12em; text-transform: uppercase; }
+.modal-outcome span { color: var(--pill-text); font: 9px 'IBM Plex Mono'; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
 .modal-outcome strong { font: 600 14px 'Space Grotesk'; color: var(--text-title); }
 .modal-close {
   position: absolute;
   right: 14px;
   top: 14px;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line-strong);
-  background: var(--bg-surface-elevated);
-  color: #fff;
-  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-title);
+  border-radius: 50%;
   cursor: pointer;
   z-index: 2;
   transition: all 0.2s ease;
 }
-.modal-close:hover { background: var(--accent-white); color: #121517; }
+.modal-close:hover { background: var(--text-title); color: #ffffff; }
 
 @keyframes modalIn {
   from { opacity: 0; transform: translateY(12px) scale(0.98); }
@@ -933,7 +922,7 @@ em {
    RESPONSIVE DESIGN
    -------------------------------------------------------------------------- */
 @media (max-width: 960px) {
-  .hero { grid-template-columns: 1fr; padding-top: 110px; min-height: auto; }
+  .hero { grid-template-columns: 1fr; padding-top: 105px; min-height: auto; }
   .hero-visual { min-height: 320px; }
   .proof-strip { grid-template-columns: 1fr 1fr; gap: 20px; }
   .proof-intro { grid-column: span 2; }
@@ -955,23 +944,23 @@ em {
     right: 16px;
     top: 68px;
     padding: 22px;
-    background: var(--bg-surface-elevated);
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
   }
   .nav-links.open { display: flex; }
-  .hero { padding: 80px 20px 60px; }
+  .hero { padding: 75px 20px 55px; }
   .hero h1 { font-size: clamp(38px, 10vw, 50px); }
   .hero-lede { font-size: 16px; }
   .hero-visual { min-height: 240px; margin-top: 10px; }
-  .projects-grid { grid-template-columns: 1fr; gap: 30px; }
+  .projects-grid { grid-template-columns: 1fr; gap: 28px; }
   .github-projects-grid { grid-template-columns: 1fr; gap: 18px; }
   .proof-strip { grid-template-columns: 1fr 1fr; padding: 24px 20px; }
-  .section-pad { padding: 75px 20px; }
+  .section-pad { padding: 70px 20px; }
   .skill-row { grid-template-columns: 28px 30px 1fr; gap: 12px; }
   .skill-check { display: none; }
   .timeline-item { grid-template-columns: 75px 24px 1fr; }
