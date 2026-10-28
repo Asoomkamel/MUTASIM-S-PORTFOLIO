@@ -236,3 +236,42 @@ body { font-size: 16px; }
 .github-project-tech { display:block; padding-top:12px; border-top:1px solid rgba(203,205,238,.13); color:#9295b1; font:10px/1.55 'IBM Plex Mono'; }
 @media (max-width:1000px) { .github-projects-grid { grid-template-columns:repeat(2,1fr); } }
 @media (max-width:680px) { .github-section:after { display:none; } .github-projects-grid { grid-template-columns:1fr; gap:18px; } .github-project-body { padding:16px; } .github-project-body h3 { font-size:19px; } .github-project-body p { min-height:0; font-size:14px; } }
+
+
+/* 2026 Polish: Enhanced legibility, Upwork button, project card contrast & modern accents */
+.button-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  font: 600 11px 'IBM Plex Mono';
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  border: 1px solid rgba(141, 124, 255, .45);
+  background: rgba(141, 124, 255, .08);
+  color: #f4f2ff;
+  border-radius: 2px;
+  transition: transform .2s var(--ease), background .2s ease, border-color .2s ease, color .2s ease;
+}
+.button-outline:hover {
+  transform: translateY(-3px);
+  background: rgba(141, 124, 255, .22);
+  border-color: #b9b0ff;
+  color: #ffffff;
+}
+.project-card p {
+  color: #c4c6dc !important;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.project-card {
+  transition: transform .25s var(--ease), border-color .25s ease;
+}
+.project-card:hover {
+  border-color: rgba(141, 124, 255, .5);
+}
+.project-stack {
+  color: #b9b0ff !important;
+  font: 10px/1.7 'IBM Plex Mono';
+  opacity: .95;
+}

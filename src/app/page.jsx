@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Bot,
   BrainCircuit,
+  Briefcase,
   Check,
   ChevronRight,
   CircuitBoard,
@@ -20,9 +21,21 @@ import {
   X,
 } from "lucide-react";
 
+function GithubIcon({ size = 16, ...props }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.92 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+    </svg>
+  );
+}
 
-function GithubIcon({ size = 16, ...props }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.92 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" /></svg>; }
-function LinkedinIcon({ size = 16, ...props }) { return <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.024-3.037-1.85-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.353V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.604 0 4.267 2.371 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM7.114 20.452H3.557V9h3.557v11.452z" /></svg>; }
+function LinkedinIcon({ size = 16, ...props }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.024-3.037-1.85-3.037-1.853 0-2.136 1.447-2.136 2.941v5.665H9.353V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.604 0 4.267 2.371 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 110-4.124 2.062 2.062 0 010 4.124zM7.114 20.452H3.557V9h3.557v11.452z" />
+    </svg>
+  );
+}
 
 const projects = [
   {
@@ -34,15 +47,27 @@ const projects = [
     image: "/mars-project-art.png",
     outcome: "6 robots · <150 ms perception · ±2 cm control",
     description:
-      "A centralized AI-driven logistics platform for indoor environments, connecting a PC fleet manager, Raspberry Pi bridge, and ESP32 real-time controllers.",
+      "A centralized AI-driven logistics platform for indoor environments, connecting a PC fleet manager, Raspberry Pi bridge, and ESP32 real-time controllers with real-time YOLOv8 perception.",
     stack: "ROS 2 · Nav2 · SLAM · YOLOv8 · ESP32 · FreeRTOS · Docker",
+  },
+  {
+    id: "suhob",
+    title: "SuhobERP & Soullight / Enterprise Operations & Commerce",
+    category: "Enterprise & Full-Stack",
+    tags: ["enterprise", "commerce", "web"],
+    kicker: "02 / ENTERPRISE PLATFORM",
+    image: "/coastal-precision-reference.png",
+    outcome: "5,500+ items · Live GPS Dispatch · Arabic RTL",
+    description:
+      "A production multi-portal ecosystem: Laravel 12 REST API backend, Arabic RTL Nuxt 3 storefront with live autocomplete search, and a Vue 3 operations dashboard with real-time technician GPS tracking.",
+    stack: "Laravel 12 · Vue 3 · Nuxt 3 (SSR) · MySQL 8.0 · Tailwind RTL · Docker · Android",
   },
   {
     id: "golden",
     title: "Golden Purity / Arabic Commerce",
     category: "E-commerce & SEO",
     tags: ["commerce", "web"],
-    kicker: "02 / DIGITAL PRODUCT",
+    kicker: "03 / DIGITAL PRODUCT",
     image: "/golden-purity-project-art.png",
     outcome: "Arabic RTL · 9 payment methods · analytics-ready",
     description:
@@ -54,7 +79,7 @@ const projects = [
     title: "Local AI / Private RAG Chatbot",
     category: "AI & Data",
     tags: ["ai", "web"],
-    kicker: "03 / INTELLIGENCE LAYER",
+    kicker: "04 / INTELLIGENCE LAYER",
     image: "/ai-rag-project-art.png",
     outcome: "Local inference · semantic chunking · privacy-first",
     description:
@@ -66,7 +91,7 @@ const projects = [
     title: "Embedded / Control Systems",
     category: "Embedded & Industrial",
     tags: ["embedded"],
-    kicker: "04 / PHYSICAL COMPUTING",
+    kicker: "05 / PHYSICAL COMPUTING",
     image: "/coastal-precision-reference.png",
     outcome: "PLC · FreeRTOS · sensors · physical prototypes",
     description:
@@ -78,7 +103,9 @@ const projects = [
 const githubProjects = [
   { repo: "MARS-Multi-Agent-Robotic-System", image: "/mars-robot-real.png", title: "MARS — Multi-Agent Robotic System", category: "Robotics & AI", tech: "ROS 2 · Nav2 · YOLOv8 · ESP32", description: "Multi-robot logistics platform with AI perception and real-time control." },
   { repo: "golden-purity", image: "/golden-purity-real.png", title: "Golden Purity — Arabic E-commerce", category: "Full-stack Commerce", tech: "Next.js · Supabase · TypeScript", description: "Arabic RTL commerce experience for water purification products." },
+  { repo: "image-captioning-project-with-pytorch", title: "PyTorch Image Captioning", category: "Deep Learning & Vision", tech: "PyTorch · CNN · Sequence Modeling · OpenCV", description: "Deep learning neural network generating descriptive natural captions from complex images." },
   { repo: "Local-AI-RAG-Chatbot", title: "Local AI RAG Chatbot", category: "AI & Data", tech: "Python · FastAPI · ChromaDB · Ollama", description: "Private document Q&A system with local inference and semantic retrieval." },
+  { repo: "forest-fire-prediction", title: "Forest Fire Prediction Pipeline", category: "Machine Learning & APIs", tech: "Python · Scikit-Learn · Flask · PostgreSQL", description: "End-to-end predictive machine learning pipeline with automated data preprocessing and web API." },
   { repo: "ESP32-microROS-Mobile-Robot", image: "/mars-robot-real.png", title: "ESP32 micro-ROS Mobile Robot", category: "Embedded Robotics", tech: "ESP32 · micro-ROS · FreeRTOS · C++", description: "Differential-drive robot with encoder odometry and RFID integration." },
   { repo: "Automated-Fuel-Filling-Machine-Unified", image: "/fuel-machine-real.jpg", title: "Automated Fuel Filling Machine", category: "Industrial Automation", tech: "Arduino · LabVIEW · RFID · PID · IoT", description: "IoT-integrated fuel dispensing system with smart monitoring." },
   { repo: "Robotic-Arm-with-Smartphone-Control", image: "/robotic-arm-design.png", title: "Robotic Arm with Smartphone Control", category: "Robotics & Embedded", tech: "Arduino · Servo Motors · Bluetooth · CAD", description: "A multi-joint robotic arm designed for smartphone-controlled movement." },
@@ -88,19 +115,20 @@ const githubProjects = [
 ];
 
 const skills = [
-  { label: "Full-stack & Commerce", iconUrl: "https://cdn.simpleicons.org/nextdotjs/ffffff", iconAlt: "Next.js logo", items: "Next.js · React · TypeScript · Supabase · FastAPI · Salla · APIs" },
-  { label: "Technical SEO", iconUrl: "https://cdn.simpleicons.org/googlesearchconsole/ffffff", iconAlt: "Google Search Console logo", items: "On-page SEO · structured data · hreflang · sitemaps · GA4 · Core Web Vitals" },
-  { label: "AI & Machine Learning", iconUrl: "https://cdn.simpleicons.org/pytorch/ffffff", iconAlt: "PyTorch logo", items: "PyTorch · YOLOv8 · RAG · LLM integration · computer vision · XGBoost" },
-  { label: "Robotics & Embedded", iconUrl: "https://cdn.simpleicons.org/ros/ffffff", iconAlt: "ROS logo", items: "ROS 2 · Nav2 · SLAM · ESP32 · FreeRTOS · PCB · sensor fusion" },
-  { label: "Control & Industrial", iconUrl: "https://cdn.simpleicons.org/siemens/ffffff", iconAlt: "Siemens logo", items: "PID · Siemens PLC · TIA Portal · Factory IO · LabVIEW · MATLAB" },
-  { label: "Digital Growth", iconUrl: "https://cdn.simpleicons.org/googleanalytics/ffffff", iconAlt: "Google Analytics logo", items: "Social media · content planning · keyword research · conversion optimization" },
+  { label: "Full-Stack & Enterprise Systems", iconUrl: "https://cdn.simpleicons.org/laravel/ffffff", iconAlt: "Laravel logo", items: "Laravel 12 · Vue 3 · Nuxt 3 (SSR) · Next.js · React · TypeScript · MySQL · PostgreSQL · REST APIs" },
+  { label: "AI & Machine Learning", iconUrl: "https://cdn.simpleicons.org/pytorch/ffffff", iconAlt: "PyTorch logo", items: "PyTorch · YOLOv8 · RAG · LLM integration · computer vision · Scikit-learn · FastAPI" },
+  { label: "Robotics & Embedded", iconUrl: "https://cdn.simpleicons.org/ros/ffffff", iconAlt: "ROS logo", items: "ROS 2 · Nav2 · SLAM · ESP32 · FreeRTOS · micro-ROS · PCB · sensor fusion" },
+  { label: "Control & Industrial", iconUrl: "https://cdn.simpleicons.org/siemens/ffffff", iconAlt: "Siemens logo", items: "PID · Siemens PLC (S7-1200/1500) · TIA Portal · Factory IO · LabVIEW · MATLAB" },
+  { label: "Technical SEO & Commerce", iconUrl: "https://cdn.simpleicons.org/googlesearchconsole/ffffff", iconAlt: "Google Search Console logo", items: "Arabic RTL · Salla · on-page SEO · structured data · GA4 · Core Web Vitals" },
+  { label: "Cloud & DevOps Infrastructure", iconUrl: "https://cdn.simpleicons.org/docker/ffffff", iconAlt: "Docker logo", items: "Docker · Linux/VPS · Vercel · Git/GitHub · Database schema design & optimization" },
 ];
 
 const timeline = [
-  ["2026", "B.Eng. completed — 1st in class", "Computer & Control Engineering · Sana'a University · 90%"],
-  ["2026", "MARS capstone completed", "Multi-agent robotics system with AI perception and real-time control"],
+  ["2026", "B.Eng. completed — 1st in class", "Computer & Control Engineering · Sana'a University · 90% distinction"],
+  ["2026", "MARS capstone completed", "Multi-agent robotics logistics system with AI perception and real-time control"],
+  ["2025–26", "Enterprise ERP & SaaS Architecture", "Production systems: field service dispatch, live technician GPS, and e-commerce"],
   ["2025", "Shamlan Factory training", "Siemens S7-1200/1500 PLC programming on live industrial equipment"],
-  ["2024–25", "AI, web & embedded systems", "RAG chatbots, e-commerce, computer vision, IoT automation, and control projects"],
+  ["2024–25", "AI, web & embedded systems", "RAG chatbots, computer vision pipelines, IoT automation, and control systems"],
   ["2020", "Teaching and communication", "English Language Instructor · TESOL methodology · Sana'a"],
 ];
 
@@ -131,10 +159,15 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <div className="hero-profile"><img src="/profile.jpg" alt="Mutasim Makin" /><span>MM / 01</span></div><div className="eyebrow"><span className="pulse-dot" /> AVAILABLE FOR SELECTED ROLES / 2026</div>
+          <div className="hero-profile"><img src="/profile.jpg" alt="Mutasim Makin" /><span>MM / 01</span></div>
+          <div className="eyebrow"><span className="pulse-dot" /> AVAILABLE FOR CONTRACTS & UPWORK / 2026</div>
           <h1>I build <em>useful digital products</em> and intelligent systems.</h1>
-          <p className="hero-lede">Computer & Control Engineer focused on full-stack products, e-commerce, technical SEO, AI, robotics, and embedded systems.</p>
-          <div className="hero-actions"><a className="button button-primary" href="#work">View my work <ArrowUpRight size={17} /></a><a className="text-link" href="mailto:mutasimalkamil@gmail.com">Contact me <ChevronRight size={16} /></a></div>
+          <p className="hero-lede">Computer & Control Engineer focused on full-stack web platforms, enterprise ERPs, e-commerce, AI/ML pipelines, and autonomous robotics.</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#work">Explore Work <ArrowUpRight size={17} /></a>
+            <a className="button button-outline" href="https://www.upwork.com" target="_blank" rel="noreferrer"><Briefcase size={15} /> Work on Upwork</a>
+            <a className="text-link" href="mailto:mutasimalkamil@gmail.com">Contact Me <ChevronRight size={16} /></a>
+          </div>
         </div>
         <div className="hero-visual">
           <img src="/coastal-precision-reference.png" alt="Abstract technical contour drawing representing Mutasim's systems work" />
@@ -145,16 +178,16 @@ export default function Home() {
       </section>
 
       <section className="proof-strip" id="about">
-        <div className="proof-intro"><SectionLabel index="00">Profile</SectionLabel><p>I turn complex engineering ideas into clear, working products.</p></div>
-        <div className="metric"><strong>01</strong><span>in class<br />4 years</span></div>
+        <div className="proof-intro"><SectionLabel index="00">Profile</SectionLabel><p>I turn complex engineering challenges into scalable, production-grade systems.</p></div>
+        <div className="metric"><strong>01</strong><span>in class<br />4 years (90%)</span></div>
         <div className="metric"><strong>06</strong><span>robots<br />coordinated</span></div>
-        <div className="metric"><strong>09</strong><span>payment methods<br />in one store</span></div>
-        <div className="metric"><strong>90%</strong><span>engineering<br />final score</span></div>
+        <div className="metric"><strong>5.5k+</strong><span>catalog products<br />managed in ERP</span></div>
+        <div className="metric"><strong>100%</strong><span>Arabic RTL &<br />production-ready</span></div>
       </section>
 
       <section className="work-section section-pad" id="work">
-        <div className="section-heading"><div><SectionLabel index="01">Projects</SectionLabel><h2>Selected <em>work</em>.</h2></div><p>Explore projects across software, AI, robotics, e-commerce, and embedded systems.</p></div>
-        <div className="filter-row"><span>INDEX / {visibleProjects.length.toString().padStart(2, "0")} SYSTEMS</span><div>{[["all", "All"], ["commerce", "E-commerce"], ["ai", "AI / ML"], ["robotics", "Robotics"], ["embedded", "Embedded"]].map(([key, label]) => <button className={filter === key ? "active" : ""} key={key} onClick={() => setFilter(key)}>{label}</button>)}</div></div>
+        <div className="section-heading"><div><SectionLabel index="01">Projects</SectionLabel><h2>Selected <em>work</em>.</h2></div><p>Explore production systems across enterprise software, AI, robotics, e-commerce, and embedded computing.</p></div>
+        <div className="filter-row"><span>INDEX / {visibleProjects.length.toString().padStart(2, "0")} SYSTEMS</span><div>{[["all", "All"], ["enterprise", "Enterprise & Web"], ["commerce", "E-commerce"], ["ai", "AI / ML"], ["robotics", "Robotics"], ["embedded", "Embedded"]].map(([key, label]) => <button className={filter === key ? "active" : ""} key={key} onClick={() => setFilter(key)}>{label}</button>)}</div></div>
         <div className="projects-grid">{visibleProjects.map((project, index) => <article className={`project-card ${index === 0 ? "project-featured" : ""}`} key={project.id} onClick={() => setSelected(project)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && setSelected(project)}>
           <div className="project-image"><img src={project.image} alt="" /><span className="project-kicker">{project.kicker}</span><span className="project-arrow"><ArrowUpRight size={20} /></span></div>
           <div className="project-meta"><span>{project.category}</span><span>{project.outcome}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-stack">{project.stack}</div>
@@ -170,19 +203,33 @@ export default function Home() {
       </section>
 
       <section className="capabilities section-pad" id="capabilities">
-        <div className="capability-aside"><SectionLabel index="03">Skills</SectionLabel><h2>What I <em>do</em>.</h2><p>Engineering, digital products, SEO, and automation—organized around practical outcomes.</p><a href="/Mutasim_Makin_CV_Reordered.pdf" className="download-link">Download CV <Download size={15} /></a></div>
+        <div className="capability-aside"><SectionLabel index="03">Skills</SectionLabel><h2>What I <em>do</em>.</h2><p>Engineering, scalable architectures, SEO, and automation—organized around practical business outcomes.</p><a href="/Mutasim_Makin_CV_Reordered.pdf" className="download-link">Download CV <Download size={15} /></a></div>
         <div className="skill-list">{skills.map(({ label, iconUrl, iconAlt, items }, i) => <div className="skill-row" key={label}><span className="skill-number">0{i + 1}</span><span className="tech-icon"><img src={iconUrl} alt={iconAlt} /></span><div><h3>{label}</h3><p>{items}</p></div><Check size={16} className="skill-check" /></div>)}</div>
       </section>
 
       <section className="journey section-pad" id="journey">
-        <div className="section-heading"><div><SectionLabel index="04">Journey</SectionLabel><h2>Experience & <em>education</em>.</h2></div><p>A short timeline of the work and learning behind these projects.</p></div>
+        <div className="section-heading"><div><SectionLabel index="04">Journey</SectionLabel><h2>Experience & <em>education</em>.</h2></div><p>A timeline of the work, training, and achievements behind these projects.</p></div>
         <div className="timeline">{timeline.map(([year, title, desc]) => <div className="timeline-item" key={title}><span className="timeline-year">{year}</span><span className="timeline-line" /><div><h3>{title}</h3><p>{desc}</p></div></div>)}</div>
       </section>
 
       <section className="contact-section" id="contact">
         <div className="contact-orbit"><div className="orbit-ring ring-one" /><div className="orbit-ring ring-two" /><div className="orbit-dot" /></div>
-        <div className="contact-copy"><SectionLabel index="05">Contact</SectionLabel><h2>Let’s build something <em>useful</em>.</h2><p>Open to full-stack, e-commerce, SEO, AI automation, robotics, and digital product roles.</p><a className="button button-copper" href="mailto:mutasimalkamil@gmail.com">Email Mutasim <Mail size={17} /></a></div>
-        <div className="contact-details"><a href="mailto:mutasimalkamil@gmail.com"><Mail size={16} /> mutasimalkamil@gmail.com</a><a href="https://www.linkedin.com/in/mutasim-al-kamil" target="_blank" rel="noreferrer"><LinkedinIcon size={16} /> LinkedIn / mutasim-al-kamil</a><a href="https://github.com/Asoomkamel" target="_blank" rel="noreferrer"><GithubIcon size={16} /> GitHub / Asoomkamel</a><span><MapPin size={16} /> Riyadh, Saudi Arabia · open to remote</span></div>
+        <div className="contact-copy">
+          <SectionLabel index="05">Contact</SectionLabel>
+          <h2>Let’s build something <em>useful</em>.</h2>
+          <p>Available for full-stack engineering, enterprise SaaS/ERPs, e-commerce, AI automation, and robotics contracts.</p>
+          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
+            <a className="button button-copper" href="mailto:mutasimalkamil@gmail.com">Email Mutasim <Mail size={17} /></a>
+            <a className="button button-outline" href="https://www.upwork.com" target="_blank" rel="noreferrer"><Briefcase size={15} /> Hire on Upwork</a>
+          </div>
+        </div>
+        <div className="contact-details">
+          <a href="mailto:mutasimalkamil@gmail.com"><Mail size={16} /> mutasimalkamil@gmail.com</a>
+          <a href="https://www.linkedin.com/in/mutasim-al-kamil" target="_blank" rel="noreferrer"><LinkedinIcon size={16} /> LinkedIn / mutasim-al-kamil</a>
+          <a href="https://github.com/Asoomkamel" target="_blank" rel="noreferrer"><GithubIcon size={16} /> GitHub / Asoomkamel</a>
+          <a href="https://www.upwork.com" target="_blank" rel="noreferrer"><Briefcase size={16} /> Upwork / Available for Projects</a>
+          <span><MapPin size={16} /> Riyadh, Saudi Arabia · open to remote</span>
+        </div>
       </section>
 
       <footer className="site-footer"><span>© 2026 Mutasim Makin Ahmed Abdullah Mohammed</span><span>Designed as a working document, not a monument.</span><span>↑ <a href="#top">Back to top</a></span></footer>
