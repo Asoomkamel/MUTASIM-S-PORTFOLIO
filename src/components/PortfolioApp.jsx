@@ -196,6 +196,14 @@ const PROJECTS = [
 
 const GITHUB_PROJECTS = [
   {
+    repo: "mars-ros2-research-paper",
+    image: "/opt-mars-robot.jpg",
+    title: "MARS Peer-Reviewed Research Paper (USTJET · DOI: 10.59222/ustjet.4.2.3)",
+    category: "Published Research",
+    tech: ["ROS 2", "YOLOv8 RGB-D", "ESP32 FreeRTOS", "DOI"],
+    description: "First-author peer-reviewed paper in USTJET Vol. 4(2), pp. 39–68 (2026): 100% sim / 89% physical success, 0 collisions, p=0.038.",
+  },
+  {
     repo: "suhob-ecommerce-architecture",
     image: "/opt-suhob-erp.jpg",
     title: "Suhob E-Commerce Platform — Architecture Case Study",
