@@ -70,6 +70,12 @@ export const metadata = {
   publisher: 'Mutasim Makin Alkamil',
   alternates: {
     canonical: '/',
+    languages: {
+      en: '/',
+      ar: '/ar',
+      'ar-SA': '/ar',
+      'x-default': '/',
+    },
   },
   icons: {
     icon: [
@@ -374,7 +380,15 @@ const structuredData = {
           name: 'ما هي خبرات ومهارات المهندس معتصم مكين الكامل؟',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'معتصم مكين الكامل خبير في تحسين ظهور الصفحات والمتاجر الإلكترونية والملفات التعريفية في محركات البحث (SEO) ومحركات الذكاء الاصطناعي (GEO)، ومحترف في تصميم وتطوير المتاجر الإلكترونية والثيمات المخصصة وبناء أنظمة ERP باستخدام حزمة Laravel للواجهة الخلفية و Nuxt.js للواجهة الأمامية و Vue.js للوحات التحكم و MySQL لقواعد البيانات، إضافةً إلى خبرته الهندسية العميقة في الأنظمة المدمجة (Embedded Systems) والدرونز (Drones/UAVs) والروبوتات (ROS 2) وإنترنت الأشياء (IoT) والأتمتة الصناعية (Siemens PLC) والذكاء الاصطناعي (AI/ML/RAG).',
+            text: 'معتصم مكين الكامل مهندس حاسوب وتحكم مقيم في الرياض، السعودية (الأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%). يختص بهندسة المنظومات المؤسسية الكبرى (متاجر Laravel وNuxt 3 وVue 3 وMySQL، وأنظمة ERP بـ .NET 10 وPostgreSQL 18 وReact Native Offline-First)، ووكلاء الذكاء الاصطناعي المستقلين وبروتوكول MCP وتحصين OWASP LLM Top 10، وتحسين محركات البحث والذكاء الاصطناعي (SEO & GEO)، إضافةً إلى الروبوتات (MARS / ROS 2) والدرونز والأنظمة المدمجة والأتمتة الصناعية (Siemens PLC).',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'ما هي أبرز المنظومات المؤسسية والمشاريع الإنتاجية التي بناها معتصم مكين الكامل؟',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'أبرز منظوماته الإنتاجية الموثّقة على GitHub: (1) معمارية متجر سُحب suhob-ecommerce-architecture بـ Nuxt 3 SSR وLaravel 10 مع 6+ بوابات دفع وBNPL وخفض زمن الاستجابة بنسبة 99%؛ (2) منظومة ERP للصيانة الميدانية field-service-erp- من 4 تطبيقات (.NET 10، PostgreSQL 18 بـ 57 مرحلة ترحيل دون توقف، React 18، وReact Native Offline-First SQLite v29) وحوكمة مالية SoD؛ (3) منظومة الذكاء الاصطناعي وأتمتة الـ ERP enterprise-ai-erp-omnichannel-architecture بوكيل واتساب/صوت 24/7 وخادم MCP وتحصين OWASP LLM Top 10 (45/45 سيناريو)؛ إضافةً إلى نظام الروبوتات اللوجستي MARS (6 روبوتات بـ ROS 2 وYOLOv8).',
           },
         },
       ],
