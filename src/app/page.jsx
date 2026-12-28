@@ -569,7 +569,7 @@ function AnimatedCounter({ target, prefix = "", suffix = "" }) {
 
 export default function Home() {
   const [lang, setLang] = useState("en");
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState(null);
   const [modalImage, setModalImage] = useState(null);

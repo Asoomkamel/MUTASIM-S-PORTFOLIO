@@ -5,6 +5,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root,
+html[data-theme="light"] {
+  --bg-base: #f4f8fc;
+  --bg-elevated: #eaf2fa;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-solid: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(12, 134, 200, 0.38);
+
+  --text-title: #071b42;
+  --text-main: #334155;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+
+  --cyan: #0c86c8;
+  --cyan-strong: #0369a1;
+  --indigo: #4f46e5;
+  --emerald: #059669;
+  --pill-bg: rgba(12, 134, 200, 0.1);
+  --pill-border: rgba(12, 134, 200, 0.26);
+  --spotlight: rgba(12, 134, 200, 0.1);
+  --grid-dot: rgba(15, 23, 42, 0.08);
+  --shadow-card: 0 18px 42px rgba(7, 27, 66, 0.08);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 html[data-theme="dark"] {
   --bg-base: #060913;
   --bg-elevated: #0b1120;
@@ -28,32 +54,6 @@ html[data-theme="dark"] {
   --spotlight: rgba(56, 189, 248, 0.16);
   --grid-dot: rgba(148, 163, 184, 0.14);
   --shadow-card: 0 22px 54px rgba(2, 6, 23, 0.55);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-html[data-theme="light"] {
-  --bg-base: #f4f8fc;
-  --bg-elevated: #eaf2fa;
-  --bg-card: rgba(255, 255, 255, 0.9);
-  --bg-card-solid: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.86);
-  --line: rgba(15, 23, 42, 0.1);
-  --line-strong: rgba(12, 134, 200, 0.38);
-
-  --text-title: #071b42;
-  --text-main: #334155;
-  --text-muted: #475569;
-  --text-dim: #64748b;
-
-  --cyan: #0c86c8;
-  --cyan-strong: #0369a1;
-  --indigo: #4f46e5;
-  --emerald: #059669;
-  --pill-bg: rgba(12, 134, 200, 0.1);
-  --pill-border: rgba(12, 134, 200, 0.26);
-  --spotlight: rgba(12, 134, 200, 0.1);
-  --grid-dot: rgba(15, 23, 42, 0.08);
-  --shadow-card: 0 18px 42px rgba(7, 27, 66, 0.08);
 }
 
 * { box-sizing: border-box; }
@@ -92,7 +92,7 @@ img { display: block; max-width: 100%; }
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #060913;
+  background: var(--bg-base);
   display: flex;
   flex-direction: column;
   align-items: center;
