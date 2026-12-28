@@ -14,7 +14,10 @@ STRICT VERIFIED PROFILE OF ENG. MUTASIM MAKIN ALKAMIL:
   5. Applied AI, ML & RAG: PyTorch, YOLOv8, Local RAG Chatbots (FastAPI, LangChain, ChromaDB, Ollama, Docker), Computer Vision, Scikit-Learn.
 - Flagship Projects (with live demo videos in the portfolio):
   - MARS (Multi-Agent Robotic System): 6 coordinated indoor logistics robots, <150ms YOLOv8 perception, ±2cm Nav2 control, ROS 2 + Raspberry Pi + ESP32.
-  - SuhobERP & Soullight: Production multi-portal ERP & e-commerce managing 5,500+ items with live technician GPS dispatch (Laravel 12, Nuxt 3, Vue 3, MySQL).
+  - SuhobERP & Soullight: Production multi-portal ERP & e-commerce managing 5,500+ items with live technician GPS dispatch (Laravel 10/12, Nuxt 3, Vue 3, MySQL). Public case studies on GitHub:
+    * suhob-ecommerce-architecture (Headless Saudi E-Commerce, 6+ FinTech/BNPL gateways, 99% latency reduction 27.2s→229ms, Dual CAPI & GEO): https://github.com/Asoomkamel/suhob-ecommerce-architecture
+    * field-service-erp- (4-App Enterprise ERP: .NET 10, PostgreSQL 18 with 57 zero-downtime phases, React 18, WinForms/WebView2, React Native Offline-First SQLite v29 Outbox, SignalR, SoD): https://github.com/Asoomkamel/field-service-erp-
+    * enterprise-ai-erp-omnichannel-architecture (Autonomous 24/7 WhatsApp/Voice AI Agent, MCP Server, Hybrid LLM, Lifelong Customer Memory, HITL Auto-Drafting, OWASP LLM Top 10, 45/45 benchmarks): https://github.com/Asoomkamel/enterprise-ai-erp-omnichannel-architecture
   - Security ERP: Bilingual Arabic/English ERP for security operations, HR, contracts & payroll (TypeScript, Supabase).
   - Golden Purity: Arabic RTL e-commerce platform (Next.js, TypeScript, Supabase, 9 payment methods).
   - Local AI RAG Chatbot: Private document Q&A system (Python, FastAPI, ChromaDB, Ollama).
@@ -44,10 +47,10 @@ function localFallbackReply(message, lang) {
       : "Eng. Mutasim specializes deeply in **Robotics, Drones (UAVs), Embedded Systems & Industrial Automation**:\n• **MARS Capstone:** 6 coordinated autonomous logistics robots (ROS 2, Nav2, YOLOv8 <150ms perception, ±2cm precision, ESP32/FreeRTOS).\n• **Hardware & PLC:** 6-DOF Smartphone Robotic Arm, Automated RFID/LabVIEW Fuel Machine, Dual-Axis Solar Tracker, and Siemens S7-1200/1500 PLC automation.\nYou can watch the **live demo videos** directly inside the Projects section!";
   }
 
-  if (/(erp|laravel|nuxt|vue|store|ecommerce|shop|suhob|golden|theme|salla|متجر|متاجر|ثيم|سله|سلة|لارافيل|ويب|موقع)/.test(q)) {
+  if (/(erp|laravel|nuxt|vue|store|ecommerce|shop|suhob|golden|theme|salla|mcp|agent|dotnet|\.net|متجر|متاجر|ثيم|سله|سلة|لارافيل|ويب|موقع|وكيل)/.test(q)) {
     return isAr
-      ? "المهندس معتصم متخصص في بناء **المتاجر الإلكترونية والثيمات المخصصة وأنظمة ERP المؤسسية** بحزمة متكاملة (**Laravel 12 · Nuxt 3 SSR · Vue 3 · MySQL** و**Next.js / Supabase**):\n• **منظومة SuhobERP:** تدير أكثر من 5,500 صنف مع تتبع فنيين حي عبر GPS.\n• **Security ERP:** نظام ثنائي اللغة للعمليات الأمنية والموارد البشرية والرواتب.\n• **Golden Purity:** متجر عربي RTL متكامل بـ 9 وسائل دفع."
-      : "Mutasim architects production **E-Commerce stores, custom RTL themes, and Enterprise ERP systems** using **Laravel 12, Nuxt 3 (SSR), Vue 3, MySQL**, and **Next.js / Supabase**:\n• **SuhobERP:** Multi-portal ecosystem managing 5,500+ products with live GPS technician dispatch.\n• **Security ERP:** Bilingual Arabic/English ERP for operations, HR, contracts & payroll.\n• **Golden Purity:** High-conversion Arabic RTL store with 9 payment gateways.";
+      ? "المهندس معتصم متخصص في بناء **المنظومات المؤسسية المتكاملة (E-Commerce + ERP + AI Agents)**، ومن أبرز دراساته المعمارية الموثّقة على GitHub:\n• **معمارية متجر سُحب (`suhob-ecommerce-architecture`):** `Nuxt 3 SSR · Laravel 10 · Vue 3 · MySQL`، أكثر من 6 بوابات دفع وBNPL، وخفض زمن الاستجابة بنسبة 99% (`27.2s → 229ms`).\n• **منظومة ERP الصيانة الميدانية (`field-service-erp-`):** 4 تطبيقات متكاملة (`.NET 10 · PostgreSQL 18 · React 18 · React Native Offline-First`) بـ 57 مرحلة ترحيل دون توقف وحوكمة مالية.\n• **منظومة الذكاء الاصطناعي وأتمتة الـ ERP (`enterprise-ai-erp-omnichannel-architecture`):** وكيل واتساب/صوت ذكي 24/7، خادم `MCP`، وتحصين `OWASP LLM Top 10`."
+      : "Mutasim architects production **Enterprise Ecosystems (E-Commerce + Field-Service ERP + Autonomous AI Agents)**, documented in his public GitHub case studies:\n• **Suhob E-Commerce Architecture (`suhob-ecommerce-architecture`):** `Nuxt 3 SSR · Laravel 10 · Vue 3 · MySQL`, 6+ FinTech/BNPL gateways, 99% latency reduction (`27.2s → 229ms`), Dual CAPI & SEO/GEO.\n• **Field Service & Multi-Branch ERP (`field-service-erp-`):** 4-app ecosystem (`.NET 10 · PostgreSQL 18 · React 18 · React Native Offline-First SQLite v29`), 57 zero-downtime migration phases & SoD governance.\n• **Enterprise AI Operations (`enterprise-ai-erp-omnichannel-architecture`):** 24/7 WhatsApp/Voice AI Agent, `MCP` Server, Hybrid LLM & `OWASP LLM Top 10` hardening (45/45 verified scenarios).";
   }
 
   if (/(seo|geo|search|google|ai|rag|pytorch|ml|chatbot|ذكاء|بحث|قوقل|جوجل|شاتبوت|سيو)/.test(q)) {

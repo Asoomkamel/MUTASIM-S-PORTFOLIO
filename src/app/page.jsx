@@ -194,6 +194,30 @@ const PROJECTS = [
 
 const GITHUB_PROJECTS = [
   {
+    repo: "suhob-ecommerce-architecture",
+    image: "/opt-suhob-erp.jpg",
+    title: "Suhob E-Commerce Platform — Architecture Case Study",
+    category: "E-Commerce & FinTech",
+    tech: ["Nuxt 3 SSR", "Laravel 10", "Vue 3", "SEO/GEO"],
+    description: "Headless Saudi e-commerce architecture with 6+ FinTech/BNPL gateways, 99% latency reduction (27.2s→229ms), and Dual CAPI/GEO.",
+  },
+  {
+    repo: "field-service-erp-",
+    image: "/proj-security-erp.jpg",
+    title: "Field Service & Multi-Branch Operations ERP",
+    category: "Enterprise ERP",
+    tech: [".NET 10", "PostgreSQL 18", "React Native", "SignalR"],
+    description: "4-app enterprise ERP with 57 zero-downtime migration phases, Offline-First SQLite v29 Sync Outbox, and SoD financial governance.",
+  },
+  {
+    repo: "enterprise-ai-erp-omnichannel-architecture",
+    image: "/opt-ai-rag.jpg",
+    title: "Enterprise AI Operations — Omnichannel Agent & MCP",
+    category: "AI Agents & ERP",
+    tech: ["MCP Server", "Hybrid LLM", "OWASP LLM", "WhatsApp API"],
+    description: "Autonomous 24/7 WhatsApp/Voice AI agent with lifelong customer memory, HITL ERP auto-drafting, and 45/45 verified scenarios.",
+  },
+  {
     repo: "MARS-Multi-Agent-Robotic-System",
     image: "/opt-mars-robot.jpg",
     gallery: ["/opt-mars-robot.jpg", "/opt-mars-dashboard.jpg", "/mars-architecture.png"],
