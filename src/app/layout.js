@@ -68,6 +68,9 @@ export const metadata = {
     shortcut: '/mutasim-monogram.png',
     apple: '/mutasim-monogram.png',
   },
+  verification: {
+    google: 'AEwHDsCdvA1bjLHKvYjFF6vtDbiZGs8_NwHHdMDtdXc',
+  },
   openGraph: {
     type: 'profile',
     url: SITE_URL,
