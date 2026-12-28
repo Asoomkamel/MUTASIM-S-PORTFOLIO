@@ -12,6 +12,11 @@ STRICT VERIFIED PROFILE OF ENG. MUTASIM MAKIN ALKAMIL:
   3. Robotics, Drones (UAVs) & Embedded Systems: ROS 2, Nav2, SLAM, YOLOv8, ESP32, FreeRTOS, micro-ROS, Arduino, IoT, PCB Design, Sensor Fusion.
   4. Industrial Automation & Control: Siemens PLC (S7-300/1200/1500), TIA Portal, PID Control, SCADA, LabVIEW, MATLAB (trained at Shamlan Factory on live industrial PLC lines).
   5. Applied AI, ML & RAG: PyTorch, YOLOv8, Local RAG Chatbots (FastAPI, LangChain, ChromaDB, Ollama, Docker), Computer Vision, Scikit-Learn.
+- Peer-Reviewed Research Publication (First Author):
+  - Title: "MARS: A Three-Tier ROS 2 Multi-Robot Service System with YOLO-RGB-D Semantic Navigation and Dual ESP32 Embedded Control"
+  - Journal: UST Journal for Engineering and Technology (USTJET), ISSN 2959-3166, Vol. 4, Issue 2, pp. 39–68 (Dec 2026), DOI: 10.59222/ustjet.4.2.3
+  - URL: https://journals.ust.edu.ye/USTJET/article/view/464 (PDF: https://journals.ust.edu.ye/USTJET/article/download/464/174)
+  - Verified Results: 100% simulation / 89% physical success, 0 inter-robot collisions, 6.2 ± 1.8 s deadlock recovery, battery-aware dispatch eliminating mid-task failures (p = 0.038), jitter-free ESP-IDF dual-core FreeRTOS control.
 - Flagship Projects (with live demo videos in the portfolio):
   - MARS (Multi-Agent Robotic System): 6 coordinated indoor logistics robots, <150ms YOLOv8 perception, ±2cm Nav2 control, ROS 2 + Raspberry Pi + ESP32.
   - SuhobERP & Soullight: Production multi-portal ERP & e-commerce managing 5,500+ items with live technician GPS dispatch (Laravel 10/12, Nuxt 3, Vue 3, MySQL). Public case studies on GitHub:
@@ -39,6 +44,12 @@ function localFallbackReply(message, lang) {
     return isAr
       ? "يسعدني ربطك مباشرةً بالمهندس **معتصم مكين الكامل** (مقيم في الرياض ومتاح عن بُعد):\n• **واتساب مباشر:** +966 59 915 1905\n• **البريد الإلكتروني:** mutasimalkamil@gmail.com\n• **GitHub:** github.com/Asoomkamel\nيمكنك الضغط على زر الواتساب الأخضر في الموقع للتواصل الفوري!"
       : "You can reach **Eng. Mutasim Makin Alkamil** directly (Riyadh, KSA & remote):\n• **WhatsApp:** +966 59 915 1905\n• **Email:** mutasimalkamil@gmail.com\n• **GitHub:** github.com/Asoomkamel\nFeel free to click the green WhatsApp button for an instant reply!";
+  }
+
+  if (/(paper|publish|journal|doi|research|ustjet|ورقة|ورقه|بحث|منشور|مجلة|مجله|علمي)/.test(q)) {
+    return isAr
+      ? "نشر المهندس **معتصم مكين الكامل** (كمؤلف أول) ورقة بحثية محكّمة في مجلة **USTJET** (ISSN `2959-3166`، المجلد 4، العدد 2، ص 39–68، ديسمبر 2026):\n• **العنوان:** *MARS: A Three-Tier ROS 2 Multi-Robot Service System with YOLO-RGB-D Semantic Navigation and Dual ESP32 Embedded Control*\n• **المعرّف الرقمي (DOI):** `10.59222/ustjet.4.2.3`\n• **أبرز النتائج:** نجاح 100% في المحاكاة و89% على الروبوتات الفعلية، **صفر تصادمات**، وإزالة إخفاقات البطارية بدلالة إحصائية (`p = 0.038`).\n• **الرابط الرسمي:** https://journals.ust.edu.ye/USTJET/article/view/464"
+      : "**Eng. Mutasim Makin Alkamil** is First Author of a peer-reviewed research paper published in **USTJET** (ISSN `2959-3166`, Vol. 4, Issue 2, pp. 39–68, Dec 2026):\n• **Title:** *MARS: A Three-Tier ROS 2 Multi-Robot Service System with YOLO-RGB-D Semantic Navigation and Dual ESP32 Embedded Control*\n• **DOI:** `10.59222/ustjet.4.2.3`\n• **Verified Results:** 100% simulation / 89% physical success, **0 inter-robot collisions**, 6.2 ± 1.8 s deadlock recovery, and statistically significant elimination of battery failures (`p = 0.038`).\n• **Read Paper:** https://journals.ust.edu.ye/USTJET/article/view/464";
   }
 
   if (/(mars|robot|drone|uav|ros|esp32|embedded|plc|siemens|solar|fuel|روبوت|درون|طائر|مسير|مدمج|تحكم|وقود|شمس)/.test(q)) {

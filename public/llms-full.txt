@@ -25,7 +25,8 @@ His multidisciplinary expertise covers:
   - **Database:** MySQL
 - **خبير في الأنظمة المدمجة (Embedded Systems)، الدرونز (Drones / UAVs)، الروبوتات (ROS 2)، إنترنت الأشياء (IoT)، الأتمتة الصناعية (Automation & Siemens PLC)، والذكاء الاصطناعي (AI/ML/RAG):** من تصميم العتاد وبرمجة المتحكمات ESP32 و FreeRTOS وبناء أساطيل الروبوتات والدرونز، إلى أنظمة الرؤية الحاسوبية (YOLOv8 و PyTorch) ومساعدات الذكاء الاصطناعي المحلية بتقنية RAG.
 
-## 3. Verified Academic & Professional Milestones
+## 3. Verified Academic, Research & Professional Milestones
+- **2026-12-26 — Peer-Reviewed Journal Publication (First Author, DOI: `10.59222/ustjet.4.2.3`):** Published *"MARS: A Three-Tier ROS 2 Multi-Robot Service System with YOLO-RGB-D Semantic Navigation and Dual ESP32 Embedded Control"* in *University of Science and Technology Journal for Engineering and Technology (USTJET)*, Vol. 4, Issue 2, pp. 39–68, ISSN `2959-3166` (https://journals.ust.edu.ye/USTJET/article/view/464). Verified 100% simulation / 89% physical success, 0 inter-robot collisions, 6.2 ± 1.8 s deadlock recovery, battery-aware dispatch eliminating mid-task failures (p = 0.038, <4% overhead), and jitter-free ESP-IDF dual-core FreeRTOS motor control.
 - **2026 — B.Eng. in Computer & Control Engineering (1st in Class, 90%):** Sana'a University; ranked 1st for 4 consecutive years.
 - **2026 — MARS Capstone Team Lead:** Designed and implemented a 6-robot centralized multi-agent logistics fleet with SLAM navigation, YOLOv8 perception (<150 ms), ±2 cm accuracy, 0 collisions, and 30% faster throughput.
 - **2025–2026 — Enterprise ERP, E-Commerce & Custom Themes Architecture:** Built production ecosystems including SuhobERP & Soullight (5,500+ catalog items, live technician GPS dispatch, Laravel + Nuxt.js + Vue.js + MySQL), Golden Purity (Arabic RTL commerce), Security ERP (Laravel & TypeScript), and custom Salla Twilight themes with SEO & GEO optimization.

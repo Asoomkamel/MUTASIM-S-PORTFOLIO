@@ -19,6 +19,16 @@
 - **Embedded Systems, Drones (UAVs), Robotics & IoT:** Embedded Systems (ESP32, FreeRTOS, Arduino, ESP8266, PCB Design), Drones / UAVs, Autonomous Robotics (ROS 2 Humble, Nav2, SLAM, micro-ROS, Gazebo, Raspberry Pi 5, Kinect V1, Multi-Agent Fleet Coordination), Internet of Things (IoT), Voice HRI.
 - **Automation & Artificial Intelligence (AI/ML/DL):** Industrial Automation (Siemens PLC S7-300/1200/1500, TIA Portal, Factory IO, LabVIEW, PID Control), AI & Deep Learning (PyTorch, YOLOv8, OpenCV, Local RAG with Ollama, LangChain, ChromaDB, FastAPI, Streamlit, Scikit-learn, XGBoost, LSTM, Isolation Forest).
 
+## Peer-Reviewed Scientific Publication (First Author)
+- **Title (EN):** MARS: A Three-Tier ROS 2 Multi-Robot Service System with YOLO-RGB-D Semantic Navigation and Dual ESP32 Embedded Control
+- **Title (AR):** منظومة MARS الروبوتية متعددة الوكلاء: بنية ثلاثية الطبقات قائمة على ROS 2 مع ملاحة دلالية باستخدام YOLO وبيانات لون المشهد والعمق (RGB-D) وتحكم مدمج مزدوج بوحدات ESP32
+- **Authors:** Mutasim Makin Al-Kamil (First Author), Abdulraqib Abdo Asaad — Sana'a University
+- **Journal:** University of Science and Technology Journal for Engineering and Technology (USTJET), ISSN 2959-3166, Vol. 4, Issue 2, pp. 39–68 (2026-12-26)
+- **DOI:** https://doi.org/10.59222/ustjet.4.2.3
+- **Article URL:** https://journals.ust.edu.ye/USTJET/article/view/464
+- **Direct PDF:** https://journals.ust.edu.ye/USTJET/article/download/464/174
+- **Key Verified Results:** 100% simulation success & 89% physical robot success (S1/S2), zero inter-robot collisions, 6.2 ± 1.8 s deadlock recovery, statistically significant elimination of mid-task battery failures (chi-square = 4.29, p = 0.038, <4% overhead), and jitter elimination via ESP-IDF dual-core FreeRTOS partitioning.
+
 ## Flagship Public Repositories
 - [Suhob E-Commerce Platform Architecture](https://github.com/Asoomkamel/suhob-ecommerce-architecture): Production headless Saudi e-commerce architecture (Nuxt 3 SSR, Laravel 10, Vue 3, MySQL 8), 6+ FinTech/BNPL gateways, 99% latency reduction (27.2s → 229ms), WhatsApp automation & SEO/GEO
 - [Field Service & Multi-Branch Operations ERP](https://github.com/Asoomkamel/field-service-erp-): 4-app enterprise ERP (.NET 10, PostgreSQL 18 with 57 zero-downtime migration phases, React 18 RTL, WinForms/WebView2, React Native Offline-First SQLite v29 Sync Outbox, SignalR, SoD financial governance)

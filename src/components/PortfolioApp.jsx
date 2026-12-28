@@ -97,14 +97,16 @@ const PROJECTS = [
       { id: "1w_BwCKqQYVkbbFMpG29M60be989f4-x5", label: "Robot Interaction Mode", labelAr: "وضع تفاعل الروبوت" },
       { id: "1nJKNPv1eblrQK7WEjY_0S493wu484fjA", label: "RFID Technology Test", labelAr: "اختبار تقنية RFID" },
     ],
-    outcome: "6 robots · <150 ms perception · ±2 cm control",
-    outcomeAr: "6 روبوتات · إدراك <150ms · دقة ±2 سم",
+    outcome: "Published Paper (DOI: 10.59222/ustjet.4.2.3) · 0 collisions · 6 robots",
+    outcomeAr: "ورقة بحثية محكّمة (DOI: 10.59222/ustjet.4.2.3) · صفر تصادمات · 6 روبوتات",
     description:
-      "A centralized AI-driven logistics platform for indoor environments, connecting a PC fleet manager, Raspberry Pi bridge, and ESP32 real-time controllers with real-time YOLOv8 perception.",
+      "Peer-reviewed three-tier ROS 2 Humble multi-robot service system (published in USTJET, Vol. 4, Issue 2, pp. 39–68, Dec 2026) combining Nav2/MPPI/SLAM/YOLOv8-RGB-D semantic navigation, battery-aware fleet dispatch (p = 0.038), and dual ESP32 embedded control (Micro-ROS vs ESP-IDF dual-core FreeRTOS).",
     descriptionAr:
-      "منصة روبوتات لوجستية ذكية للبيئات المغلقة تربط مدير أسطول مركزي مع Raspberry Pi ومتحكمات ESP32 فورية ورؤية حاسوبية لحظية عبر YOLOv8.",
+      "منظومة روبوتات لوجستية ثلاثية الطبقات منشورة كورقة بحثية محكّمة في مجلة USTJET (المجلد 4، العدد 2، ص 39–68، ديسمبر 2026) بـ ROS 2 Humble وNav2 وYOLOv8-RGB-D ومتحكمات ESP32 مزدوجة، بنسبة نجاح 100% محاكاة و89% فعلي وصفر تصادمات.",
     stack: ["ROS 2", "Nav2", "SLAM", "YOLOv8", "ESP32", "FreeRTOS", "Docker"],
     repoUrl: "https://github.com/Asoomkamel/MARS-Multi-Agent-Robotic-System",
+    paperUrl: "https://journals.ust.edu.ye/USTJET/article/view/464",
+    paperPdfUrl: "https://journals.ust.edu.ye/USTJET/article/download/464/174",
   },
   {
     id: "suhob",
@@ -364,6 +366,7 @@ const SKILLS = [
 ];
 
 const TIMELINE = [
+  { year: "Dec 2026", title: "Peer-Reviewed Research Paper Published (First Author)", titleAr: "نشر ورقة بحثية محكّمة كمؤلف أول (DOI: 10.59222/ustjet.4.2.3)", desc: "USTJET Vol. 4, Issue 2, pp. 39–68 (ISSN 2959-3166) — MARS: Three-Tier ROS 2 Multi-Robot Service System with YOLO-RGB-D & Dual ESP32", descAr: "مجلة USTJET المحكّمة (المجلد 4، العدد 2، ص 39–68) — منظومة MARS الروبوتية ثلاثية الطبقات بـ ROS 2 وYOLO-RGB-D وESP32" },
   { year: "2026", title: "B.Eng. completed — 1st in class", titleAr: "بكالوريوس هندسة الحاسوب والتحكم — الأول على الدفعة", desc: "Computer & Control Engineering · Sana'a University · 90% distinction", descAr: "جامعة صنعاء · الأول لـ 4 سنوات متتالية بتقدير امتياز (90%)" },
   { year: "2026", title: "MARS capstone completed", titleAr: "إنجاز مشروع التخرج MARS", desc: "Multi-agent robotics logistics system with AI perception and real-time control", descAr: "نظام روبوتات لوجستية متعددة الوكلاء بإدراك ذكي وتحكم فوري" },
   { year: "2025–26", title: "Enterprise ERP & SaaS Architecture", titleAr: "هندسة أنظمة ERP والمتاجر المؤسسية", desc: "Production systems: field service dispatch, live technician GPS, and e-commerce", descAr: "أنظمة إنتاجية لإدارة العمليات الميدانية وتتبع GPS والتجارة الإلكترونية" },
@@ -1243,8 +1246,8 @@ export function PortfolioApp({ initialLang = "en" }) {
         </div>
       </section>
 
-      {/* 05. BILINGUAL SEO / GEO IDENTITY SUMMARY */}
-      <section className="section-pad" id="overview" aria-label="Bilingual Engineering Profile">
+      {/* 05. BILINGUAL SEO / GEO IDENTITY SUMMARY & PEER-REVIEWED PUBLICATION */}
+      <section className="section-pad" id="overview" aria-label="Peer-Reviewed Publication and Bilingual Engineering Profile">
         <SectionHead
           index={t.ovIndex}
           label={t.ovLabel}
@@ -1252,6 +1255,63 @@ export function PortfolioApp({ initialLang = "en" }) {
           titleEm={t.ovTitleEm}
           desc={t.ovDesc}
         />
+
+        <article
+          className="bio-geo-card km-reveal"
+          style={{ marginBottom: "22px", borderColor: "rgba(14, 165, 233, 0.32)" }}
+          onPointerMove={handleCardSpotlight}
+        >
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "10px", marginBottom: "10px" }}>
+            <span className="section-label" style={{ margin: 0 }}>
+              <span className="sl-num">DOI</span>
+              <span className="sl-txt">
+                {isAr ? "ورقة بحثية محكّمة منشورة · المؤلف الأول" : "PEER-REVIEWED JOURNAL PUBLICATION · FIRST AUTHOR"}
+              </span>
+            </span>
+            <span style={{ fontSize: "0.82rem", fontFamily: "var(--font-mono)", opacity: 0.85 }} dir="ltr">
+              10.59222/ustjet.4.2.3 · USTJET Vol. 4(2), pp. 39–68 (2026)
+            </span>
+          </div>
+          <h3 style={{ marginBottom: "8px" }}>
+            {isAr
+              ? "منظومة MARS الروبوتية متعددة الوكلاء: بنية ثلاثية الطبقات قائمة على ROS 2 مع ملاحة دلالية (YOLO-RGB-D) وتحكم مدمج مزدوج (ESP32)"
+              : "MARS: A Three-Tier ROS 2 Multi-Robot Service System with YOLO-RGB-D Semantic Navigation and Dual ESP32 Embedded Control"}
+          </h3>
+          <p style={{ marginBottom: "14px" }}>
+            {isAr
+              ? "نُشرت في المجلة العلمية المحكّمة UST Journal for Engineering and Technology (ISSN 2959-3166) بتاريخ 26 ديسمبر 2026. قدّمت الورقة منظومة MARS ثلاثية الطبقات وحققت نجاحاً بنسبة 100% في المحاكاة و89% على الروبوتات الفعلية، وصفر تصادمات بين الروبوتات، وزمن فك جمود 6.2 ± 1.8 ثانية، وإلغاء إخفاقات البطارية بدلالة إحصائية (p = 0.038) مع إزالة تذبذب الجدولة الحقيقية عبر ESP-IDF Dual-Core FreeRTOS."
+              : "Published in University of Science and Technology Journal for Engineering and Technology (USTJET, ISSN 2959-3166, Dec 26, 2026) by Mutasim Makin Al-Kamil & Abdulraqib Abdo Asaad (Sana'a University). Verified across 6 Gazebo and physical hardware experiments: 100% simulated / 89% physical success, zero inter-robot collisions, 6.2 ± 1.8 s deadlock recovery, statistically significant elimination of mid-task battery failures (p = 0.038, <4% overhead), and jitter-free ESP-IDF dual-core FreeRTOS motor control."}
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+            <a
+              className="button button-primary"
+              href="https://journals.ust.edu.ye/USTJET/article/view/464"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>{isAr ? "قراءة الورقة الرسمية (USTJET)" : "Read Published Paper (USTJET)"}</span>
+              <ArrowUpRight size={15} />
+            </a>
+            <a
+              className="button button-glass"
+              href="https://journals.ust.edu.ye/USTJET/article/download/464/174"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Download size={14} />
+              <span>{isAr ? "تحميل الورقة (PDF)" : "Download Paper (PDF)"}</span>
+            </a>
+            <a
+              className="button button-glass"
+              href="https://doi.org/10.59222/ustjet.4.2.3"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span dir="ltr">DOI: 10.59222/ustjet.4.2.3</span>
+              <ArrowUpRight size={14} />
+            </a>
+          </div>
+        </article>
 
         <div className="bio-geo-grid">
           <article className="bio-geo-card km-reveal" lang="en" dir="ltr" onPointerMove={handleCardSpotlight}>
