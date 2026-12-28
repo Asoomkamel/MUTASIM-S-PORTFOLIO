@@ -136,12 +136,12 @@ const githubProjects = [
 ];
 
 const skills = [
-  { label: "Full-Stack & Enterprise Systems", iconUrl: "https://cdn.simpleicons.org/laravel/ffffff", iconAlt: "Laravel logo", items: "Laravel 12 · Vue 3 · Nuxt 3 (SSR) · Next.js · React · TypeScript · MySQL · PostgreSQL · REST APIs" },
-  { label: "AI & Machine Learning", iconUrl: "https://cdn.simpleicons.org/pytorch/ffffff", iconAlt: "PyTorch logo", items: "PyTorch · YOLOv8 · RAG · LLM integration · computer vision · Scikit-learn · FastAPI" },
-  { label: "Robotics & Embedded", iconUrl: "https://cdn.simpleicons.org/ros/ffffff", iconAlt: "ROS logo", items: "ROS 2 · Nav2 · SLAM · ESP32 · FreeRTOS · micro-ROS · PCB · sensor fusion" },
-  { label: "Control & Industrial", iconUrl: "https://cdn.simpleicons.org/siemens/ffffff", iconAlt: "Siemens logo", items: "PID · Siemens PLC (S7-1200/1500) · TIA Portal · Factory IO · LabVIEW · MATLAB" },
-  { label: "Technical SEO & Commerce", iconUrl: "https://cdn.simpleicons.org/googlesearchconsole/ffffff", iconAlt: "Google Search Console logo", items: "Arabic RTL · Salla · on-page SEO · structured data · GA4 · Core Web Vitals" },
-  { label: "Cloud & DevOps Infrastructure", iconUrl: "https://cdn.simpleicons.org/docker/ffffff", iconAlt: "Docker logo", items: "Docker · Linux/VPS · Vercel · Git/GitHub · Database schema design & optimization" },
+  { label: "E-Commerce, ERP & Custom Themes", iconUrl: "https://cdn.simpleicons.org/laravel/ffffff", iconAlt: "Laravel logo", items: "Back-End: Laravel · Front-End: Nuxt.js (SSR) · Dashboard: Vue.js · Database: MySQL · Enterprise ERP · Custom Store Themes (Salla/RTL) · Next.js · TypeScript" },
+  { label: "Technical SEO & GEO Optimization", iconUrl: "https://cdn.simpleicons.org/googlesearchconsole/ffffff", iconAlt: "Google Search Console logo", items: "SEO & GEO for Pages, Online Stores & Profiles · Schema.org JSON-LD · llms.txt · AI Search Visibility · On-Page & Technical SEO · Arabic RTL · GA4 · Core Web Vitals" },
+  { label: "AI, Machine Learning & RAG", iconUrl: "https://cdn.simpleicons.org/pytorch/ffffff", iconAlt: "PyTorch logo", items: "PyTorch · YOLOv8 · Local RAG · LLM Integration · LangChain · ChromaDB · Ollama · Computer Vision · Scikit-Learn · FastAPI" },
+  { label: "Robotics, Drones & Embedded Systems", iconUrl: "https://cdn.simpleicons.org/ros/ffffff", iconAlt: "ROS logo", items: "ROS 2 · Nav2 · SLAM · Drones (UAVs) · Embedded Systems · ESP32 · FreeRTOS · micro-ROS · IoT · PCB Design · Sensor Fusion" },
+  { label: "Control & Industrial Automation", iconUrl: "https://cdn.simpleicons.org/siemens/ffffff", iconAlt: "Siemens logo", items: "Industrial Automation · PID Control · Siemens PLC (S7-300/1200/1500) · TIA Portal · Factory IO · LabVIEW · MATLAB · SCADA" },
+  { label: "Cloud, Databases & DevOps", iconUrl: "https://cdn.simpleicons.org/docker/ffffff", iconAlt: "Docker logo", items: "MySQL · PostgreSQL · Supabase · Docker · Linux/VPS · Vercel · Git/GitHub · High-Availability Database & API Architecture" },
 ];
 
 const timeline = [
@@ -189,7 +189,7 @@ export default function Home() {
           <div className="hero-profile"><img src="/profile.jpg" alt="Mutasim Makin Alkamil (معتصم مكين الكامل) — Computer & Control Engineer" /><span>MM / RIYADH, KSA</span></div>
           <div className="eyebrow"><span className="pulse-dot" /> AVAILABLE IN RIYADH &amp; REMOTE / 2026</div>
           <h1>I build <em>useful digital products</em> and intelligent systems.</h1>
-          <p className="hero-lede"><strong>Mutasim Makin Alkamil (معتصم مكين الكامل)</strong> — Computer &amp; Control Engineer based in Riyadh, Saudi Arabia, focused on full-stack web platforms, enterprise ERPs, e-commerce, AI/ML &amp; RAG pipelines, embedded systems, and autonomous robotics.</p>
+          <p className="hero-lede"><strong>Mutasim Makin Alkamil (معتصم مكين الكامل)</strong> — Computer &amp; Control Engineer in Riyadh, Saudi Arabia. Expert in <strong>SEO &amp; GEO</strong> for websites, stores &amp; profiles; E-Commerce &amp; Custom Themes (<strong>Laravel · Nuxt.js · Vue.js · MySQL</strong>); Enterprise <strong>ERP</strong>; and <strong>Embedded Systems, Drones, Robotics, IoT, Automation &amp; AI</strong>.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">Explore Work <ArrowUpRight size={17} /></a>
             <a className="button button-outline" href="https://www.upwork.com" target="_blank" rel="noreferrer"><Briefcase size={15} /> Work on Upwork</a>
@@ -248,28 +248,28 @@ export default function Home() {
           <article className="bio-geo-card" lang="en">
             <h3>About Mutasim Makin Alkamil</h3>
             <p>
-              <strong>Mutasim Makin Alkamil</strong> is a top-ranked Computer &amp; Control Engineer based in <strong>Riyadh, Saudi Arabia</strong> (1st in class for 4 consecutive years, 90% distinction, Sana&apos;a University). He designs end-to-end systems bridging hardware and software — from ROS 2 autonomous multi-robot fleets (MARS), ESP32/FreeRTOS firmware, and Siemens PLC industrial automation to privacy-first RAG AI chatbots, computer vision (YOLOv8, PyTorch), enterprise ERPs, Arabic RTL e-commerce platforms, and technical SEO/GEO.
+              <strong>Mutasim Makin Alkamil</strong> is a top-ranked Computer &amp; Control Engineer based in <strong>Riyadh, Saudi Arabia</strong> (1st in class for 4 consecutive years, 90% distinction, Sana&apos;a University). He is an expert in <strong>SEO &amp; GEO (Generative Engine Optimization)</strong> for websites, online stores, and personal/corporate profiles; a specialist in building scalable <strong>e-commerce stores, custom themes, and enterprise ERP systems</strong> using <strong>Laravel (Back-End)</strong>, <strong>Nuxt.js (Front-End)</strong>, <strong>Vue.js (Dashboard)</strong>, and <strong>MySQL (Database)</strong>; and an engineering expert across <strong>Embedded Systems, Drones (UAVs), Autonomous Robotics (ROS 2), IoT, Industrial Automation, and AI/ML</strong>.
             </p>
             <div className="bio-geo-tags">
-              <span>ROS 2 &amp; Nav2</span>
-              <span>AI / ML / RAG</span>
-              <span>ESP32 &amp; Siemens PLC</span>
-              <span>Laravel · Next.js · Vue/Nuxt</span>
-              <span>Technical SEO &amp; GEO</span>
+              <span>SEO &amp; GEO Expert</span>
+              <span>Laravel · Nuxt.js · Vue.js · MySQL</span>
+              <span>E-Commerce, ERP &amp; Themes</span>
+              <span>Embedded · Drones · Robotics</span>
+              <span>IoT · Automation · AI/ML</span>
               <span>Riyadh, Saudi Arabia</span>
             </div>
           </article>
           <article className="bio-geo-card" dir="rtl" lang="ar">
             <h3>نبذة عن المهندس معتصم مكين الكامل</h3>
             <p>
-              <strong>معتصم مكين الكامل</strong> مهندس حاسوب وتحكم مقيم في <strong>الرياض، المملكة العربية السعودية</strong>، خريج جامعة صنعاء بتقدير امتياز (<strong>الأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%</strong>). متخصص في تصميم وبناء الأنظمة الذكية المتكاملة بين العتاد والبرمجيات: أنظمة الروبوتات ذاتية القيادة (ROS 2 و Nav2 و SLAM)، الذكاء الاصطناعي وتعلم الآلة وأنظمة RAG المحلية، الأنظمة المدمجة والأتمتة الصناعية (ESP32 و FreeRTOS و Siemens PLC)، وتطوير أنظمة ERP والمتاجر الإلكترونية العربية، بالإضافة إلى تحسين محركات البحث التقني (SEO) ومحركات الذكاء الاصطناعي (GEO).
+              <strong>معتصم مكين الكامل</strong> مهندس حاسوب وتحكم مقيم في <strong>الرياض، المملكة العربية السعودية</strong>، خريج جامعة صنعاء بتقدير امتياز (<strong>الأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%</strong>). خبير في <strong>تحسين ظهور الصفحات والمتاجر الإلكترونية والملفات التعريفية</strong> في محركات البحث (<strong>SEO</strong>) ومحركات الذكاء الاصطناعي (<strong>GEO</strong>)، ومحترف في <strong>تصميم وتطوير المتاجر الإلكترونية والثيمات المخصصة وبناء أنظمة ERP</strong> باستخدام حزمة تقنيات متكاملة: <strong>Laravel</strong> للواجهة الخلفية، <strong>Nuxt.js</strong> للواجهة الأمامية، <strong>Vue.js</strong> للوحات التحكم، و <strong>MySQL</strong> لقواعد البيانات. كما يمتلك خبرة هندسية عميقة في <strong>الأنظمة المدمجة (Embedded Systems)، الدرونز (Drones)، الروبوتات (ROS 2)، إنترنت الأشياء (IoT)، الأتمتة الصناعية، والذكاء الاصطناعي (AI)</strong>.
             </p>
             <div className="bio-geo-tags">
-              <span>هندسة الحاسوب والتحكم</span>
-              <span>الروبوتات و ROS 2</span>
-              <span>الذكاء الاصطناعي و RAG</span>
-              <span>الأنظمة المدمجة و PLC</span>
-              <span>تطوير الويب وأنظمة ERP</span>
+              <span>خبير SEO و GEO</span>
+              <span>متاجر Laravel + Nuxt.js + Vue.js + MySQL</span>
+              <span>بناء أنظمة ERP والثيمات</span>
+              <span>الأنظمة المدمجة والدرونز والروبوتات</span>
+              <span>IoT والأتمتة والذكاء الاصطناعي</span>
               <span>الرياض، السعودية</span>
             </div>
           </article>

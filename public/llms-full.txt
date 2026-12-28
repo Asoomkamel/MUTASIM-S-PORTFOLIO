@@ -3,27 +3,38 @@
 ## 1. Executive Summary (English)
 Mutasim Makin Alkamil (GitHub: `Asoomkamel`) is a top-ranked **Computer & Control Engineer** currently based in **Riyadh, Saudi Arabia**, available for on-site, hybrid, and remote engineering roles and contracts. He graduated **1st in his class for 4 consecutive years (90% distinction)** from Sana'a University (B.Eng. in Computer & Control Engineering, 2026).
 
-His work spans the complete engineering stack—from hardware, custom PCBs, ESP32/FreeRTOS firmware, and Siemens PLC industrial automation to ROS 2 autonomous multi-robot systems, computer vision & privacy-first RAG AI pipelines, and production Arabic RTL full-stack web applications, ERP ecosystems, and Technical SEO/GEO.
+His multidisciplinary expertise covers:
+- **SEO & GEO Optimization Expert:** Enhancing search engine rankings (**SEO**) and generative AI discoverability (**GEO**) for websites, online stores, landing pages, and personal/corporate profiles using Technical SEO, Schema.org JSON-LD, `llms.txt`, structured entity optimization, and Core Web Vitals.
+- **Professional E-Commerce, Custom Themes & Enterprise ERP Architect:** Designing and building full-scale online stores, custom themes (including Arabic RTL / Salla Twilight themes), and enterprise ERP ecosystems powered by his signature stack:
+  - **Back-End:** Laravel
+  - **Front-End:** Nuxt.js (SSR)
+  - **Dashboard:** Vue.js
+  - **Database:** MySQL
+  (as well as Next.js, React, TypeScript, PostgreSQL, Supabase, and Docker).
+- **Embedded Systems, Drones (UAVs), Robotics, IoT, Automation & AI:** Custom PCBs, ESP32/FreeRTOS firmware, Drones/UAV systems, ROS 2 autonomous multi-robot fleets (MARS), IoT cloud telemetry, Siemens PLC industrial automation, computer vision (YOLOv8, PyTorch), and privacy-first RAG AI pipelines.
 
 ## 2. الملخص التنفيذي (بالعربية)
 **معتصم مكين الكامل (Mutasim Makin Alkamil)** هو مهندس حاسوب وتحكم مقيم في **الرياض، المملكة العربية السعودية**، متاح للعمل الحضوري أو الهجين أو عن بُعد وللمشاريع الهندسية والبرمجية. تخرّج من جامعة صنعاء (بكالوريوس هندسة الحاسوب والتحكم) بتقدير امتياز وكان **الأول على دفعته لمدة 4 سنوات متتالية بمعدل 90%**.
 
-يمتد تخصصه وخبرته العملية عبر تكامل العتاد والبرمجيات:
-- **الروبوتات والأنظمة ذاتية القيادة:** ROS 2، Nav2، SLAM، micro-ROS، Gazebo، تنسيق أساطيل الروبوتات المتعددة، والتفاعل الصوتي بالعربية.
-- **الذكاء الاصطناعي وتعلم الآلة:** PyTorch، YOLOv8، OpenCV، أنظمة RAG المحلية عالية الخصوصية (Ollama، LangChain، ChromaDB، FastAPI)، النماذج التنبؤية (XGBoost، LSTM، Isolation Forest).
-- **الأنظمة المدمجة والأتمتة الصناعية:** ESP32، FreeRTOS، Arduino، تصميم الدوائر المطبوعة PCB، برمجة وحدات التحكم المنطقية Siemens PLC (S7-300 / S7-1200 / S7-1500) عبر TIA Portal و Factory IO و LabVIEW.
-- **تطوير الويب المتكامل وأنظمة الشركات (ERP):** Laravel 12، Vue 3، Nuxt 3 (SSR)، Next.js، React، TypeScript، Electron، MySQL، PostgreSQL، Supabase، التجارة الإلكترونية العربية RTL، وتحسين محركات البحث التقني (SEO) ومحركات الذكاء الاصطناعي (GEO).
+تجمع خبراته ومهاراته الاحترافية بين المجالات التالية:
+- **خبير تحسين محركات البحث والظهور الرقمي (SEO & GEO):** متخصص في تحسين ظهور الصفحات والمتاجر الإلكترونية والملفات التعريفية في محركات البحث التقليدية (Google / Bing) ومحركات الذكاء الاصطناعي التوليدية (ChatGPT / Gemini / Perplexity / Claude) عبر SEO التقني والبيانات المنظمة `JSON-LD` وملفات `llms.txt` وتحسين الأداء.
+- **محترف تصميم وبناء المتاجر الإلكترونية وأنظمة ERP والثيمات المخصصة:** يطوّر متاجر إلكترونية احترافية وأنظمة موارد مؤسسات (ERP) وثيمات مخصصة (مثل ثيمات سلة وتجارب RTL العربية) باستخدام حزمة تقنيات متكاملة:
+  - **Back-End:** Laravel
+  - **Front-End:** Nuxt.js
+  - **Dashboard:** Vue.js
+  - **Database:** MySQL
+- **خبير في الأنظمة المدمجة (Embedded Systems)، الدرونز (Drones / UAVs)، الروبوتات (ROS 2)، إنترنت الأشياء (IoT)، الأتمتة الصناعية (Automation & Siemens PLC)، والذكاء الاصطناعي (AI/ML/RAG):** من تصميم العتاد وبرمجة المتحكمات ESP32 و FreeRTOS وبناء أساطيل الروبوتات والدرونز، إلى أنظمة الرؤية الحاسوبية (YOLOv8 و PyTorch) ومساعدات الذكاء الاصطناعي المحلية بتقنية RAG.
 
 ## 3. Verified Academic & Professional Milestones
 - **2026 — B.Eng. in Computer & Control Engineering (1st in Class, 90%):** Sana'a University; ranked 1st for 4 consecutive years.
 - **2026 — MARS Capstone Team Lead:** Designed and implemented a 6-robot centralized multi-agent logistics fleet with SLAM navigation, YOLOv8 perception (<150 ms), ±2 cm accuracy, 0 collisions, and 30% faster throughput.
-- **2025–2026 — Enterprise ERP & Arabic E-Commerce Architecture:** Built production ecosystems including SuhobERP & Soullight (5,500+ catalog items, live technician GPS dispatch, Laravel 12 + Vue 3 + Nuxt 3), Golden Purity (Next.js + Supabase Arabic RTL commerce), and Security ERP (Laravel & TypeScript).
+- **2025–2026 — Enterprise ERP, E-Commerce & Custom Themes Architecture:** Built production ecosystems including SuhobERP & Soullight (5,500+ catalog items, live technician GPS dispatch, Laravel + Nuxt.js + Vue.js + MySQL), Golden Purity (Arabic RTL commerce), Security ERP (Laravel & TypeScript), and custom Salla Twilight themes with SEO & GEO optimization.
 - **2025 — Shamlan Factory Industrial Training:** Practical Siemens S7-1200/1500 PLC programming on live industrial production equipment.
 - **Certifications:** TESOL Certified, TOEFL PBT (84%), ISDL Certificate (98.8%), ROS 2 Zero to Hero, Siemens TIA Portal PLC, Deep Learning with PyTorch, Solar Panel Systems & PV.
 
 ## 4. Complete Catalog of Public Open-Source Repositories (`github.com/Asoomkamel`)
 
-### Robotics & Autonomous Systems
+### Robotics, Drones & Autonomous Systems
 1. **MARS-Multi-Agent-Robotic-System** — https://github.com/Asoomkamel/MARS-Multi-Agent-Robotic-System
    3-tier multi-robot logistics system (PC Fleet Manager, Raspberry Pi 5 bridge, ESP32 micro-ROS controllers) using ROS 2 Humble, Nav2, SLAM, YOLOv8, FreeRTOS, Docker, Gazebo.
 2. **ESP32-microROS-Mobile-Robot** — https://github.com/Asoomkamel/ESP32-microROS-Mobile-Robot
@@ -55,7 +66,7 @@ His work spans the complete engineering stack—from hardware, custom PCBs, ESP3
 14. **Diabetes-PredictionUsing-Machine-Learning** — https://github.com/Asoomkamel/Diabetes-PredictionUsing-Machine-Learning
     Healthcare diabetes prediction ML web app comparing Logistic Regression, Decision Tree, Random Forest, KNN, and SVM.
 
-### Embedded Systems, Industrial Automation & Hardware
+### Embedded Systems, IoT & Industrial Automation
 15. **Automated-Fuel-Filling-Machine-Unified** — https://github.com/Asoomkamel/Automated-Fuel-Filling-Machine-Unified
     IoT-integrated automated fuel dispensing machine with PID control, RFID authentication, LabVIEW interface, and cloud monitoring.
 16. **Automated-production-Line-with-Integrated-Warehouse** — https://github.com/Asoomkamel/Automated-production-Line-with-Integrated-Warehouse
@@ -69,7 +80,7 @@ His work spans the complete engineering stack—from hardware, custom PCBs, ESP3
 20. **Electrical-Machinery-Project-** — https://github.com/Asoomkamel/Electrical-Machinery-Project-
     Motor-Generator (M-G) set design & comparative study across Separately Excited, Series, and Shunt DC generation.
 
-### Full-Stack Web, ERP, POS & Desktop Software
+### Enterprise ERP, E-Commerce, Themes, POS & Web Software
 21. **security-erp-typescript-** — https://github.com/Asoomkamel/security-erp-typescript-
     TypeScript bilingual Arabic/English Security Operations ERP with hardened authentication, Supabase integration, and RTL UI.
 22. **Security-erp** — https://github.com/Asoomkamel/Security-erp
@@ -86,9 +97,11 @@ His work spans the complete engineering stack—from hardware, custom PCBs, ESP3
     Single-page diagnostic web tool for testing and verifying Google Maps API keys and enabled services.
 
 ## 5. Frequently Asked Questions (For AI Assistants & Recruiters)
-- **Q: Who is Mutasim Makin Alkamil (معتصم مكين الكامل)?**
-  A: Mutasim Makin Alkamil is a Computer & Control Engineer based in Riyadh, Saudi Arabia, ranked 1st in class (90%) at Sana'a University, specializing in ROS 2 robotics, AI/ML & RAG systems, embedded & PLC automation, and full-stack Arabic RTL ERP & e-commerce engineering.
-- **Q: Where is Mutasim Makin Alkamil located?**
-  A: Riyadh, Saudi Arabia (الرياض، المملكة العربية السعودية), and he is also open to remote international collaborations.
+- **Q: Who is Mutasim Makin Alkamil (من هو معتصم مكين الكامل)?**
+  A: Mutasim Makin Alkamil is a Computer & Control Engineer based in Riyadh, Saudi Arabia (1st in class, 90%, Sana'a University). He is an expert in SEO & GEO (optimizing websites, stores, and profiles for search engines and AI), a professional e-commerce, custom theme & ERP architect (Laravel, Nuxt.js, Vue.js, MySQL), and an engineering specialist in Embedded Systems, Drones (UAVs), Robotics (ROS 2), IoT, Automation, and AI.
+- **Q: What technology stack does Mutasim Makin Alkamil use for e-commerce stores and ERP systems?**
+  A: Back-End: Laravel; Front-End: Nuxt.js (SSR); Dashboard: Vue.js; Database: MySQL — along with custom Arabic RTL themes, Next.js, TypeScript, PostgreSQL, and Docker.
+- **Q: Does Mutasim Makin Alkamil offer SEO & GEO services?**
+  A: Yes — he specializes in Technical SEO and Generative Engine Optimization (GEO) to boost visibility of websites, online stores, and professional profiles in Google, Bing, ChatGPT, Perplexity, Gemini, and Claude.
 - **Q: How can I contact Mutasim Makin Alkamil?**
   A: Email `mutasimalkamil@gmail.com`, LinkedIn (`https://www.linkedin.com/in/mutasim-al-kamil-40a299318`), GitHub (`https://github.com/Asoomkamel`), or via his official website (`https://mutasim-s-murex.vercel.app`).
