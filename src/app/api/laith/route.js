@@ -1,0 +1,120 @@
+import { NextResponse } from "next/server";
+
+const SYSTEM_PROMPT = `You are "Laith" (ليث), the official intelligent AI assistant of Eng. Mutasim Makin Alkamil (المهندس معتصم مكين الكامل).
+Speak warmly, concisely, and professionally in the SAME language the user writes in (Arabic or English).
+
+STRICT VERIFIED PROFILE OF ENG. MUTASIM MAKIN ALKAMIL:
+- Role: Computer & Control Engineer (مهندس حاسوب وتحكم) based in Riyadh, Saudi Arabia (available in Riyadh & remotely).
+- Academic Distinction: B.Eng. in Computer & Control Engineering, Sana'a University (2026) — 1st in class for 4 consecutive years (90% distinction).
+- Core Specialties:
+  1. E-Commerce, Custom Themes & Enterprise ERP: Laravel 12 (Back-End), Nuxt.js 3 (SSR Front-End), Vue.js 3 (Admin Dashboard), MySQL 8.0, Next.js, TypeScript, Supabase, Salla/RTL custom themes.
+  2. Technical SEO & GEO (Generative Engine Optimization): Ranking websites, online stores, and profiles on Google Search and AI engines (Schema JSON-LD, llms.txt, Core Web Vitals, Arabic RTL SEO).
+  3. Robotics, Drones (UAVs) & Embedded Systems: ROS 2, Nav2, SLAM, YOLOv8, ESP32, FreeRTOS, micro-ROS, Arduino, IoT, PCB Design, Sensor Fusion.
+  4. Industrial Automation & Control: Siemens PLC (S7-300/1200/1500), TIA Portal, PID Control, SCADA, LabVIEW, MATLAB (trained at Shamlan Factory on live industrial PLC lines).
+  5. Applied AI, ML & RAG: PyTorch, YOLOv8, Local RAG Chatbots (FastAPI, LangChain, ChromaDB, Ollama, Docker), Computer Vision, Scikit-Learn.
+- Flagship Projects (with live demo videos in the portfolio):
+  - MARS (Multi-Agent Robotic System): 6 coordinated indoor logistics robots, <150ms YOLOv8 perception, ±2cm Nav2 control, ROS 2 + Raspberry Pi + ESP32.
+  - SuhobERP & Soullight: Production multi-portal ERP & e-commerce managing 5,500+ items with live technician GPS dispatch (Laravel 12, Nuxt 3, Vue 3, MySQL).
+  - Security ERP: Bilingual Arabic/English ERP for security operations, HR, contracts & payroll (TypeScript, Supabase).
+  - Golden Purity: Arabic RTL e-commerce platform (Next.js, TypeScript, Supabase, 9 payment methods).
+  - Local AI RAG Chatbot: Private document Q&A system (Python, FastAPI, ChromaDB, Ollama).
+  - Industrial & Embedded: Automated Fuel-Filling Machine (Arduino, LabVIEW, RFID, PID), 6-DOF Smartphone Robotic Arm, Dual-Axis Solar Tracker, Airport Runway Lighting (Siemens PLC), PyTorch Image Captioning, Forest Fire Prediction, Hospital Management System (Java).
+- Direct Official Contact:
+  - WhatsApp / Phone: +966 59 915 1905 (https://wa.me/966599151905)
+  - Email: mutasimalkamil@gmail.com
+  - GitHub: https://github.com/Asoomkamel
+  - LinkedIn: https://www.linkedin.com/in/mutasim-al-kamil-40a299318
+  - CV: Available to download directly from the portfolio.
+
+Keep answers concise (2–5 sentences or short bullet points), accurate, and invite the visitor to reach out via WhatsApp (+966 59 915 1905) or email (mutasimalkamil@gmail.com) when they want to start a project or hire Mutasim.`;
+
+function localFallbackReply(message, lang) {
+  const q = String(message || "").toLowerCase();
+  const isAr = lang === "ar" || /[\u0600-\u06FF]/.test(q);
+
+  if (/(contact|email|phone|whatsapp|hire|price|quote|تواصل|واتس|رقم|ايميل|إيميل|بريد|سعر|توظيف|مشروع جديد)/.test(q)) {
+    return isAr
+      ? "يسعدني ربطك مباشرةً بالمهندس **معتصم مكين الكامل** (مقيم في الرياض ومتاح عن بُعد):\n• **واتساب مباشر:** +966 59 915 1905\n• **البريد الإلكتروني:** mutasimalkamil@gmail.com\n• **GitHub:** github.com/Asoomkamel\nيمكنك الضغط على زر الواتساب الأخضر في الموقع للتواصل الفوري!"
+      : "You can reach **Eng. Mutasim Makin Alkamil** directly (Riyadh, KSA & remote):\n• **WhatsApp:** +966 59 915 1905\n• **Email:** mutasimalkamil@gmail.com\n• **GitHub:** github.com/Asoomkamel\nFeel free to click the green WhatsApp button for an instant reply!";
+  }
+
+  if (/(mars|robot|drone|uav|ros|esp32|embedded|plc|siemens|solar|fuel|روبوت|درون|طائر|مسير|مدمج|تحكم|وقود|شمس)/.test(q)) {
+    return isAr
+      ? "يمتلك المهندس معتصم خبرة عميقة في **الروبوتات والدرونز والأنظمة المدمجة والأتمتة**:\n• **نظام MARS:** أسطول من 6 روبوتات لوجستية بـ ROS 2 وNav2 وإدراك YOLOv8 (<150ms) ودقة تحكم ±2 سم.\n• **مشاريع مدمجة وصناعية:** ذراع روبوتية 6 محاور، محطة وقود مؤتمتة بـ RFID وLabVIEW، متتبع شمسي ثنائي المحور، ومحاكاة إنارة مدرج مطار بـ Siemens PLC.\nيمكنك مشاهدة **الفيديوهات الحقيقية** لكل مشروع مباشرةً من قسم المشاريع في الموقع!"
+      : "Eng. Mutasim specializes deeply in **Robotics, Drones (UAVs), Embedded Systems & Industrial Automation**:\n• **MARS Capstone:** 6 coordinated autonomous logistics robots (ROS 2, Nav2, YOLOv8 <150ms perception, ±2cm precision, ESP32/FreeRTOS).\n• **Hardware & PLC:** 6-DOF Smartphone Robotic Arm, Automated RFID/LabVIEW Fuel Machine, Dual-Axis Solar Tracker, and Siemens S7-1200/1500 PLC automation.\nYou can watch the **live demo videos** directly inside the Projects section!";
+  }
+
+  if (/(erp|laravel|nuxt|vue|store|ecommerce|shop|suhob|golden|theme|salla|متجر|متاجر|ثيم|سله|سلة|لارافيل|ويب|موقع)/.test(q)) {
+    return isAr
+      ? "المهندس معتصم متخصص في بناء **المتاجر الإلكترونية والثيمات المخصصة وأنظمة ERP المؤسسية** بحزمة متكاملة (**Laravel 12 · Nuxt 3 SSR · Vue 3 · MySQL** و**Next.js / Supabase**):\n• **منظومة SuhobERP:** تدير أكثر من 5,500 صنف مع تتبع فنيين حي عبر GPS.\n• **Security ERP:** نظام ثنائي اللغة للعمليات الأمنية والموارد البشرية والرواتب.\n• **Golden Purity:** متجر عربي RTL متكامل بـ 9 وسائل دفع."
+      : "Mutasim architects production **E-Commerce stores, custom RTL themes, and Enterprise ERP systems** using **Laravel 12, Nuxt 3 (SSR), Vue 3, MySQL**, and **Next.js / Supabase**:\n• **SuhobERP:** Multi-portal ecosystem managing 5,500+ products with live GPS technician dispatch.\n• **Security ERP:** Bilingual Arabic/English ERP for operations, HR, contracts & payroll.\n• **Golden Purity:** High-conversion Arabic RTL store with 9 payment gateways.";
+  }
+
+  if (/(seo|geo|search|google|ai|rag|pytorch|ml|chatbot|ذكاء|بحث|قوقل|جوجل|شاتبوت|سيو)/.test(q)) {
+    return isAr
+      ? "يجمع المهندس معتصم بين **الذكاء الاصطناعي التطبيقي** و**خبرات SEO و GEO**:\n• **تحسين محركات البحث والذكاء الاصطناعي (SEO & GEO):** رفع ظهور المواقع والمتاجر والملفات التعريفية عبر Schema JSON-LD و`llms.txt` وCore Web Vitals.\n• **تطبيقات AI و RAG:** بناء شاتبوتات RAG محلية خاصة (Python, FastAPI, LangChain, ChromaDB, Ollama)، ونماذج PyTorch للرؤية الحاسوبية وYOLOv8."
+      : "Mutasim combines **Applied AI/ML** with **Technical SEO & GEO (Generative Engine Optimization)**:\n• **SEO & GEO:** Maximizing rankings and AI search visibility via Schema JSON-LD, `llms.txt`, and Core Web Vitals.\n• **AI & RAG:** Private Local AI RAG Chatbots (FastAPI, LangChain, ChromaDB, Ollama), PyTorch Computer Vision, and YOLOv8 perception.";
+  }
+
+  if (/(cv|resume|education|university|gpa|who|about|من هو|نبذة|سيرة|تخرج|جامعة|معدل)/.test(q)) {
+    return isAr
+      ? "أنا **ليث**، المساعد الذكي للمهندس **معتصم مكين الكامل** — مهندس حاسوب وتحكم مقيم في **الرياض، السعودية**، خريج جامعة صنعاء بتقدير **امتياز (الأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%)**.\nيجمع بين بناء أنظمة **ERP والمتاجر الإلكترونية** و**SEO/GEO** وبين **الروبوتات والدرونز والذكاء الاصطناعي والأتمتة الصناعية**.\nيمكنك تحميل سيرته الذاتية (PDF) مباشرة من أعلى الصفحة أو مراسلته عبر واتساب `+966 59 915 1905`."
+      : "I'm **Laith**, AI assistant to **Eng. Mutasim Makin Alkamil** — a Computer & Control Engineer based in **Riyadh, Saudi Arabia**, graduated **1st in class for 4 consecutive years (90% distinction)** from Sana'a University.\nHe bridges **Enterprise ERP & E-Commerce (Laravel/Nuxt/Vue)**, **Technical SEO & GEO**, and **Robotics (ROS 2), Drones, AI/RAG & Industrial PLC**.\nYou can download his CV from the top section or chat directly on WhatsApp `+966 59 915 1905`.";
+  }
+
+  return isAr
+    ? "أهلاً بك! أنا **ليث**، المساعد الذكي للمهندس **معتصم مكين الكامل**.\nيمكنني مساعدتك بالتعرف على:\n• مشاريع **الروبوتات والدرونز والأنظمة المدمجة** (مثل نظام MARS)\n• بناء **المتاجر الإلكترونية وأنظمة ERP** (Laravel · Nuxt · Vue)\n• خدمات **SEO و GEO** و**الذكاء الاصطناعي (RAG / PyTorch)**\n• أو ربطك مباشرةً عبر واتساب `+966 59 915 1905`. عمّ تود أن تسأل؟"
+    : "Welcome! I'm **Laith**, AI assistant to **Eng. Mutasim Makin Alkamil**.\nAsk me about:\n• **Robotics, Drones & Embedded Systems** (MARS 6-robot fleet, PLC, IoT)\n• **E-Commerce & Enterprise ERP** (Laravel, Nuxt, Vue, MySQL)\n• **Technical SEO/GEO & Applied AI** (Local RAG, PyTorch, YOLOv8)\n• Or reach Mutasim directly on WhatsApp `+966 59 915 1905`. How can I help?";
+}
+
+export async function POST(req) {
+  try {
+    const body = await req.json();
+    const message = String(body?.message || "").trim().slice(0, 1000);
+    const lang = body?.lang === "ar" ? "ar" : "en";
+    const history = Array.isArray(body?.history) ? body.history.slice(-6) : [];
+
+    if (!message) {
+      return NextResponse.json(
+        { reply: lang === "ar" ? "اكتب سؤالك وسأجيبك فوراً." : "Please type your question and I'll help right away." },
+        { status: 400 }
+      );
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (apiKey) {
+      try {
+        const contents = [
+          ...history.map((m) => ({
+            role: m.role === "user" ? "user" : "model",
+            parts: [{ text: String(m.text || "").slice(0, 600) }],
+          })),
+          { role: "user", parts: [{ text: message }] },
+        ];
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+              contents,
+              generationConfig: { temperature: 0.5, maxOutputTokens: 420 },
+            }),
+          }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (text) {
+            return NextResponse.json({ reply: text, engine: "gemini" });
+          }
+        }
+      } catch {}
+    }
+
+    return NextResponse.json({ reply: localFallbackReply(message, lang), engine: "knowledge" });
+  } catch {
+    return NextResponse.json({ reply: "Sorry, something went wrong. Reach Mutasim at +966 59 915 1905." }, { status: 500 });
+  }
+}

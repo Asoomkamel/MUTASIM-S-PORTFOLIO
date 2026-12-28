@@ -14,6 +14,7 @@ import {
   Menu,
   Moon,
   Play,
+  Send,
   Sparkles,
   Sun,
   Terminal,
@@ -582,6 +583,12 @@ export default function Home() {
   const [roleIdx, setRoleIdx] = useState(0);
   const [toast, setToast] = useState("");
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [laithOpen, setLaithOpen] = useState(false);
+  const [laithTip, setLaithTip] = useState(false);
+  const [laithInput, setLaithInput] = useState("");
+  const [laithBusy, setLaithBusy] = useState(false);
+  const [laithMsgs, setLaithMsgs] = useState([]);
+  const laithEndRef = useRef(null);
 
   const t = COPY[lang];
   const isAr = lang === "ar";
@@ -668,11 +675,81 @@ export default function Home() {
   // Close modal on Escape
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "Escape") setSelected(null);
+      if (e.key === "Escape") {
+        setSelected(null);
+        setLaithOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  // Show gentle Laith drone welcome tip after 3.2s
+  useEffect(() => {
+    const tipTimer = setTimeout(() => setLaithTip(true), 3200);
+    return () => clearTimeout(tipTimer);
+  }, []);
+
+  // Auto-scroll Laith chat messages
+  useEffect(() => {
+    if (laithOpen && laithEndRef.current) {
+      laithEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [laithMsgs, laithBusy, laithOpen]);
+
+  const sendLaithMessage = async (rawText) => {
+    const text = String(rawText ?? laithInput).trim();
+    if (!text || laithBusy) return;
+    const nextHistory = [...laithMsgs, { role: "user", text }];
+    setLaithMsgs(nextHistory);
+    setLaithInput("");
+    setLaithBusy(true);
+    try {
+      const res = await fetch("/api/laith", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, lang, history: nextHistory.slice(-6) }),
+      });
+      const data = await res.json();
+      setLaithMsgs((prev) => [
+        ...prev,
+        {
+          role: "bot",
+          text:
+            data?.reply ||
+            (isAr
+              ? "يمكنك التواصل مباشرةً مع م. معتصم عبر واتساب +966 59 915 1905."
+              : "You can reach Eng. Mutasim directly on WhatsApp +966 59 915 1905."),
+        },
+      ]);
+    } catch {
+      setLaithMsgs((prev) => [
+        ...prev,
+        {
+          role: "bot",
+          text: isAr
+            ? "حدث انقطاع مؤقت — تواصل مع م. معتصم مباشرة على واتساب +966 59 915 1905."
+            : "Temporary connection issue — reach Eng. Mutasim directly on WhatsApp +966 59 915 1905.",
+        },
+      ]);
+    } finally {
+      setLaithBusy(false);
+    }
+  };
+
+  const laithQuickPrompts = isAr
+    ? [
+        "من هو المهندس معتصم؟",
+        "مشاريع الروبوتات والدرونز",
+        "بناء المتاجر وأنظمة ERP",
+        "كيف أتواصل أو أطلب مشروع؟",
+      ]
+    : [
+        "Who is Eng. Mutasim?",
+        "Robotics & Drone projects",
+        "E-Commerce & ERP systems",
+        "How to hire or contact?",
+      ];
 
   const openProject = (project, preferVideo = true) => {
     setSelected(project);
@@ -1367,6 +1444,154 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      {/* FLOATING LEFT VTOL DRONE AI CHATBOT — "LAITH" (ليث) */}
+      <div className="laith-wrap" dir={isAr ? "rtl" : "ltr"}>
+        {laithOpen && (
+          <div className="laith-drawer" role="dialog" aria-label={isAr ? "المساعد الذكي ليث" : "Laith AI Assistant"}>
+            <div className="laith-head">
+              <div className="laith-head-id">
+                <div className="laith-mini-drone">
+                  <img src="/laith-drone.png" alt="Laith VTOL Drone" width={46} height={24} />
+                  <span className="laith-online-dot" aria-hidden="true" />
+                </div>
+                <div>
+                  <strong>{isAr ? "ليث · المساعد الذكي" : "Laith · AI Assistant"}</strong>
+                  <small>{isAr ? "مساعد المهندس معتصم مكين الكامل" : "Eng. Mutasim Makin's Portfolio AI"}</small>
+                </div>
+              </div>
+              <div className="laith-head-acts">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="laith-wa-mini"
+                  title="WhatsApp +966 59 915 1905"
+                  aria-label="WhatsApp"
+                >
+                  <WhatsappIcon size={15} />
+                </a>
+                <button
+                  type="button"
+                  className="laith-close"
+                  onClick={() => setLaithOpen(false)}
+                  aria-label={isAr ? "إغلاق ليث" : "Close Laith"}
+                >
+                  <X size={16} />
+                </button>
+              </div>
+            </div>
+
+            <div className="laith-messages">
+              <div className="laith-bubble bot">
+                {isAr
+                  ? "أهلاً بك! أنا «ليث»، المساعد الذكي للمهندس معتصم مكين الكامل. اسألني عن مشاريعه في الروبوتات والدرونز، أنظمة ERP والمتاجر، SEO/GEO، أو كيفية التواصل معه."
+                  : "Welcome! I'm Laith, Eng. Mutasim Makin Alkamil's AI assistant. Ask me about his Robotics & Drone builds, ERP & E-Commerce platforms, SEO/GEO expertise, or how to hire him."}
+              </div>
+
+              {laithMsgs.map((m, idx) => (
+                <div key={idx} className={`laith-bubble ${m.role}`}>
+                  {m.text.split("\n").map((line, li) => (
+                    <p key={li}>{line.replace(/\*\*/g, "")}</p>
+                  ))}
+                </div>
+              ))}
+
+              {laithBusy && (
+                <div className="laith-bubble bot laith-typing" aria-label="Typing">
+                  <span /><span /><span />
+                </div>
+              )}
+              <div ref={laithEndRef} />
+            </div>
+
+            <div className="laith-chips">
+              {laithQuickPrompts.map((q) => (
+                <button key={q} type="button" onClick={() => sendLaithMessage(q)} disabled={laithBusy}>
+                  {q}
+                </button>
+              ))}
+            </div>
+
+            <form
+              className="laith-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                sendLaithMessage();
+              }}
+            >
+              <input
+                type="text"
+                value={laithInput}
+                onChange={(e) => setLaithInput(e.target.value)}
+                placeholder={isAr ? "اسأل ليث عن معتصم ومشاريعه..." : "Ask Laith about Mutasim & his work..."}
+                disabled={laithBusy}
+              />
+              <button type="submit" disabled={laithBusy || !laithInput.trim()} aria-label={isAr ? "إرسال" : "Send"}>
+                <Send size={15} />
+              </button>
+            </form>
+          </div>
+        )}
+
+        {!laithOpen && laithTip && (
+          <div className="laith-welcome-tip">
+            <button
+              type="button"
+              className="lwt-close"
+              onClick={() => setLaithTip(false)}
+              aria-label="Dismiss"
+            >
+              <X size={12} />
+            </button>
+            <button
+              type="button"
+              className="lwt-body"
+              onClick={() => {
+                setLaithTip(false);
+                setLaithOpen(true);
+              }}
+            >
+              <span className="lwt-dot" />
+              <span>{isAr ? "مرحباً! أنا ليث — اسألني عن م. معتصم" : "Hi! I'm Laith — Ask me about Mutasim"}</span>
+            </button>
+          </div>
+        )}
+
+        <button
+          type="button"
+          className={`laith-drone-launcher ${laithOpen ? "is-open" : ""}`}
+          onClick={() => {
+            setLaithTip(false);
+            setLaithOpen((v) => !v);
+          }}
+          aria-label={isAr ? "افتح المساعد الذكي ليث" : "Open Laith AI Assistant"}
+          title={isAr ? "ليث · المساعد الذكي" : "Laith · AI Assistant"}
+        >
+          {/* Optical Tracking Beam & Reticle HUD */}
+          <span className="laith-scan-cone" aria-hidden="true" />
+          <span className="laith-tracker-hud" aria-hidden="true">
+            <span className="lth-ring" />
+            <span className="lth-lens" />
+          </span>
+
+          {/* Flying + Micro-Vibrating VTOL Drone */}
+          <span className="laith-drone-flight">
+            <img
+              src="/laith-drone.png"
+              alt="Laith VTOL Drone AI"
+              className="laith-drone-img"
+              width={92}
+              height={47}
+            />
+          </span>
+
+          <span className="laith-tag-pill">
+            <i className="laith-tag-dot" />
+            <span>{isAr ? "ليث · AI" : "LAITH · AI"}</span>
+          </span>
+        </button>
+      </div>
 
       {/* FLOATING QUICK-CONTACT STACK (WHATSAPP & EMAIL) */}
       <div className="floating-contact-dock" aria-label={isAr ? "التواصل المباشر السريع" : "Quick Direct Contact"}>
