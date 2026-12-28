@@ -1,0 +1,94 @@
+# Mutasim Makin Alkamil (معتصم مكين الكامل) — Complete Engineering & Professional Profile
+
+## 1. Executive Summary (English)
+Mutasim Makin Alkamil (GitHub: `Asoomkamel`) is a top-ranked **Computer & Control Engineer** currently based in **Riyadh, Saudi Arabia**, available for on-site, hybrid, and remote engineering roles and contracts. He graduated **1st in his class for 4 consecutive years (90% distinction)** from Sana'a University (B.Eng. in Computer & Control Engineering, 2026).
+
+His work spans the complete engineering stack—from hardware, custom PCBs, ESP32/FreeRTOS firmware, and Siemens PLC industrial automation to ROS 2 autonomous multi-robot systems, computer vision & privacy-first RAG AI pipelines, and production Arabic RTL full-stack web applications, ERP ecosystems, and Technical SEO/GEO.
+
+## 2. الملخص التنفيذي (بالعربية)
+**معتصم مكين الكامل (Mutasim Makin Alkamil)** هو مهندس حاسوب وتحكم مقيم في **الرياض، المملكة العربية السعودية**، متاح للعمل الحضوري أو الهجين أو عن بُعد وللمشاريع الهندسية والبرمجية. تخرّج من جامعة صنعاء (بكالوريوس هندسة الحاسوب والتحكم) بتقدير امتياز وكان **الأول على دفعته لمدة 4 سنوات متتالية بمعدل 90%**.
+
+يمتد تخصصه وخبرته العملية عبر تكامل العتاد والبرمجيات:
+- **الروبوتات والأنظمة ذاتية القيادة:** ROS 2، Nav2، SLAM، micro-ROS، Gazebo، تنسيق أساطيل الروبوتات المتعددة، والتفاعل الصوتي بالعربية.
+- **الذكاء الاصطناعي وتعلم الآلة:** PyTorch، YOLOv8، OpenCV، أنظمة RAG المحلية عالية الخصوصية (Ollama، LangChain، ChromaDB، FastAPI)، النماذج التنبؤية (XGBoost، LSTM، Isolation Forest).
+- **الأنظمة المدمجة والأتمتة الصناعية:** ESP32، FreeRTOS، Arduino، تصميم الدوائر المطبوعة PCB، برمجة وحدات التحكم المنطقية Siemens PLC (S7-300 / S7-1200 / S7-1500) عبر TIA Portal و Factory IO و LabVIEW.
+- **تطوير الويب المتكامل وأنظمة الشركات (ERP):** Laravel 12، Vue 3، Nuxt 3 (SSR)، Next.js، React، TypeScript، Electron، MySQL، PostgreSQL، Supabase، التجارة الإلكترونية العربية RTL، وتحسين محركات البحث التقني (SEO) ومحركات الذكاء الاصطناعي (GEO).
+
+## 3. Verified Academic & Professional Milestones
+- **2026 — B.Eng. in Computer & Control Engineering (1st in Class, 90%):** Sana'a University; ranked 1st for 4 consecutive years.
+- **2026 — MARS Capstone Team Lead:** Designed and implemented a 6-robot centralized multi-agent logistics fleet with SLAM navigation, YOLOv8 perception (<150 ms), ±2 cm accuracy, 0 collisions, and 30% faster throughput.
+- **2025–2026 — Enterprise ERP & Arabic E-Commerce Architecture:** Built production ecosystems including SuhobERP & Soullight (5,500+ catalog items, live technician GPS dispatch, Laravel 12 + Vue 3 + Nuxt 3), Golden Purity (Next.js + Supabase Arabic RTL commerce), and Security ERP (Laravel & TypeScript).
+- **2025 — Shamlan Factory Industrial Training:** Practical Siemens S7-1200/1500 PLC programming on live industrial production equipment.
+- **Certifications:** TESOL Certified, TOEFL PBT (84%), ISDL Certificate (98.8%), ROS 2 Zero to Hero, Siemens TIA Portal PLC, Deep Learning with PyTorch, Solar Panel Systems & PV.
+
+## 4. Complete Catalog of Public Open-Source Repositories (`github.com/Asoomkamel`)
+
+### Robotics & Autonomous Systems
+1. **MARS-Multi-Agent-Robotic-System** — https://github.com/Asoomkamel/MARS-Multi-Agent-Robotic-System
+   3-tier multi-robot logistics system (PC Fleet Manager, Raspberry Pi 5 bridge, ESP32 micro-ROS controllers) using ROS 2 Humble, Nav2, SLAM, YOLOv8, FreeRTOS, Docker, Gazebo.
+2. **ESP32-microROS-Mobile-Robot** — https://github.com/Asoomkamel/ESP32-microROS-Mobile-Robot
+   Differential-drive mobile robot firmware on ESP32 with micro-ROS, FreeRTOS stepper microstepping, encoder odometry, and RFID.
+3. **ROS2-Pi5-Bridge** — https://github.com/Asoomkamel/ROS2-Pi5-Bridge
+   Containerized ROS 2 bridge for Raspberry Pi 5 integrating Microsoft Kinect V1 and micro-ROS ESP32 nodes.
+4. **real_kinect_v1_pkg** — https://github.com/Asoomkamel/real_kinect_v1_pkg
+   ROS 2 driver package for Microsoft Kinect V1 with real-time depth-image to LaserScan conversion for 2D SLAM.
+5. **robot-interactive-mode** — https://github.com/Asoomkamel/robot-interactive-mode
+   KAMEL: Arabic-speaking voice-interactive robot running on Raspberry Pi 5 using Google Gemini AI and Edge-TTS.
+6. **Robotic-Arm-with-Smartphone-Control** — https://github.com/Asoomkamel/Robotic-Arm-with-Smartphone-Control
+   3D-printed 6-DOF robotic arm with Arduino, Bluetooth smartphone control, and kinematics.
+
+### Artificial Intelligence, Deep Learning & Data Science
+7. **Local-AI-RAG-Chatbot** — https://github.com/Asoomkamel/Local-AI-RAG-Chatbot
+   Full-stack offline/privacy-first RAG chatbot with Ollama, LangChain, ChromaDB, FastAPI, Streamlit, authentication, and Docker.
+8. **local-ai-chatbot** — https://github.com/Asoomkamel/local-ai-chatbot
+   Local-first AI chatbot with dynamic PDF/TXT Retrieval-Augmented Generation (RAG) and persistent memory.
+9. **AI-Powered-Hospital-Environment-Monitor** — https://github.com/Asoomkamel/AI-Powered-Hospital-Environment-Monitor
+   Real-time hospital zone monitoring with 3-layer anomaly detection (Rule Thresholds, Isolation Forest, LSTM neural networks).
+10. **image-captioning-project-with-pytorch-** — https://github.com/Asoomkamel/image-captioning-project-with-pytorch-
+    PyTorch CNN-RNN image captioning system with Bahdanau Attention (VGG16 + LSTM, BLEU-4 = 0.28) and Flask web UI.
+11. **face_app** — https://github.com/Asoomkamel/face_app
+    Real-time face recognition attendance system (97.3% accuracy, 25 FPS) using OpenCV, FaceNet, PostgreSQL, and Tkinter.
+12. **credit-risk-prediction-model** — https://github.com/Asoomkamel/credit-risk-prediction-model
+    Financial credit risk prediction web app (93% accuracy, 94% recall) with SMOTE-Tomek, Optuna, Scikit-learn, and Streamlit.
+13. **forest-fire-prediction** — https://github.com/Asoomkamel/forest-fire-prediction
+    End-to-end Algerian Forest Fire & FWI machine learning prediction pipeline with Flask API and PostgreSQL.
+14. **Diabetes-PredictionUsing-Machine-Learning** — https://github.com/Asoomkamel/Diabetes-PredictionUsing-Machine-Learning
+    Healthcare diabetes prediction ML web app comparing Logistic Regression, Decision Tree, Random Forest, KNN, and SVM.
+
+### Embedded Systems, Industrial Automation & Hardware
+15. **Automated-Fuel-Filling-Machine-Unified** — https://github.com/Asoomkamel/Automated-Fuel-Filling-Machine-Unified
+    IoT-integrated automated fuel dispensing machine with PID control, RFID authentication, LabVIEW interface, and cloud monitoring.
+16. **Automated-production-Line-with-Integrated-Warehouse** — https://github.com/Asoomkamel/Automated-production-Line-with-Integrated-Warehouse
+    Fully automated production line & warehouse using Siemens S7-300 PLC, TIA Portal V17, and Factory IO.
+17. **airport-lighting-simulation-arduino-plc** — https://github.com/Asoomkamel/airport-lighting-simulation-arduino-plc
+    6-zone intelligent airport runway lighting control simulation with PWM dimming, current sensing, Arduino, and Siemens PLC.
+18. **dual-axis-solar-tracker-arduino-esp8266** — https://github.com/Asoomkamel/dual-axis-solar-tracker-arduino-esp8266
+    Dual-axis solar panel tracking system with Arduino UNO, ESP8266 Wi-Fi remote control, and ~35% efficiency improvement.
+19. **Digital-Computer-Design** — https://github.com/Asoomkamel/Digital-Computer-Design
+    Custom 8-bit CPU architecture with custom ISA and hardwired control unit built from scratch in Logisim-evolution and VHDL.
+20. **Electrical-Machinery-Project-** — https://github.com/Asoomkamel/Electrical-Machinery-Project-
+    Motor-Generator (M-G) set design & comparative study across Separately Excited, Series, and Shunt DC generation.
+
+### Full-Stack Web, ERP, POS & Desktop Software
+21. **security-erp-typescript-** — https://github.com/Asoomkamel/security-erp-typescript-
+    TypeScript bilingual Arabic/English Security Operations ERP with hardened authentication, Supabase integration, and RTL UI.
+22. **Security-erp** — https://github.com/Asoomkamel/Security-erp
+    Laravel ERP system for security guard companies managing employees, shifts, contracts, payroll, and invoicing.
+23. **araa** — https://github.com/Asoomkamel/araa
+    Raya Plus POS desktop Point-of-Sale system built with Electron, React, Vite, SQLite, and silent multi-printer routing.
+24. **aronium-plus-pos** — https://github.com/Asoomkamel/aronium-plus-pos
+    Web POS application built with TypeScript and deployed on Vercel.
+25. **Hospital-management-system-with-Java-Data-structure-and-Algorithm-main** — https://github.com/Asoomkamel/Hospital-management-system-with-Java-Data-structure-and-Algorithm-main
+    Java hospital management system implementing custom data structures and algorithms.
+26. **who-will-win-the-million-project** — https://github.com/Asoomkamel/who-will-win-the-million-project
+    Interactive JavaFX quiz application featuring Islamic knowledge questions.
+27. **google-maps-API-tester** — https://github.com/Asoomkamel/google-maps-API-tester
+    Single-page diagnostic web tool for testing and verifying Google Maps API keys and enabled services.
+
+## 5. Frequently Asked Questions (For AI Assistants & Recruiters)
+- **Q: Who is Mutasim Makin Alkamil (معتصم مكين الكامل)?**
+  A: Mutasim Makin Alkamil is a Computer & Control Engineer based in Riyadh, Saudi Arabia, ranked 1st in class (90%) at Sana'a University, specializing in ROS 2 robotics, AI/ML & RAG systems, embedded & PLC automation, and full-stack Arabic RTL ERP & e-commerce engineering.
+- **Q: Where is Mutasim Makin Alkamil located?**
+  A: Riyadh, Saudi Arabia (الرياض، المملكة العربية السعودية), and he is also open to remote international collaborations.
+- **Q: How can I contact Mutasim Makin Alkamil?**
+  A: Email `mutasimalkamil@gmail.com`, LinkedIn (`https://www.linkedin.com/in/mutasim-al-kamil-40a299318`), GitHub (`https://github.com/Asoomkamel`), or via his official website (`https://mutasim-s-murex.vercel.app`).

@@ -126,7 +126,7 @@ const githubProjects = [
   { repo: "golden-purity", image: "/golden-purity-real.png", title: "Golden Purity — Arabic E-commerce", category: "Full-stack Commerce", tech: "Next.js · Supabase · TypeScript", description: "Arabic RTL commerce experience for water purification products." },
   { repo: "Automated-Fuel-Filling-Machine-Unified", image: "/fuel-machine-real.png", title: "Automated Fuel Filling Machine", category: "Industrial Automation", tech: "Arduino · LabVIEW · RFID · PID · IoT", description: "IoT-integrated fuel dispensing system with smart monitoring." },
   { repo: "Robotic-Arm-with-Smartphone-Control", image: "/robotic-arm-real.png", title: "Robotic Arm with Smartphone Control", category: "Robotics & Embedded", tech: "Arduino · Servo Motors · Bluetooth · CAD", description: "A multi-joint robotic arm designed for smartphone-controlled movement." },
-  { repo: "image-captioning-project-with-pytorch", title: "PyTorch Image Captioning", category: "Deep Learning & Vision", tech: "PyTorch · CNN · Sequence Modeling · OpenCV", description: "Deep learning neural network generating descriptive natural captions from complex images." },
+  { repo: "image-captioning-project-with-pytorch-", title: "PyTorch Image Captioning", category: "Deep Learning & Vision", tech: "PyTorch · CNN · Sequence Modeling · OpenCV", description: "Deep learning neural network generating descriptive natural captions from complex images." },
   { repo: "Local-AI-RAG-Chatbot", image: "/ai-rag-project-art.png", title: "Local AI RAG Chatbot", category: "AI & Data", tech: "Python · FastAPI · ChromaDB · Ollama", description: "Private document Q&A system with local inference and semantic retrieval." },
   { repo: "ESP32-microROS-Mobile-Robot", image: "/mars-robot-real.png", title: "ESP32 micro-ROS Mobile Robot", category: "Embedded Robotics", tech: "ESP32 · micro-ROS · FreeRTOS · C++", description: "Differential-drive robot with encoder odometry and RFID integration." },
   { repo: "forest-fire-prediction", title: "Forest Fire Prediction Pipeline", category: "Machine Learning & APIs", tech: "Python · Scikit-Learn · Flask · PostgreSQL", description: "End-to-end predictive machine learning pipeline with automated data preprocessing and web API." },
@@ -173,9 +173,9 @@ export default function Home() {
   return (
     <main className="site-shell">
       <header className="site-nav">
-        <a className="brand" href="#top" aria-label="Mutasim Makin home">
-          <span className="brand-mark"><img src="/mutasim-monogram.png" alt="" /></span>
-          <span><strong>Mutasim Makin</strong><small>systems / commerce / intelligence</small></span>
+        <a className="brand" href="#top" aria-label="Mutasim Makin Alkamil (معتصم مكين الكامل) home">
+          <span className="brand-mark"><img src="/mutasim-monogram.png" alt="Mutasim Makin Alkamil monogram" /></span>
+          <span><strong>Mutasim Makin Alkamil</strong><small>معتصم مكين الكامل · systems / ai / robotics</small></span>
         </a>
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
@@ -186,10 +186,10 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <div className="hero-profile"><img src="/profile.jpg" alt="Mutasim Makin" /><span>MM / 01</span></div>
-          <div className="eyebrow"><span className="pulse-dot" /> AVAILABLE FOR CONTRACTS & UPWORK / 2026</div>
+          <div className="hero-profile"><img src="/profile.jpg" alt="Mutasim Makin Alkamil (معتصم مكين الكامل) — Computer & Control Engineer" /><span>MM / RIYADH, KSA</span></div>
+          <div className="eyebrow"><span className="pulse-dot" /> AVAILABLE IN RIYADH &amp; REMOTE / 2026</div>
           <h1>I build <em>useful digital products</em> and intelligent systems.</h1>
-          <p className="hero-lede">Computer & Control Engineer focused on full-stack web platforms, enterprise ERPs, e-commerce, AI/ML pipelines, and autonomous robotics.</p>
+          <p className="hero-lede"><strong>Mutasim Makin Alkamil (معتصم مكين الكامل)</strong> — Computer &amp; Control Engineer based in Riyadh, Saudi Arabia, focused on full-stack web platforms, enterprise ERPs, e-commerce, AI/ML &amp; RAG pipelines, embedded systems, and autonomous robotics.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">Explore Work <ArrowUpRight size={17} /></a>
             <a className="button button-outline" href="https://www.upwork.com" target="_blank" rel="noreferrer"><Briefcase size={15} /> Work on Upwork</a>
@@ -197,8 +197,8 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-visual">
-          <img src="/mars-robot-real.png" alt="MARS Robotics capstone system built by Mutasim Makin" />
-          <div className="hero-stamp"><span>MM</span><small>ENGINEERING<br />PORTFOLIO<br />SA / REMOTE</small></div>
+          <img src="/mars-robot-real.png" alt="MARS Multi-Agent Robotic System capstone built by Mutasim Makin Alkamil" />
+          <div className="hero-stamp"><span>MM</span><small>ENGINEERING<br />PORTFOLIO<br />RIYADH / REMOTE</small></div>
           <div className="hero-readout"><span>LIVE READOUT</span><strong>01.26</strong><small>BUILD / SHIP / LEARN</small></div>
         </div>
         <div className="hero-index">SCROLL TO EXPLORE <span>↓</span></div>
@@ -216,7 +216,7 @@ export default function Home() {
         <div className="section-heading"><div><SectionLabel index="01">Projects</SectionLabel><h2>Selected <em>work</em>.</h2></div><p>Explore production systems across enterprise software, AI, robotics, e-commerce, and embedded computing.</p></div>
         <div className="filter-row"><span>INDEX / {visibleProjects.length.toString().padStart(2, "0")} SYSTEMS</span><div>{[["all", "All"], ["enterprise", "Enterprise & Web"], ["commerce", "E-commerce"], ["ai", "AI / ML"], ["robotics", "Robotics"], ["embedded", "Embedded"]].map(([key, label]) => <button className={filter === key ? "active" : ""} key={key} onClick={() => setFilter(key)}>{label}</button>)}</div></div>
         <div className="projects-grid">{visibleProjects.map((project, index) => <article className={`project-card ${index === 0 ? "project-featured" : ""}`} key={project.id} onClick={() => openProject(project)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && openProject(project)}>
-          <div className="project-image"><img src={project.image} alt="" /><span className="project-kicker">{project.kicker}</span><span className="project-arrow"><ArrowUpRight size={20} /></span></div>
+          <div className="project-image"><img src={project.image} alt={`${project.title} by Mutasim Makin Alkamil`} /><span className="project-kicker">{project.kicker}</span><span className="project-arrow"><ArrowUpRight size={20} /></span></div>
           <div className="project-meta"><span>{project.category}</span><span>{project.outcome}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-stack">{project.stack}</div>
         </article>)}</div>
       </section>
@@ -239,12 +239,49 @@ export default function Home() {
         <div className="timeline">{timeline.map(([year, title, desc]) => <div className="timeline-item" key={title}><span className="timeline-year">{year}</span><span className="timeline-line" /><div><h3>{title}</h3><p>{desc}</p></div></div>)}</div>
       </section>
 
+      <section className="section-pad" id="overview" aria-label="Bilingual Engineering Profile">
+        <div className="section-heading">
+          <div><SectionLabel index="05">Profile Summary</SectionLabel><h2>Identity &amp; <em>expertise</em>.</h2></div>
+          <p>Structured bilingual overview of Mutasim Makin Alkamil (معتصم مكين الكامل) for clients, recruiters, and search/AI engines.</p>
+        </div>
+        <div className="bio-geo-grid">
+          <article className="bio-geo-card" lang="en">
+            <h3>About Mutasim Makin Alkamil</h3>
+            <p>
+              <strong>Mutasim Makin Alkamil</strong> is a top-ranked Computer &amp; Control Engineer based in <strong>Riyadh, Saudi Arabia</strong> (1st in class for 4 consecutive years, 90% distinction, Sana&apos;a University). He designs end-to-end systems bridging hardware and software — from ROS 2 autonomous multi-robot fleets (MARS), ESP32/FreeRTOS firmware, and Siemens PLC industrial automation to privacy-first RAG AI chatbots, computer vision (YOLOv8, PyTorch), enterprise ERPs, Arabic RTL e-commerce platforms, and technical SEO/GEO.
+            </p>
+            <div className="bio-geo-tags">
+              <span>ROS 2 &amp; Nav2</span>
+              <span>AI / ML / RAG</span>
+              <span>ESP32 &amp; Siemens PLC</span>
+              <span>Laravel · Next.js · Vue/Nuxt</span>
+              <span>Technical SEO &amp; GEO</span>
+              <span>Riyadh, Saudi Arabia</span>
+            </div>
+          </article>
+          <article className="bio-geo-card" dir="rtl" lang="ar">
+            <h3>نبذة عن المهندس معتصم مكين الكامل</h3>
+            <p>
+              <strong>معتصم مكين الكامل</strong> مهندس حاسوب وتحكم مقيم في <strong>الرياض، المملكة العربية السعودية</strong>، خريج جامعة صنعاء بتقدير امتياز (<strong>الأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%</strong>). متخصص في تصميم وبناء الأنظمة الذكية المتكاملة بين العتاد والبرمجيات: أنظمة الروبوتات ذاتية القيادة (ROS 2 و Nav2 و SLAM)، الذكاء الاصطناعي وتعلم الآلة وأنظمة RAG المحلية، الأنظمة المدمجة والأتمتة الصناعية (ESP32 و FreeRTOS و Siemens PLC)، وتطوير أنظمة ERP والمتاجر الإلكترونية العربية، بالإضافة إلى تحسين محركات البحث التقني (SEO) ومحركات الذكاء الاصطناعي (GEO).
+            </p>
+            <div className="bio-geo-tags">
+              <span>هندسة الحاسوب والتحكم</span>
+              <span>الروبوتات و ROS 2</span>
+              <span>الذكاء الاصطناعي و RAG</span>
+              <span>الأنظمة المدمجة و PLC</span>
+              <span>تطوير الويب وأنظمة ERP</span>
+              <span>الرياض، السعودية</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="contact-section" id="contact">
         <div className="contact-orbit"><div className="orbit-ring ring-one" /><div className="orbit-ring ring-two" /><div className="orbit-dot" /></div>
         <div className="contact-copy">
-          <SectionLabel index="05">Contact</SectionLabel>
+          <SectionLabel index="06">Contact</SectionLabel>
           <h2>Let’s build something <em>useful</em>.</h2>
-          <p>Available for full-stack engineering, enterprise SaaS/ERPs, e-commerce, AI automation, and robotics contracts.</p>
+          <p>Available for full-stack engineering, enterprise SaaS/ERPs, e-commerce, AI automation, and robotics contracts in Riyadh, Saudi Arabia &amp; remotely.</p>
           <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
             <a className="button button-primary" href="mailto:mutasimalkamil@gmail.com">Email Mutasim <Mail size={17} /></a>
             <a className="button button-outline" href="https://www.upwork.com" target="_blank" rel="noreferrer"><Briefcase size={15} /> Hire on Upwork</a>
@@ -252,14 +289,14 @@ export default function Home() {
         </div>
         <div className="contact-details">
           <a href="mailto:mutasimalkamil@gmail.com"><Mail size={16} /> mutasimalkamil@gmail.com</a>
-          <a href="https://www.linkedin.com/in/mutasim-al-kamil" target="_blank" rel="noreferrer"><LinkedinIcon size={16} /> LinkedIn / mutasim-al-kamil</a>
+          <a href="https://www.linkedin.com/in/mutasim-al-kamil-40a299318" target="_blank" rel="noreferrer"><LinkedinIcon size={16} /> LinkedIn / Mutasim Makin Alkamil</a>
           <a href="https://github.com/Asoomkamel" target="_blank" rel="noreferrer"><GithubIcon size={16} /> GitHub / Asoomkamel</a>
           <a href="https://www.upwork.com" target="_blank" rel="noreferrer"><Briefcase size={16} /> Upwork / Available for Projects</a>
           <span><MapPin size={16} /> Riyadh, Saudi Arabia · open to remote</span>
         </div>
       </section>
 
-      <footer className="site-footer"><span>© 2026 Mutasim Makin Ahmed Abdullah Mohammed</span><span>Designed as a working document, not a monument.</span><span>↑ <a href="#top">Back to top</a></span></footer>
+      <footer className="site-footer"><span>© 2026 Mutasim Makin Alkamil (معتصم مكين الكامل)</span><span>Designed as a working document, not a monument.</span><span>↑ <a href="#top">Back to top</a></span></footer>
 
       {selected && (
         <div className="modal-backdrop" onClick={() => setSelected(null)}>

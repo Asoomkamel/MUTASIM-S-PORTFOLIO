@@ -1,0 +1,8 @@
+/* TEAM */
+Engineer & Author: Mutasim Makin Alkamil (معتصم مكين الكامل)
+Role: Computer & Control Engineer | Robotics (ROS 2), AI/ML & RAG, Embedded Systems, Siemens PLC, Full-Stack ERP & SEO/GEO
+Location: Riyadh, Saudi Arabia
+Site: https://mutasim-s-murex.vercel.app
+GitHub: https://github.com/Asoomkamel
+LinkedIn: https://www.linkedin.com/in/mutasim-al-kamil-40a299318
+Contact: mutasimalkamil@gmail.com

@@ -2,7 +2,7 @@
    MUTASIM MAKIN — TRUE KOHAKU DESIGN SYSTEM
    Exact Japanese Minimalist Warm Linen / Sand / Cream Editorial Palette
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
   /* True Kohaku Warm Sand / Cream Palette */
@@ -1019,3 +1019,59 @@ em {
   .modal-media, .modal-media > img { min-height: 220px; max-height: 290px; }
   .modal-content { padding: 26px 20px; }
 }
+
+/* --------------------------------------------------------------------------
+   BILINGUAL IDENTITY & GEO OVERVIEW (EN / AR)
+   -------------------------------------------------------------------------- */
+.bio-geo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.bio-geo-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.bio-geo-card[dir="rtl"] {
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+  text-align: right;
+}
+
+.bio-geo-card h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: var(--text-title);
+}
+
+.bio-geo-card p {
+  margin: 0 0 14px;
+  color: var(--text-main);
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+.bio-geo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.bio-geo-tags span {
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .bio-geo-grid { grid-template-columns: 1fr; }
+}
+

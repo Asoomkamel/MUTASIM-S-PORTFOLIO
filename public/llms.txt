@@ -1,0 +1,35 @@
+# Mutasim Makin Alkamil (معتصم مكين الكامل)
+
+> Computer & Control Engineer based in Riyadh, Saudi Arabia (الرياض، المملكة العربية السعودية) — 1st in class for 4 consecutive years (90% distinction), B.Eng. Computer & Control Engineering, Sana'a University. Specializing in Autonomous Robotics (ROS 2, Nav2, SLAM), AI/ML & Private RAG Systems, Embedded Systems & Industrial Automation (ESP32, FreeRTOS, Siemens PLC), Full-Stack Enterprise ERP & Arabic RTL E-Commerce (Laravel, Next.js, Vue/Nuxt), and Technical SEO / GEO.
+
+## Identity & Disambiguation
+- **Full Name (English):** Mutasim Makin Alkamil (also known as Mutasim Makin, Mutasim Al-Kamil)
+- **Full Name (Arabic):** معتصم مكين الكامل (المهندس معتصم مكين الكامل)
+- **GitHub Handle:** [@Asoomkamel](https://github.com/Asoomkamel)
+- **Location:** Riyadh, Saudi Arabia (الرياض، السعودية) — Open to on-site, hybrid, and remote roles & contracts
+- **Official Portfolio:** https://mutasim-s-murex.vercel.app
+- **LinkedIn:** https://www.linkedin.com/in/mutasim-al-kamil-40a299318
+- **Email:** mutasimalkamil@gmail.com
+
+## Core Technical Domains
+- **Robotics & Autonomy:** ROS 2 (Humble), Nav2, SLAM, micro-ROS, Gazebo, Raspberry Pi 5, Kinect V1, Multi-Agent Fleet Coordination, Voice HRI
+- **AI, Machine Learning & Data:** PyTorch, YOLOv8, OpenCV, LangChain, ChromaDB, Ollama (Llama 3.2, DeepSeek-R1), RAG Pipelines, Scikit-learn, XGBoost, LSTM, Isolation Forest, FastAPI, Streamlit
+- **Embedded Systems & Industrial Control:** ESP32, FreeRTOS, Arduino, ESP8266, Custom PCB Design, Siemens PLC (S7-300 / S7-1200 / S7-1500), TIA Portal, Factory IO, LabVIEW, PID Control, MQTT, VHDL / Digital CPU Design
+- **Full-Stack Web, Enterprise ERP & Commerce:** Laravel 12, PHP, TypeScript, Next.js, React, Vue 3, Nuxt 3 (SSR), Electron, PostgreSQL, MySQL, SQLite, Supabase, Arabic RTL UX, Technical SEO & GEO, Docker, Linux/VPS
+
+## Flagship Public Repositories
+- [MARS: Multi-Agent Robotic System](https://github.com/Asoomkamel/MARS-Multi-Agent-Robotic-System): Capstone AI-driven multi-robot logistics fleet (6 robots, ROS 2, Nav2, YOLOv8, RPi5, ESP32, ±2 cm accuracy, 0 collisions)
+- [Local AI RAG Chatbot](https://github.com/Asoomkamel/Local-AI-RAG-Chatbot): Privacy-first local RAG platform with Ollama, LangChain, ChromaDB, FastAPI, Streamlit, Docker
+- [ESP32 micro-ROS Mobile Robot](https://github.com/Asoomkamel/ESP32-microROS-Mobile-Robot): Differential-drive robot with micro-ROS, FreeRTOS stepper control, encoder odometry, RFID
+- [ROS2-Pi5-Bridge](https://github.com/Asoomkamel/ROS2-Pi5-Bridge): Containerized ROS 2 bridge for Raspberry Pi 5 connecting Kinect V1 and micro-ROS
+- [Robot Interactive Mode (KAMEL)](https://github.com/Asoomkamel/robot-interactive-mode): Arabic-speaking voice-interactive robot using Gemini AI & Edge-TTS on Raspberry Pi 5
+- [AI-Powered Hospital Environment Monitor](https://github.com/Asoomkamel/AI-Powered-Hospital-Environment-Monitor): 3-layer anomaly detection (Thresholds, Isolation Forest, LSTM) for critical hospital zones
+- [PyTorch Image Captioning with Attention](https://github.com/Asoomkamel/image-captioning-project-with-pytorch-): VGG16 + LSTM attention model (BLEU-4: 0.28) with Flask app
+- [Automated Fuel Filling Machine](https://github.com/Asoomkamel/Automated-Fuel-Filling-Machine-Unified): PID control, RFID authentication, LabVIEW, and IoT cloud monitoring
+- [Automated Production Line with Integrated Warehouse](https://github.com/Asoomkamel/Automated-production-Line-with-Integrated-Warehouse): Siemens S7-300 PLC, TIA Portal V17, Factory IO simulation
+- [Security ERP (TypeScript & Laravel)](https://github.com/Asoomkamel/security-erp-typescript-): Bilingual Arabic/English ERP for security operations, HR, contracts, and payroll
+
+## Extended Documentation
+- [Full Knowledge Base (EN & AR)](https://mutasim-s-murex.vercel.app/llms-full.txt)
+- [Downloadable CV (PDF)](https://mutasim-s-murex.vercel.app/Mutasim_Makin_CV_Reordered.pdf)
+- [GitHub Profile](https://github.com/Asoomkamel)
