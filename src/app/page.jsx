@@ -123,7 +123,7 @@ const projects = [
 
 const githubProjects = [
   { repo: "MARS-Multi-Agent-Robotic-System", image: "/mars-robot-real.png", title: "MARS — Multi-Agent Robotic System", category: "Robotics & AI", tech: "ROS 2 · Nav2 · YOLOv8 · ESP32", description: "Multi-robot logistics platform with AI perception and real-time control." },
-  { repo: "golden-purity", image: "/golden-purity-real.png", title: "Golden Purity — Arabic E-commerce", category: "Full-stack Commerce", tech: "Next.js · Supabase · TypeScript", description: "Arabic RTL commerce experience for water purification products." },
+  { repo: "security-erp-typescript-", image: "/suhob-platform-real.png", title: "Security ERP — Bilingual Arabic/English ERP", category: "Enterprise ERP & Full-Stack", tech: "TypeScript · Supabase · Arabic RTL · Auth", description: "Bilingual enterprise resource planning system for security operations, HR, contracts, and payroll." },
   { repo: "Automated-Fuel-Filling-Machine-Unified", image: "/fuel-machine-real.png", title: "Automated Fuel Filling Machine", category: "Industrial Automation", tech: "Arduino · LabVIEW · RFID · PID · IoT", description: "IoT-integrated fuel dispensing system with smart monitoring." },
   { repo: "Robotic-Arm-with-Smartphone-Control", image: "/robotic-arm-real.png", title: "Robotic Arm with Smartphone Control", category: "Robotics & Embedded", tech: "Arduino · Servo Motors · Bluetooth · CAD", description: "A multi-joint robotic arm designed for smartphone-controlled movement." },
   { repo: "image-captioning-project-with-pytorch-", title: "PyTorch Image Captioning", category: "Deep Learning & Vision", tech: "PyTorch · CNN · Sequence Modeling · OpenCV", description: "Deep learning neural network generating descriptive natural captions from complex images." },
@@ -216,7 +216,7 @@ export default function Home() {
         <div className="section-heading"><div><SectionLabel index="01">Projects</SectionLabel><h2>Selected <em>work</em>.</h2></div><p>Explore production systems across enterprise software, AI, robotics, e-commerce, and embedded computing.</p></div>
         <div className="filter-row"><span>INDEX / {visibleProjects.length.toString().padStart(2, "0")} SYSTEMS</span><div>{[["all", "All"], ["enterprise", "Enterprise & Web"], ["commerce", "E-commerce"], ["ai", "AI / ML"], ["robotics", "Robotics"], ["embedded", "Embedded"]].map(([key, label]) => <button className={filter === key ? "active" : ""} key={key} onClick={() => setFilter(key)}>{label}</button>)}</div></div>
         <div className="projects-grid">{visibleProjects.map((project, index) => <article className={`project-card ${index === 0 ? "project-featured" : ""}`} key={project.id} onClick={() => openProject(project)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && openProject(project)}>
-          <div className="project-image"><img src={project.image} alt={`${project.title} by Mutasim Makin Alkamil`} /><span className="project-kicker">{project.kicker}</span><span className="project-arrow"><ArrowUpRight size={20} /></span></div>
+          <div className="project-image"><img src={project.image} alt={`${project.title} by Mutasim Makin Alkamil`} loading="lazy" decoding="async" /><span className="project-kicker">{project.kicker}</span><span className="project-arrow"><ArrowUpRight size={20} /></span></div>
           <div className="project-meta"><span>{project.category}</span><span>{project.outcome}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-stack">{project.stack}</div>
         </article>)}</div>
       </section>
@@ -224,14 +224,14 @@ export default function Home() {
       <section className="github-section section-pad" id="github-projects">
         <div className="section-heading"><div><SectionLabel index="02">GitHub projects</SectionLabel><h2>More things I’ve <em>built</em>.</h2></div><p>Browse the public repositories behind my work. Click any project to open its GitHub repository.</p></div>
         <div className="github-projects-grid">{githubProjects.map((project) => <a className="github-project-card" key={project.repo} href={`https://github.com/Asoomkamel/${project.repo}`} target="_blank" rel="noreferrer">
-          <div className="github-project-image"><img src={project.image || `https://opengraph.githubassets.com/1/Asoomkamel/${project.repo}`} alt={`${project.title} project image`} /><span className="github-project-open"><GithubIcon size={16} /> Open repository <ArrowUpRight size={15} /></span></div>
+          <div className="github-project-image"><img src={project.image || `https://opengraph.githubassets.com/1/Asoomkamel/${project.repo}`} alt={`${project.title} project image by Mutasim Makin Alkamil`} loading="lazy" decoding="async" /><span className="github-project-open"><GithubIcon size={16} /> Open repository <ArrowUpRight size={15} /></span></div>
           <div className="github-project-body"><span className="github-project-category">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><span className="github-project-tech">{project.tech}</span></div>
         </a>)}</div>
       </section>
 
       <section className="capabilities section-pad" id="capabilities">
         <div className="capability-aside"><SectionLabel index="03">Skills</SectionLabel><h2>What I <em>do</em>.</h2><p>Engineering, scalable architectures, SEO, and automation—organized around practical business outcomes.</p><a href="/Mutasim_Makin_CV_Reordered.pdf" className="download-link">Download CV <Download size={15} /></a></div>
-        <div className="skill-list">{skills.map(({ label, iconUrl, iconAlt, items }, i) => <div className="skill-row" key={label}><span className="skill-number">0{i + 1}</span><span className="tech-icon"><img src={iconUrl} alt={iconAlt} /></span><div><h3>{label}</h3><p>{items}</p></div><Check size={16} className="skill-check" /></div>)}</div>
+        <div className="skill-list">{skills.map(({ label, iconUrl, iconAlt, items }, i) => <div className="skill-row" key={label}><span className="skill-number">0{i + 1}</span><span className="tech-icon"><img src={iconUrl} alt={iconAlt} loading="lazy" decoding="async" /></span><div><h3>{label}</h3><p>{items}</p></div><Check size={16} className="skill-check" /></div>)}</div>
       </section>
 
       <section className="journey section-pad" id="journey">
@@ -315,7 +315,7 @@ export default function Home() {
                       onClick={() => setModalImage(imgSrc)}
                       type="button"
                     >
-                      <img src={imgSrc} alt="" />
+                      <img src={imgSrc} alt={`${selected.title} gallery image ${i + 1}`} loading="lazy" />
                     </button>
                   ))}
                 </div>

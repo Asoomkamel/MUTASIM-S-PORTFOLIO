@@ -63,6 +63,11 @@ export const metadata = {
   alternates: {
     canonical: '/',
   },
+  icons: {
+    icon: '/mutasim-monogram.png',
+    shortcut: '/mutasim-monogram.png',
+    apple: '/mutasim-monogram.png',
+  },
   openGraph: {
     type: 'profile',
     url: SITE_URL,
@@ -331,6 +336,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Profile Summary" />
         <script
           type="application/ld+json"
