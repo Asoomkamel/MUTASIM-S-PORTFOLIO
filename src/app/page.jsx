@@ -35,6 +35,17 @@ function LinkedinIcon({ size = 16, ...props }) {
   );
 }
 
+function WhatsappIcon({ size = 17, ...props }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" {...props}>
+      <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.2 28.8l6.58-1.72a12.75 12.75 0 0 0 6.23 1.62c7.07 0 12.8-5.73 12.8-12.8S23.08 3.2 16.01 3.2zm0 23.34c-1.99 0-3.93-.53-5.63-1.54l-.4-.24-3.9 1.02 1.04-3.8-.26-.41a10.56 10.56 0 0 1-1.62-5.57c0-5.85 4.76-10.61 10.61-10.61 5.85 0 10.61 4.76 10.61 10.61 0 5.85-4.76 10.61-10.45 10.54zm5.82-7.95c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64s1.14 3.06 1.3 3.27c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z" />
+    </svg>
+  );
+}
+
+const WHATSAPP_URL = "https://wa.me/966599151905";
+const EMAIL_ADDR = "mutasimalkamil@gmail.com";
+
 const ROLE_TICKER = {
   en: [
     "Multi-Agent Robotics & ROS 2",
@@ -711,6 +722,14 @@ export default function Home() {
               <span>{t.exploreWork}</span>
               <ArrowUpRight size={16} />
             </a>
+            <a className="button button-wa" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <WhatsappIcon size={17} />
+              <span>{isAr ? "واتساب مباشر" : "WhatsApp"}</span>
+            </a>
+            <a className="button button-glass" href={`mailto:${EMAIL_ADDR}`}>
+              <Mail size={15} />
+              <span>{isAr ? "إيميل" : "Email"}</span>
+            </a>
             <a className="button button-glass" href="/Mutasim_Makin_CV_Reordered.pdf" target="_blank" rel="noreferrer">
               <Download size={15} />
               <span>{t.downloadCv}</span>
@@ -719,11 +738,6 @@ export default function Home() {
               <Copy size={14} />
               <span>{t.copyEmail}</span>
             </button>
-            <a className="text-link" href="https://www.upwork.com" target="_blank" rel="noreferrer">
-              <Briefcase size={14} />
-              <span>{t.upwork}</span>
-              <ChevronRight size={15} />
-            </a>
           </div>
         </div>
 
@@ -1050,7 +1064,11 @@ export default function Home() {
             </h2>
             <p>{t.ctDesc}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="mailto:mutasimalkamil@gmail.com">
+              <a className="button button-wa" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                <WhatsappIcon size={17} />
+                <span>{isAr ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
+              </a>
+              <a className="button button-primary" href={`mailto:${EMAIL_ADDR}`}>
                 <Mail size={16} />
                 <span>{t.emailBtn}</span>
               </a>
@@ -1066,9 +1084,14 @@ export default function Home() {
           </div>
 
           <div className="contact-details">
-            <a href="mailto:mutasimalkamil@gmail.com">
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <WhatsappIcon size={17} style={{ color: "#22c55e" }} />
+              <span dir="ltr">+966 59 915 1905</span>
+              <ArrowUpRight size={14} className="cd-arr" />
+            </a>
+            <a href={`mailto:${EMAIL_ADDR}`}>
               <Mail size={16} />
-              <span dir="ltr">mutasimalkamil@gmail.com</span>
+              <span dir="ltr">{EMAIL_ADDR}</span>
               <ArrowUpRight size={14} className="cd-arr" />
             </a>
             <a href="https://www.linkedin.com/in/mutasim-al-kamil-40a299318" target="_blank" rel="noreferrer">
@@ -1149,15 +1172,41 @@ export default function Home() {
                   <span>{t.viewGithub}</span>
                   <ExternalLink size={14} />
                 </a>
-                <a className="button button-glass" href="mailto:mutasimalkamil@gmail.com">
+                <a className="button button-wa" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                  <WhatsappIcon size={16} />
+                  <span>{isAr ? "واتساب" : "WhatsApp"}</span>
+                </a>
+                <a className="button button-glass" href={`mailto:${EMAIL_ADDR}`}>
                   <Mail size={15} />
-                  <span>{t.letsTalk}</span>
+                  <span>{isAr ? "إيميل" : "Email"}</span>
                 </a>
               </div>
             </div>
           </div>
         </div>
       )}
+
+      {/* FLOATING QUICK-CONTACT STACK (WHATSAPP & EMAIL) */}
+      <div className="floating-contact-dock" aria-label={isAr ? "التواصل المباشر السريع" : "Quick Direct Contact"}>
+        <a
+          href={`mailto:${EMAIL_ADDR}`}
+          className="dock-fab dock-email"
+          title={EMAIL_ADDR}
+          aria-label={isAr ? "مراسلة عبر البريد الإلكتروني" : "Send Email"}
+        >
+          <Mail size={20} />
+        </a>
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="dock-fab dock-wa"
+          title="WhatsApp +966 59 915 1905"
+          aria-label={isAr ? "تواصل مباشر عبر واتساب" : "Chat on WhatsApp"}
+        >
+          <WhatsappIcon size={24} />
+        </a>
+      </div>
 
       {/* COPY CONFIRMATION TOAST */}
       {toast && (

@@ -136,6 +136,7 @@ const structuredData = {
       url: SITE_URL,
       image: `${SITE_URL}/profile.jpg`,
       email: 'mailto:mutasimalkamil@gmail.com',
+      telephone: '+966599151905',
       jobTitle:
         'Computer & Control Engineer | SEO & GEO Expert | E-Commerce (Laravel, Nuxt.js, Vue.js, MySQL) | ERP, AI, Robotics, Drones, Embedded Systems & IoT',
       description:

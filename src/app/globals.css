@@ -568,6 +568,15 @@ html[data-theme="light"] .ambient-orb { opacity: 0.14; }
   border-color: var(--cyan);
   background: var(--pill-bg);
 }
+.button-wa {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.32);
+}
+.button-wa:hover {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  box-shadow: 0 14px 30px rgba(34, 197, 94, 0.44);
+}
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -1516,6 +1525,56 @@ html[data-theme="light"] .contact-deck .contact-loc { color: #cbd5e1; }
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   FLOATING QUICK-CONTACT DOCK (WHATSAPP & EMAIL)
+   -------------------------------------------------------------------------- */
+.floating-contact-dock {
+  position: fixed;
+  bottom: 24px;
+  right: 22px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+[dir="rtl"] .floating-contact-dock {
+  right: auto;
+  left: 22px;
+}
+.dock-fab {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.42);
+  transition: transform 0.24s var(--ease), box-shadow 0.24s ease;
+}
+.dock-fab:hover {
+  transform: translateY(-3px) scale(1.07);
+}
+.dock-email {
+  background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+  border: 1px solid rgba(125, 211, 252, 0.4);
+}
+.dock-email:hover {
+  box-shadow: 0 16px 36px rgba(14, 165, 233, 0.5);
+}
+.dock-wa {
+  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+  border: 1px solid rgba(134, 239, 172, 0.45);
+  animation: waDockPulse 2.8s ease-out infinite;
+}
+.dock-wa:hover {
+  box-shadow: 0 16px 36px rgba(34, 197, 94, 0.52);
+}
+@keyframes waDockPulse {
+  0%   { box-shadow: 0 14px 32px rgba(2, 6, 23, 0.42), 0 0 0 0 rgba(34, 197, 94, 0.55); }
+  70%  { box-shadow: 0 14px 32px rgba(2, 6, 23, 0.42), 0 0 0 12px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 14px 32px rgba(2, 6, 23, 0.42), 0 0 0 12px rgba(34, 197, 94, 0); }
 }
 
 .mm-toast {
