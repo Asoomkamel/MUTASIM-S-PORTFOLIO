@@ -13,9 +13,11 @@ import {
   MapPin,
   Menu,
   Moon,
+  Play,
   Sparkles,
   Sun,
   Terminal,
+  Video,
   X,
 } from "lucide-react";
 
@@ -89,6 +91,11 @@ const PROJECTS = [
     kicker: "01 / CAPSTONE SYSTEM",
     image: "/opt-mars-robot.jpg",
     gallery: ["/opt-mars-robot.jpg", "/opt-mars-dashboard.jpg", "/mars-architecture.png"],
+    videos: [
+      { id: "1gl5NoJ2DQFWw8pyVy3qDpriZbRH-9m_w", label: "Multi-Agent Navigation Test", labelAr: "اختبار الملاحة المتعددة" },
+      { id: "1w_BwCKqQYVkbbFMpG29M60be989f4-x5", label: "Robot Interaction Mode", labelAr: "وضع تفاعل الروبوت" },
+      { id: "1nJKNPv1eblrQK7WEjY_0S493wu484fjA", label: "RFID Technology Test", labelAr: "اختبار تقنية RFID" },
+    ],
     outcome: "6 robots · <150 ms perception · ±2 cm control",
     outcomeAr: "6 روبوتات · إدراك <150ms · دقة ±2 سم",
     description:
@@ -146,6 +153,9 @@ const PROJECTS = [
     kicker: "04 / INTELLIGENCE LAYER",
     image: "/opt-ai-rag.jpg",
     gallery: ["/opt-ai-rag.jpg"],
+    videos: [
+      { id: "1E2kif4fAleSxQPrU9RjnaeJDCSGmHBBu", label: "Local AI RAG Chatbot Demo", labelAr: "عرض شاتبوت الذكاء الاصطناعي" },
+    ],
     outcome: "Local inference · semantic chunking · privacy-first",
     outcomeAr: "تشغيل محلي · بحث دلالي · خصوصية تامة",
     description:
@@ -163,8 +173,13 @@ const PROJECTS = [
     categoryAr: "الأنظمة المدمجة والأتمتة",
     tags: ["embedded"],
     kicker: "05 / PHYSICAL COMPUTING",
-    image: "/fuel-machine-real.png",
-    gallery: ["/fuel-machine-real.png", "/robotic-arm-real.png", "/opt-coastal.jpg"],
+    image: "/proj-fuel-machine.jpg",
+    gallery: ["/proj-fuel-machine.jpg", "/proj-robotic-arm.jpg", "/proj-solar-tracker.jpg"],
+    videos: [
+      { id: "1kZplOqTP3Qt6xMVKvH-_tCRyLZQGjJ4M", label: "Automated Fuel-Filling Machine", labelAr: "محطة الوقود المؤتمتة" },
+      { id: "12_dRzJYfKY42lxWIlB0YwjpPFPRo-sfP", label: "6-DOF Robotic Arm Demo", labelAr: "الذراع الروبوتية 6 محاور" },
+      { id: "1-hMHNcXQQwbJA4C68-uWunwjya-c2PKr", label: "Dual-Axis Solar Tracker", labelAr: "المتتبع الشمسي ثنائي المحور" },
+    ],
     outcome: "PLC · FreeRTOS · sensors · physical prototypes",
     outcomeAr: "PLC · FreeRTOS · مستشعرات · نماذج حقيقية",
     description:
@@ -177,17 +192,105 @@ const PROJECTS = [
 ];
 
 const GITHUB_PROJECTS = [
-  { repo: "MARS-Multi-Agent-Robotic-System", image: "/opt-mars-robot.jpg", title: "MARS — Multi-Agent Robotic System", category: "Robotics & AI", tech: ["ROS 2", "Nav2", "YOLOv8", "ESP32"], description: "Multi-robot logistics platform with AI perception and real-time control." },
-  { repo: "security-erp-typescript-", image: "/suhob-platform-real.png", title: "Security ERP — Bilingual Arabic/English ERP", category: "Enterprise ERP", tech: ["TypeScript", "Supabase", "RTL", "Auth"], description: "Bilingual enterprise resource planning system for security operations, HR, contracts, and payroll." },
-  { repo: "Automated-Fuel-Filling-Machine-Unified", image: "/fuel-machine-real.png", title: "Automated Fuel Filling Machine", category: "Industrial Automation", tech: ["Arduino", "LabVIEW", "RFID", "PID"], description: "IoT-integrated fuel dispensing system with smart monitoring." },
-  { repo: "Robotic-Arm-with-Smartphone-Control", image: "/robotic-arm-real.png", title: "Robotic Arm with Smartphone Control", category: "Robotics & Embedded", tech: ["Arduino", "Servo", "Bluetooth", "CAD"], description: "A multi-joint robotic arm designed for smartphone-controlled movement." },
-  { repo: "image-captioning-project-with-pytorch-", title: "PyTorch Image Captioning", category: "Deep Learning", tech: ["PyTorch", "CNN", "NLP", "OpenCV"], description: "Deep learning neural network generating descriptive natural captions from complex images." },
-  { repo: "Local-AI-RAG-Chatbot", image: "/opt-ai-rag.jpg", title: "Local AI RAG Chatbot", category: "AI & Data", tech: ["Python", "FastAPI", "ChromaDB", "Ollama"], description: "Private document Q&A system with local inference and semantic retrieval." },
-  { repo: "ESP32-microROS-Mobile-Robot", image: "/opt-mars-robot.jpg", title: "ESP32 micro-ROS Mobile Robot", category: "Embedded Robotics", tech: ["ESP32", "micro-ROS", "FreeRTOS", "C++"], description: "Differential-drive robot with encoder odometry and RFID integration." },
-  { repo: "forest-fire-prediction", title: "Forest Fire Prediction Pipeline", category: "ML & APIs", tech: ["Python", "Scikit-Learn", "Flask", "PostgreSQL"], description: "End-to-end predictive machine learning pipeline with automated preprocessing and web API." },
-  { repo: "dual-axis-solar-tracker-arduino-esp8266", title: "Dual-Axis Solar Tracker", category: "Embedded Systems", tech: ["Arduino", "ESP8266", "RemoteXY"], description: "Wi-Fi connected solar tracking prototype with remote monitoring." },
-  { repo: "airport-lighting-simulation-arduino-plc", title: "Airport Runway Lighting", category: "Control Systems", tech: ["Arduino", "Siemens PLC", "TIA Portal"], description: "Six-zone runway lighting simulation with PWM dimming and sensing." },
-  { repo: "Hospital-management-system-with-Java-Data-structure-and-Algorithm-main", title: "Hospital Management System", category: "Software Engineering", tech: ["Java", "DSA", "Algorithms"], description: "Desktop hospital workflow system for doctors, patients, and appointments." },
+  {
+    repo: "MARS-Multi-Agent-Robotic-System",
+    image: "/opt-mars-robot.jpg",
+    gallery: ["/opt-mars-robot.jpg", "/opt-mars-dashboard.jpg", "/mars-architecture.png"],
+    videos: [
+      { id: "1gl5NoJ2DQFWw8pyVy3qDpriZbRH-9m_w", label: "Multi-Agent Navigation Test", labelAr: "اختبار الملاحة المتعددة" },
+      { id: "1w_BwCKqQYVkbbFMpG29M60be989f4-x5", label: "Robot Interaction Mode", labelAr: "وضع تفاعل الروبوت" },
+      { id: "1nJKNPv1eblrQK7WEjY_0S493wu484fjA", label: "RFID Technology Test", labelAr: "اختبار تقنية RFID" },
+    ],
+    title: "MARS — Multi-Agent Robotic System",
+    category: "Robotics & AI",
+    tech: ["ROS 2", "Nav2", "YOLOv8", "ESP32"],
+    description: "Multi-robot logistics platform with AI perception and real-time control.",
+  },
+  {
+    repo: "security-erp-typescript-",
+    image: "/proj-security-erp.jpg",
+    title: "Security ERP — Bilingual Arabic/English ERP",
+    category: "Enterprise ERP",
+    tech: ["TypeScript", "Supabase", "RTL", "Auth"],
+    description: "Bilingual enterprise resource planning system for security operations, HR, contracts, and payroll.",
+  },
+  {
+    repo: "Automated-Fuel-Filling-Machine-Unified",
+    image: "/proj-fuel-machine.jpg",
+    videos: [{ id: "1kZplOqTP3Qt6xMVKvH-_tCRyLZQGjJ4M", label: "Live Hardware Demo", labelAr: "عرض التشغيل الفعلي" }],
+    title: "Automated Fuel Filling Machine",
+    category: "Industrial Automation",
+    tech: ["Arduino", "LabVIEW", "RFID", "PID"],
+    description: "IoT-integrated fuel dispensing system with smart monitoring.",
+  },
+  {
+    repo: "Robotic-Arm-with-Smartphone-Control",
+    image: "/proj-robotic-arm.jpg",
+    videos: [{ id: "12_dRzJYfKY42lxWIlB0YwjpPFPRo-sfP", label: "6-DOF Robotic Arm Demo", labelAr: "عرض الذراع الروبوتية" }],
+    title: "Robotic Arm with Smartphone Control",
+    category: "Robotics & Embedded",
+    tech: ["Arduino", "Servo", "Bluetooth", "CAD"],
+    description: "A multi-joint robotic arm designed for smartphone-controlled movement.",
+  },
+  {
+    repo: "image-captioning-project-with-pytorch-",
+    image: "/proj-pytorch-captioning.jpg",
+    title: "PyTorch Image Captioning",
+    category: "Deep Learning",
+    tech: ["PyTorch", "CNN", "NLP", "OpenCV"],
+    description: "Deep learning neural network generating descriptive natural captions from complex images.",
+  },
+  {
+    repo: "Local-AI-RAG-Chatbot",
+    image: "/opt-ai-rag.jpg",
+    videos: [{ id: "1E2kif4fAleSxQPrU9RjnaeJDCSGmHBBu", label: "RAG Chatbot Live Demo", labelAr: "عرض الشاتبوت المباشر" }],
+    title: "Local AI RAG Chatbot",
+    category: "AI & Data",
+    tech: ["Python", "FastAPI", "ChromaDB", "Ollama"],
+    description: "Private document Q&A system with local inference and semantic retrieval.",
+  },
+  {
+    repo: "ESP32-microROS-Mobile-Robot",
+    image: "/opt-mars-dashboard.jpg",
+    videos: [{ id: "1nJKNPv1eblrQK7WEjY_0S493wu484fjA", label: "RFID & micro-ROS Test", labelAr: "اختبار RFID و micro-ROS" }],
+    title: "ESP32 micro-ROS Mobile Robot",
+    category: "Embedded Robotics",
+    tech: ["ESP32", "micro-ROS", "FreeRTOS", "C++"],
+    description: "Differential-drive robot with encoder odometry and RFID integration.",
+  },
+  {
+    repo: "forest-fire-prediction",
+    image: "/proj-forest-fire.jpg",
+    title: "Forest Fire Prediction Pipeline",
+    category: "ML & APIs",
+    tech: ["Python", "Scikit-Learn", "Flask", "PostgreSQL"],
+    description: "End-to-end predictive machine learning pipeline with automated preprocessing and web API.",
+  },
+  {
+    repo: "dual-axis-solar-tracker-arduino-esp8266",
+    image: "/proj-solar-tracker.jpg",
+    videos: [{ id: "1-hMHNcXQQwbJA4C68-uWunwjya-c2PKr", label: "Solar Tracking Live Demo", labelAr: "عرض التتبع الشمسي الفعلي" }],
+    title: "Dual-Axis Solar Tracker",
+    category: "Embedded Systems",
+    tech: ["Arduino", "ESP8266", "RemoteXY"],
+    description: "Wi-Fi connected solar tracking prototype with remote monitoring.",
+  },
+  {
+    repo: "airport-lighting-simulation-arduino-plc",
+    image: "/proj-airport-plc.jpg",
+    title: "Airport Runway Lighting",
+    category: "Control Systems",
+    tech: ["Arduino", "Siemens PLC", "TIA Portal"],
+    description: "Six-zone runway lighting simulation with PWM dimming and sensing.",
+  },
+  {
+    repo: "Hospital-management-system-with-Java-Data-structure-and-Algorithm-main",
+    image: "/proj-hospital-java.jpg",
+    title: "Hospital Management System",
+    category: "Software Engineering",
+    tech: ["Java", "DSA", "Algorithms"],
+    description: "Desktop hospital workflow system for doctors, patients, and appointments.",
+  },
 ];
 
 const SKILLS = [
@@ -470,6 +573,7 @@ export default function Home() {
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState(null);
   const [modalImage, setModalImage] = useState(null);
+  const [modalVideo, setModalVideo] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [preloaderGone, setPreloaderGone] = useState(false);
@@ -570,9 +674,35 @@ export default function Home() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const openProject = (project) => {
+  const openProject = (project, preferVideo = true) => {
     setSelected(project);
-    setModalImage(project.image);
+    if (preferVideo && project.videos && project.videos.length > 0) {
+      setModalVideo(project.videos[0]);
+      setModalImage(null);
+    } else {
+      setModalVideo(null);
+      setModalImage(project.image);
+    }
+  };
+
+  const openGithubProject = (gh) => {
+    openProject(
+      {
+        title: gh.title,
+        titleAr: gh.title,
+        kicker: `GITHUB // ${gh.category.toUpperCase()}`,
+        image: gh.image,
+        gallery: gh.gallery || [gh.image],
+        videos: gh.videos || [],
+        description: gh.description,
+        descriptionAr: gh.description,
+        outcome: `Public Repository · ${gh.tech.join(" · ")}`,
+        outcomeAr: `مستودع مفتوح · ${gh.tech.join(" · ")}`,
+        stack: gh.tech,
+        repoUrl: `https://github.com/Asoomkamel/${gh.repo}`,
+      },
+      true
+    );
   };
 
   const handleCopyEmail = async () => {
@@ -857,6 +987,12 @@ export default function Home() {
                   decoding="async"
                 />
                 <span className="project-kicker">{project.kicker}</span>
+                {project.videos && project.videos.length > 0 && (
+                  <span className="video-badge">
+                    <Play size={11} fill="currentColor" />
+                    <span>{isAr ? "فيديو تجريبي" : "Live Demo"}</span>
+                  </span>
+                )}
                 <span className="project-arrow" aria-hidden="true">
                   <ArrowUpRight size={18} />
                 </span>
@@ -894,25 +1030,37 @@ export default function Home() {
 
         <div className="github-projects-grid">
           {GITHUB_PROJECTS.map((project, idx) => (
-            <a
+            <article
               className="github-project-card km-reveal"
               style={{ "--km-delay": `${Math.min((idx % 3) * 80, 240)}ms` }}
               key={project.repo}
-              href={`https://github.com/Asoomkamel/${project.repo}`}
-              target="_blank"
-              rel="noreferrer"
+              onClick={() => openGithubProject(project)}
               onPointerMove={handleCardSpotlight}
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && openGithubProject(project)}
             >
               <div className="github-project-image">
                 <img
-                  src={project.image || `https://opengraph.githubassets.com/1/Asoomkamel/${project.repo}`}
+                  src={project.image}
                   alt={`${project.title} by Mutasim Makin Alkamil`}
                   loading="lazy"
                   decoding="async"
                 />
-                <span className="github-project-open">
+                {project.videos && project.videos.length > 0 && (
+                  <span className="video-badge gh-vbadge">
+                    <Play size={11} fill="currentColor" />
+                    <span>{isAr ? "تشغيل الفيديو" : "Play Demo"}</span>
+                  </span>
+                )}
+                <a
+                  className="github-project-open"
+                  href={`https://github.com/Asoomkamel/${project.repo}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <GithubIcon size={14} /> {t.openRepo} <ArrowUpRight size={14} />
-                </span>
+                </a>
               </div>
               <div className="github-project-body">
                 <span className="github-project-category">{project.category}</span>
@@ -924,7 +1072,7 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-            </a>
+            </article>
           ))}
         </div>
       </section>
@@ -1133,15 +1281,49 @@ export default function Home() {
             </button>
             <div className="modal-media">
               <div className="modal-stage">
-                <img src={modalImage || selected.image} alt={selected.title} />
+                {modalVideo ? (
+                  <iframe
+                    key={modalVideo.id}
+                    src={`https://drive.google.com/file/d/${modalVideo.id}/preview`}
+                    title={isAr ? modalVideo.labelAr : modalVideo.label}
+                    className="modal-video-frame"
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                  />
+                ) : (
+                  <img src={modalImage || selected.image} alt={selected.title} />
+                )}
               </div>
-              {selected.gallery && selected.gallery.length > 1 && (
+
+              {selected.videos && selected.videos.length > 0 && (
+                <div className="modal-video-tabs">
+                  {selected.videos.map((v) => (
+                    <button
+                      key={v.id}
+                      type="button"
+                      className={`mv-tab ${modalVideo?.id === v.id ? "active" : ""}`}
+                      onClick={() => {
+                        setModalVideo(v);
+                        setModalImage(null);
+                      }}
+                    >
+                      <Video size={13} />
+                      <span>{isAr ? v.labelAr : v.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {selected.gallery && selected.gallery.length > 0 && (
                 <div className="modal-thumbnails">
                   {selected.gallery.map((imgSrc, i) => (
                     <button
                       key={i}
-                      className={`modal-thumb ${modalImage === imgSrc ? "active" : ""}`}
-                      onClick={() => setModalImage(imgSrc)}
+                      className={`modal-thumb ${!modalVideo && modalImage === imgSrc ? "active" : ""}`}
+                      onClick={() => {
+                        setModalVideo(null);
+                        setModalImage(imgSrc);
+                      }}
                       type="button"
                     >
                       <img src={imgSrc} alt={`${selected.title} gallery ${i + 1}`} loading="lazy" />
