@@ -36,7 +36,13 @@ His multidisciplinary expertise covers:
 ## 4. Complete Catalog of Public Open-Source Repositories (`github.com/Asoomkamel`)
 
 ### Robotics, Drones & Autonomous Systems
-1. **MARS-Multi-Agent-Robotic-System** — https://github.com/Asoomkamel/MARS-Multi-Agent-Robotic-System
+1. **aerovtol-sar-showcase** — https://github.com/Asoomkamel/aerovtol-sar-showcase
+   Hybrid VTOL Flying-Wing QuadPlane Search & Rescue UAV (`Skywalker X8`, `ROS 2 Jazzy`, `Gazebo Harmonic`, `ArduPilot 4.6`) with `YOLOv8s-VisDrone FP16 + BoT-SORT + Unicycle UKF`, `8 mm` AprilTag precision VTOL landing, `18 Hz` WebSocket HITL Command Center, `8.25 m/s` crosswind & 17 applied research papers.
+2. **kinect-v1-hospital-robot-showcase** — https://github.com/Asoomkamel/kinect-v1-hospital-robot-showcase
+   6-layer human-aware autonomous hospital robot reviving Microsoft Kinect v1 (custom `30 Hz` `libfreenect` async driver) with `YOLO11n-Pose CUDA (~14 ms)`, 3D Kalman MOT (`MOTA 0.8897`, `IDF1 0.8667`, `Precision 98.27%`), analytical `TTC` predictive social navigation, `2D LiDAR`, and `32/32` passing tests.
+3. **mars-ros2-research-paper** — https://github.com/Asoomkamel/mars-ros2-research-paper
+   Official repository for the peer-reviewed USTJET paper (`DOI: 10.59222/ustjet.4.2.3`, Vol. 4, Issue 2, pp. 39–68, 2026) with BibTeX, CITATION.cff, and bilingual research showcase.
+4. **MARS-Multi-Agent-Robotic-System** — https://github.com/Asoomkamel/MARS-Multi-Agent-Robotic-System
    3-tier multi-robot logistics system (PC Fleet Manager, Raspberry Pi 5 bridge, ESP32 micro-ROS controllers) using ROS 2 Humble, Nav2, SLAM, YOLOv8, FreeRTOS, Docker, Gazebo.
 2. **ESP32-microROS-Mobile-Robot** — https://github.com/Asoomkamel/ESP32-microROS-Mobile-Robot
    Differential-drive mobile robot firmware on ESP32 with micro-ROS, FreeRTOS stepper microstepping, encoder odometry, and RFID.

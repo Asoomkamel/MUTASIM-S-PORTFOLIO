@@ -55,6 +55,11 @@ export const metadata = {
     'YOLOv8',
     'RAG Chatbot',
     'MARS Multi-Agent Robotic System',
+    'AeroVTOL SAR Hybrid VTOL QuadPlane UAV',
+    'Kinect v1 Human-Aware Autonomous Hospital Robot',
+    'YOLO11n-Pose CUDA',
+    'ArduPilot QuadPlane 4.6',
+    'AprilTag Precision VTOL Landing',
     'USTJET 10.59222/ustjet.4.2.3',
     'ROS 2 Multi-Robot Service System Research Paper',
     'YOLO-RGB-D Semantic Navigation',
@@ -407,6 +412,24 @@ const structuredData = {
           description:
             'Production autonomous omnichannel AI & ERP automation layer combining Hybrid LLM Routing, Model Context Protocol (MCP) Server, lifelong customer memory, HITL ERP auto-drafting, closed-loop WhatsApp/Voice automation, and OWASP LLM Top 10 security guardrails (45/45 verified scenarios).',
           codeRepository: 'https://github.com/Asoomkamel/enterprise-ai-erp-omnichannel-architecture',
+          author: { '@id': `${SITE_URL}/#person` },
+        },
+        {
+          '@type': 'SoftwareSourceCode',
+          position: 10,
+          name: 'AeroVTOL SAR — Autonomous Hybrid VTOL Search & Rescue UAV',
+          description:
+            'Hybrid VTOL Flying-Wing QuadPlane (Skywalker X8) with ROS 2 Jazzy, Gazebo Harmonic, ArduPilot 4.6, YOLOv8s-VisDrone FP16 + BoT-SORT + Unicycle UKF 3D geo-localization, 18 Hz WebSocket HITL Command Center, and 8 mm nested AprilTag precision VTOL landing.',
+          codeRepository: 'https://github.com/Asoomkamel/aerovtol-sar-showcase',
+          author: { '@id': `${SITE_URL}/#person` },
+        },
+        {
+          '@type': 'SoftwareSourceCode',
+          position: 11,
+          name: 'Kinect v1 AI — Human-Aware Autonomous Hospital Robot',
+          description:
+            '6-layer human-aware autonomous hospital robot reviving Microsoft Kinect v1 (custom 30 Hz libfreenect async driver) with YOLO11n-Pose CUDA (~14 ms), uncertainty-aware 3D Kalman MOT (MOTA 0.8897, Precision 98.27%), analytical TTC predictive social navigation, 2D LiDAR, and ROS 2 Humble + Gazebo.',
+          codeRepository: 'https://github.com/Asoomkamel/kinect-v1-hospital-robot-showcase',
           author: { '@id': `${SITE_URL}/#person` },
         },
       ],

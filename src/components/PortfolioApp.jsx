@@ -83,6 +83,78 @@ const TECH_MARQUEE = [
 
 const PROJECTS = [
   {
+    id: "aerovtol",
+    title: "AeroVTOL SAR / Autonomous Hybrid VTOL QuadPlane UAV",
+    titleAr: "AeroVTOL SAR / طائرة مسيّرة هجينة للبحث والإنقاذ",
+    category: "Drones & Autonomous AI",
+    categoryAr: "الدرونز والذكاء الاصطناعي",
+    tags: ["robotics", "ai"],
+    kicker: "01 / HYBRID VTOL UAV",
+    image: "/opt-aerovtol-sar.jpg",
+    gallery: ["/opt-aerovtol-sar.jpg", "/opt-aerovtol-takeoff.jpg", "/opt-aerovtol-land.jpg"],
+    videos: [
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/aerovtol-sar-showcase/main/assets/videos/s1_gazebo_takeoff_transition_1x.mp4",
+        label: "VTOL Takeoff & Transition (1× HD)",
+        labelAr: "الإقلاع العمودي والانتقال (1× HD)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/aerovtol-sar-showcase/main/assets/videos/s2_dashboard_dynamic_orbit_override_1x.mp4",
+        label: "18 Hz HITL Command Center & Orbit",
+        labelAr: "مركز القيادة 18 Hz والمدار الديناميكي",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/aerovtol-sar-showcase/main/assets/videos/s2_gazebo_apriltag_precision_land_1x.mp4",
+        label: "8 mm AprilTag Precision VTOL Landing",
+        labelAr: "الهبوط البصري الدقيق (8 mm AprilTag)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/aerovtol-sar-showcase/main/assets/videos/s1_uav_vision_hud_1x.mp4",
+        label: "Onboard VisDrone FP16 + UKF Vision HUD",
+        labelAr: "الرصد الجوي VisDrone FP16 + UKF",
+      },
+    ],
+    outcome: "8 mm AprilTag PLND · 18 Hz HITL GCS · 17 Applied Papers",
+    outcomeAr: "هبوط دقيق 8 mm · مركز قيادة 18 Hz · 17 ورقة مطبّقة",
+    description:
+      "Full-stack Hybrid VTOL Flying-Wing QuadPlane (Skywalker X8) Search & Rescue UAV built on ROS 2 Jazzy, Gazebo Harmonic & ArduPilot 4.6 with YOLOv8s-VisDrone FP16 + BoT-SORT + Unicycle UKF 3D geo-localization, 8.25 m/s crosswind validation, and 8 mm AprilTag precision landing.",
+    descriptionAr:
+      "منظومة طائرة مسيّرة هجينة للبحث والإنقاذ (Skywalker X8 QuadPlane) على ROS 2 Jazzy وGazebo Harmonic وArduPilot 4.6، برصد جوي YOLOv8s-VisDrone FP16 + BoT-SORT + UKF ومركز قيادة 18 Hz وهبوط بصري دقيق 8 mm عبر AprilTag.",
+    stack: ["ROS 2 Jazzy", "ArduPilot 4.6", "Gazebo Harmonic", "YOLOv8-VisDrone", "BoT-SORT", "UKF", "AprilTag"],
+    repoUrl: "https://github.com/Asoomkamel/aerovtol-sar-showcase",
+  },
+  {
+    id: "kinect-hospital",
+    title: "Kinect v1 AI / Human-Aware Autonomous Hospital Robot",
+    titleAr: "Kinect v1 AI / روبوت المستشفى الذكي الواعي بالبشر",
+    category: "Healthcare Robotics & AI",
+    categoryAr: "روبوتات الرعاية الصحية والذكاء الاصطناعي",
+    tags: ["robotics", "ai", "embedded"],
+    kicker: "02 / HUMAN-AWARE ROBOTICS",
+    image: "/opt-kinect-hospital.jpg",
+    gallery: ["/opt-kinect-hospital.jpg", "/opt-kinect-live.jpg", "/opt-kinect-pose.jpg"],
+    videos: [
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/kinect-v1-hospital-robot-showcase/main/assets/videos/hospital_robot_demo_pro.mp4",
+        label: "Autonomous Hospital Robot (ROS 2 + Gazebo)",
+        labelAr: "روبوت المستشفى الذاتي (ROS 2 + Gazebo)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/kinect-v1-hospital-robot-showcase/main/assets/videos/physical_kinect_live_demo.mp4",
+        label: "Real Physical Kinect v1 Live 3D Tracking",
+        labelAr: "تتبّع ثلاثي الأبعاد حي على Kinect v1 الفعلي",
+      },
+    ],
+    outcome: "MOTA 0.8897 · Precision 98.27% · 30 Hz Kinect v1 · 32/32 Tests",
+    outcomeAr: "MOTA 0.8897 · دقة 98.27% · Kinect 30 Hz · 32/32 اختبار",
+    description:
+      "6-layer human-aware autonomous hospital robot reviving Microsoft Kinect v1 via a custom 30 Hz libfreenect async driver, YOLO11n-Pose CUDA (~14 ms), uncertainty-aware 3D Kalman MOT + Mahalanobis gating, analytical TTC predictive social navigation, fall-alert E-Stop, and 2D LiDAR.",
+    descriptionAr:
+      "روبوت مستشفى ذاتي القيادة من 6 طبقات يعيد إحياء Microsoft Kinect v1 بمشغّل 30 Hz مخصص، مع YOLO11n-Pose CUDA (~14ms) وتتبع كالمان ثلاثي الأبعاد (MOTA 0.8897) وملاحة اجتماعية تنبؤية TTC وتوقف فوري عند السقوط.",
+    stack: ["ROS 2 Humble", "Kinect v1", "YOLO11n-Pose", "3D Kalman MOT", "TTC Social Nav", "2D LiDAR", "Docker"],
+    repoUrl: "https://github.com/Asoomkamel/kinect-v1-hospital-robot-showcase",
+  },
+  {
     id: "mars",
     title: "MARS / Multi-Agent Robotic System",
     titleAr: "MARS / نظام روبوتات لوجستية متعددة الوكلاء",
@@ -195,6 +267,48 @@ const PROJECTS = [
 ];
 
 const GITHUB_PROJECTS = [
+  {
+    repo: "aerovtol-sar-showcase",
+    image: "/opt-aerovtol-sar.jpg",
+    gallery: ["/opt-aerovtol-sar.jpg", "/opt-aerovtol-takeoff.jpg", "/opt-aerovtol-land.jpg"],
+    videos: [
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/aerovtol-sar-showcase/main/assets/videos/s1_gazebo_takeoff_transition_1x.mp4",
+        label: "VTOL Takeoff & Transition (1× HD)",
+        labelAr: "الإقلاع العمودي والانتقال (1× HD)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/aerovtol-sar-showcase/main/assets/videos/s2_gazebo_apriltag_precision_land_1x.mp4",
+        label: "8 mm AprilTag Precision Landing",
+        labelAr: "الهبوط البصري الدقيق 8 mm",
+      },
+    ],
+    title: "AeroVTOL SAR — Hybrid VTOL QuadPlane UAV",
+    category: "Drones & Autonomous AI",
+    tech: ["ROS 2 Jazzy", "ArduPilot 4.6", "YOLOv8-VisDrone", "8mm AprilTag"],
+    description: "Autonomous Hybrid VTOL Search & Rescue UAV with BoT-SORT + Unicycle UKF, 18 Hz HITL GCS, 8 mm precision landing & 17 applied papers.",
+  },
+  {
+    repo: "kinect-v1-hospital-robot-showcase",
+    image: "/opt-kinect-hospital.jpg",
+    gallery: ["/opt-kinect-hospital.jpg", "/opt-kinect-live.jpg", "/opt-kinect-pose.jpg"],
+    videos: [
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/kinect-v1-hospital-robot-showcase/main/assets/videos/hospital_robot_demo_pro.mp4",
+        label: "Hospital Robot Demo (ROS 2)",
+        labelAr: "عرض روبوت المستشفى (ROS 2)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/kinect-v1-hospital-robot-showcase/main/assets/videos/physical_kinect_live_demo.mp4",
+        label: "Physical Kinect v1 Live 3D",
+        labelAr: "عرض Kinect v1 الفعلي الحي",
+      },
+    ],
+    title: "Kinect v1 AI — Human-Aware Hospital Robot",
+    category: "Healthcare Robotics",
+    tech: ["ROS 2 Humble", "YOLO11n-Pose", "3D Kalman MOT", "TTC Social Nav"],
+    description: "6-layer human-aware autonomous hospital robot with custom 30 Hz Kinect v1 driver, MOTA 0.8897, Precision 98.27% & 32/32 passing tests.",
+  },
   {
     repo: "mars-ros2-research-paper",
     image: "/opt-mars-robot.jpg",
@@ -1455,14 +1569,26 @@ export function PortfolioApp({ initialLang = "en" }) {
             <div className="modal-media">
               <div className="modal-stage">
                 {modalVideo ? (
-                  <iframe
-                    key={modalVideo.id}
-                    src={`https://drive.google.com/file/d/${modalVideo.id}/preview`}
-                    title={isAr ? modalVideo.labelAr : modalVideo.label}
-                    className="modal-video-frame"
-                    allow="autoplay; fullscreen"
-                    allowFullScreen
-                  />
+                  modalVideo.mp4 ? (
+                    <video
+                      key={modalVideo.mp4}
+                      src={modalVideo.mp4}
+                      controls
+                      autoPlay
+                      playsInline
+                      className="modal-video-frame"
+                      style={{ background: "#000", objectFit: "contain" }}
+                    />
+                  ) : (
+                    <iframe
+                      key={modalVideo.id}
+                      src={`https://drive.google.com/file/d/${modalVideo.id}/preview`}
+                      title={isAr ? modalVideo.labelAr : modalVideo.label}
+                      className="modal-video-frame"
+                      allow="autoplay; fullscreen"
+                      allowFullScreen
+                    />
+                  )
                 ) : (
                   <img src={modalImage || selected.image} alt={selected.title} />
                 )}
@@ -1470,20 +1596,24 @@ export function PortfolioApp({ initialLang = "en" }) {
 
               {selected.videos && selected.videos.length > 0 && (
                 <div className="modal-video-tabs">
-                  {selected.videos.map((v) => (
-                    <button
-                      key={v.id}
-                      type="button"
-                      className={`mv-tab ${modalVideo?.id === v.id ? "active" : ""}`}
-                      onClick={() => {
-                        setModalVideo(v);
-                        setModalImage(null);
-                      }}
-                    >
-                      <Video size={13} />
-                      <span>{isAr ? v.labelAr : v.label}</span>
-                    </button>
-                  ))}
+                  {selected.videos.map((v) => {
+                    const vKey = v.mp4 || v.id;
+                    const activeKey = modalVideo?.mp4 || modalVideo?.id;
+                    return (
+                      <button
+                        key={vKey}
+                        type="button"
+                        className={`mv-tab ${activeKey === vKey ? "active" : ""}`}
+                        onClick={() => {
+                          setModalVideo(v);
+                          setModalImage(null);
+                        }}
+                      >
+                        <Video size={13} />
+                        <span>{isAr ? v.labelAr : v.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               )}
 
