@@ -305,11 +305,11 @@ const PROJECTS = [
     tags: ["embedded"],
     kicker: "05 / PHYSICAL COMPUTING",
     image: "/real-fuel-iot.jpg",
-    gallery: ["/real-fuel-iot.jpg", "/real-robotic-arm.jpg", "/real-solar-tracker.jpg", "/real-airport-plc.jpg"],
+    gallery: ["/real-fuel-iot.jpg", "/real-electrical-machinery.jpg", "/real-solar-tracker.jpg", "/real-robotic-arm.jpg", "/real-airport-plc.jpg"],
     videos: [
       { id: "1kZplOqTP3Qt6xMVKvH-_tCRyLZQGjJ4M", label: "Automated Fuel-Filling Machine", labelAr: "محطة الوقود المؤتمتة" },
       { id: "12_dRzJYfKY42lxWIlB0YwjpPFPRo-sfP", label: "6-DOF Robotic Arm Demo", labelAr: "الذراع الروبوتية 6 محاور" },
-      { id: "1-hMHNcXQQwbJA4C68-uWunwjya-c2PKr", label: "Dual-Axis Solar Tracker", labelAr: "المتتبع الشمسي ثنائي المحور" },
+      { mp4: "https://raw.githubusercontent.com/Asoomkamel/dual-axis-solar-tracker-arduino-esp8266/main/demo_video.mp4", label: "Dual-Axis Solar Tracker (HD)", labelAr: "المتتبع الشمسي ثنائي المحور (HD)" },
     ],
     outcome: "PLC · FreeRTOS · sensors · physical prototypes",
     outcomeAr: "PLC · FreeRTOS · مستشعرات · نماذج حقيقية",
