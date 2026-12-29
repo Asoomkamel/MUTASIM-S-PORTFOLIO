@@ -84,13 +84,68 @@ const TECH_MARQUEE = [
 
 const PROJECTS = [
   {
+    id: "ayn-al-laith",
+    title: "Ayn Al-Laith Pro (عين الليث) / On-Premises AI Video Search & Smart Traffic",
+    titleAr: "عين الليث Pro / منظومة البحث البصري بالذكاء الاصطناعي والمرور الذكي",
+    category: "AI Video Intelligence & Smart Traffic",
+    categoryAr: "الذكاء الاصطناعي البصري وأمن المنشآت والمرور",
+    tags: ["ai", "enterprise"],
+    kicker: "01 / AI VIDEO & TRAFFIC",
+    image: "/real-ayn-al-laith.jpg",
+    gallery: [
+      "/real-ayn-al-laith.jpg",
+      "/real-ayn-anpr.jpg",
+      "/real-ayn-traffic.jpg",
+      "/real-ayn-search.jpg",
+      "/real-ayn-proof.jpg",
+    ],
+    videos: [
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith-showcase/main/assets/demo_01_anpr_compound_search.mp4",
+        label: "ANPR License Plate + Vehicle Type & Color Compound Search (HD)",
+        labelAr: "البحث المركّب بالنوع واللون ورقم اللوحة ANPR (فيديو HD)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith-showcase/main/assets/demo_02_traffic_violations_report.mp4",
+        label: "Automated Traffic Violations & Official Report (HD)",
+        labelAr: "رصد المخالفات المرورية الآلي والتقرير الرسمي (فيديو HD)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith-showcase/main/assets/demo_03_forensic_facility_case.mp4",
+        label: "Facility & Industrial Forensics + Case Manager (HD)",
+        labelAr: "التحقيق الجنائي للمنشآت والمستودعات وملف القضية (فيديو HD)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith-showcase/main/assets/ayn_al_laith_full_e2e_demo.mp4",
+        label: "Full Executive SOC Dashboard & Semantic Negation Tour (43s HD)",
+        labelAr: "جولة شاملة في لوحة القيادة والنفي الدلالي (43 ثانية HD)",
+      },
+    ],
+    outcome: "<300 ms GPU Search · 99% ANPR Top-1 · 100% On-Premises · 6-Cam SOC",
+    outcomeAr: "استجابة <300 ms · تطابق ANPR 99% · محلي 100% · مركز SOC",
+    description:
+      "Vendor-agnostic, 100% on-premises / air-gapped AI video search, digital forensics & smart traffic intelligence platform featuring sub-300ms Arabic dialect & English retrieval, semantic negation, bilingual ANPR license plate search, automated emergency-lane & no-parking violation evidence, cross-camera storyline tracking, and 1-click official case & traffic reports.",
+    descriptionAr:
+      "منظومة ذكاء اصطناعي مستقلة تعمل 100% محلياً دون مغادرة البيانات للشبكة للبحث البصري باللغة العربية واللهجات والإنجليزية (زمن استجابة <300ms)، وفهم النفي الدلالي، وقراءة اللوحات الآلية ANPR، ورصد مخالفات مسار الطوارئ والوقوف الممنوع، وتتبع المسار عبر الكاميرات، وإصدار تقارير القضايا والمرور الرسمية بضغطة واحدة.",
+    stack: [
+      "On-Premises AI",
+      "Arabic & English Search",
+      "ANPR & Smart Traffic",
+      "Semantic Negation",
+      "Daylight & Night SOC",
+      "RTSP / ONVIF",
+      "PDF Forensics",
+    ],
+    repoUrl: "https://github.com/Asoomkamel/ayn-al-laith-showcase",
+  },
+  {
     id: "aerovtol",
     title: "AeroVTOL SAR / Autonomous Hybrid VTOL QuadPlane UAV",
     titleAr: "AeroVTOL SAR / طائرة مسيّرة هجينة للبحث والإنقاذ",
     category: "Drones & Autonomous AI",
     categoryAr: "الدرونز والذكاء الاصطناعي",
     tags: ["robotics", "ai"],
-    kicker: "01 / HYBRID VTOL UAV",
+    kicker: "02 / HYBRID VTOL UAV",
     image: "/opt-aerovtol-sar.jpg",
     gallery: ["/opt-aerovtol-sar.jpg", "/opt-aerovtol-takeoff.jpg", "/opt-aerovtol-land.jpg"],
     videos: [
@@ -131,7 +186,7 @@ const PROJECTS = [
     category: "Healthcare Robotics & AI",
     categoryAr: "روبوتات الرعاية الصحية والذكاء الاصطناعي",
     tags: ["robotics", "ai", "embedded"],
-    kicker: "02 / HUMAN-AWARE ROBOTICS",
+    kicker: "03 / HUMAN-AWARE ROBOTICS",
     image: "/opt-kinect-hospital.jpg",
     gallery: ["/opt-kinect-hospital.jpg", "/opt-kinect-live.jpg", "/opt-kinect-pose.jpg"],
     videos: [
