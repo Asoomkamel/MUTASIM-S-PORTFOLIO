@@ -1062,12 +1062,63 @@ html[data-theme="light"] .hv-topbar { background: rgba(241, 245, 249, 0.85); }
 /* --------------------------------------------------------------------------
    PROOF METRICS STRIP & INFINITE TECH MARQUEE
    -------------------------------------------------------------------------- */
-.proof-strip {
+/* Key Impact Section Header */
+.impact-section {
   position: relative;
   z-index: 2;
   max-width: 1260px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 48px) 36px;
+  padding: 12px clamp(20px, 4vw, 48px) 28px;
+}
+.impact-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.impact-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.impact-kicker {
+  font: 700 11px/1.2 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.impact-heading h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 800;
+  color: var(--text-title);
+  letter-spacing: -0.02em;
+}
+.impact-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  color: var(--text-title);
+  font: 600 13px/1 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.impact-copy-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: 0 8px 20px -8px rgba(14, 165, 233, 0.25);
+}
+
+.proof-strip {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
@@ -1109,45 +1160,88 @@ html[data-theme="light"] .hv-topbar { background: rgba(241, 245, 249, 0.85); }
 .bio-geo-card:hover::before { opacity: 1; }
 
 .metric-card {
-  padding: 22px 22px 20px;
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  border-radius: 16px;
+  border-top: 3.5px solid var(--mc-accent, #0ea5e9);
+  box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.12);
 }
 .metric-card:hover {
-  transform: translateY(-4px) !important;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) !important;
   border-color: var(--line-strong);
-  box-shadow: var(--shadow-card);
+  border-top-color: var(--mc-accent, #0ea5e9);
+  box-shadow: 0 20px 40px -16px rgba(15, 23, 42, 0.18);
+}
+.mc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 .mc-idx {
-  font: 600 11px 'IBM Plex Mono', monospace;
-  color: var(--cyan);
+  font: 700 10.5px/1.2 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+  letter-spacing: 0.08em;
+  color: var(--mc-accent, var(--cyan));
+}
+.mc-icon {
+  color: var(--mc-accent, var(--cyan));
+  opacity: 0.85;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .metric-card strong {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(30px, 3vw, 40px);
-  font-weight: 700;
+  font-size: clamp(32px, 3.2vw, 42px);
+  font-weight: 800;
   color: var(--text-title);
-  line-height: 1.1;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 .mc-lbl {
-  font-size: 13px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-title);
+  line-height: 1.35;
+  margin-top: 4px;
+}
+.mc-sub {
+  font-size: 11.5px;
   color: var(--text-muted);
   line-height: 1.45;
 }
 
 /* Infinite Marquee */
+.marquee-wrap {
+  position: relative;
+  z-index: 2;
+  padding-top: 4px;
+}
+.marquee-head {
+  max-width: 1260px;
+  margin: 0 auto 10px;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+.marquee-head span {
+  font: 700 11px/1.2 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
 .marquee-band {
   position: relative;
   z-index: 2;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
+  padding: 14px 0 18px;
   border-bottom: 1px solid var(--line);
-  background: rgba(15, 23, 42, 0.32);
+  background: transparent;
   overflow: hidden;
   direction: ltr;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
-html[data-theme="light"] .marquee-band { background: rgba(255, 255, 255, 0.65); }
+html[data-theme="light"] .marquee-band { background: transparent; }
 .marquee-track {
   display: flex;
   gap: 14px;

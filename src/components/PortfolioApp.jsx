@@ -2,12 +2,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
+  Award,
+  Bot,
   Briefcase,
   Check,
   ChevronRight,
   Copy,
+  Database,
   Download,
   ExternalLink,
+  GitBranch,
   Globe2,
   Mail,
   MapPin,
@@ -402,11 +406,50 @@ const COPY = {
     copied: "Email copied to clipboard",
     upwork: "Upwork",
     scrollHint: "SCROLL TO EXPLORE",
+    impactKicker: "KEY IMPACT",
+    impactTitle: "Engineering & Academic Milestones",
+    techStackKicker: "TECHNOLOGY STACK",
     metrics: [
-      { target: 1, prefix: "0", suffix: "", label: "1st in Class · 4 Years (90%)" },
-      { target: 6, prefix: "0", suffix: "", label: "Coordinated Autonomous Robots" },
-      { target: 5500, prefix: "", suffix: "+", label: "ERP Catalog Items Managed" },
-      { target: 35, prefix: "", suffix: "+", label: "Public Engineering Repositories" },
+      {
+        target: 1,
+        prefix: "0",
+        suffix: "",
+        kicker: "01 · ACADEMIC",
+        label: "1st in Class",
+        sub: "4 Years · Top 1% (90% GPA)",
+        accent: "#6366f1",
+        icon: "award",
+      },
+      {
+        target: 6,
+        prefix: "0",
+        suffix: "",
+        kicker: "02 · ROBOTICS",
+        label: "Coordinated Autonomous Robots",
+        sub: "Multi-agent ROS 2 fleet & swarm control",
+        accent: "#d97706",
+        icon: "bot",
+      },
+      {
+        target: 5500,
+        prefix: "",
+        suffix: "+",
+        kicker: "03 · SCALE",
+        label: "ERP Catalog Items Managed",
+        sub: "Enterprise inventory & catalog architecture",
+        accent: "#0891b2",
+        icon: "db",
+      },
+      {
+        target: 35,
+        prefix: "",
+        suffix: "+",
+        kicker: "04 · OPEN SOURCE",
+        label: "Public Engineering Repositories",
+        sub: "Open-source codebases & developer tools",
+        accent: "#475569",
+        icon: "git",
+      },
     ],
     workIndex: "01",
     workLabel: "Featured Systems",
@@ -479,11 +522,50 @@ const COPY = {
     copied: "تم نسخ البريد الإلكتروني بنجاح",
     upwork: "Upwork",
     scrollHint: "مرّر للاستكشاف",
+    impactKicker: "الأثر والإنجازات",
+    impactTitle: "إنجازات هندسية وأكاديمية بارزة",
+    techStackKicker: "التقنيات والأدوات الهندسية",
     metrics: [
-      { target: 1, prefix: "0", suffix: "", label: "الأول على الدفعة · 4 سنوات (90%)" },
-      { target: 6, prefix: "0", suffix: "", label: "روبوتات ذاتية الحركة متزامنة" },
-      { target: 5500, prefix: "", suffix: "+", label: "منتج مُدار في منظومة ERP" },
-      { target: 35, prefix: "", suffix: "+", label: "مستودعاً هندسياً على GitHub" },
+      {
+        target: 1,
+        prefix: "0",
+        suffix: "",
+        kicker: "01 · التميز الأكاديمي",
+        label: "الأول على الدفعة",
+        sub: "4 سنوات متتالية · امتياز بمعدل 90%",
+        accent: "#6366f1",
+        icon: "award",
+      },
+      {
+        target: 6,
+        prefix: "0",
+        suffix: "",
+        kicker: "02 · الروبوتات",
+        label: "روبوتات مستقلة متناسقة",
+        sub: "أسطول ROS 2 والتحكم الجماعي الذكي",
+        accent: "#d97706",
+        icon: "bot",
+      },
+      {
+        target: 5500,
+        prefix: "",
+        suffix: "+",
+        kicker: "03 · النطاق المؤسسي",
+        label: "صنف مُدار في منظومات ERP",
+        sub: "هندسة المخزون والكتالوج والتجارة",
+        accent: "#0891b2",
+        icon: "db",
+      },
+      {
+        target: 35,
+        prefix: "",
+        suffix: "+",
+        kicker: "04 · المصدر المفتوح",
+        label: "مستودعاً هندسياً مفتوحاً",
+        sub: "مشاريع برمجية وأدوات مطورين على GitHub",
+        accent: "#475569",
+        icon: "git",
+      },
     ],
     workIndex: "01",
     workLabel: "المشاريع المختارة",
@@ -1172,31 +1254,59 @@ export function PortfolioApp({ initialLang = "en" }) {
         </div>
       </section>
 
-      {/* LIVE ANIMATED PROOF STRIP */}
-      <section className="proof-strip" id="about">
-        {t.metrics.map((m, idx) => (
-          <div
-            className="metric-card km-reveal"
-            key={m.label}
-            style={{ "--km-delay": `${idx * 85}ms` }}
-            onPointerMove={handleCardSpotlight}
-          >
-            <span className="mc-idx">0{idx + 1}</span>
-            <AnimatedCounter target={m.target} prefix={m.prefix} suffix={m.suffix} />
-            <span className="mc-lbl">{m.label}</span>
+      {/* KEY IMPACT — ENGINEERING & ACADEMIC MILESTONES */}
+      <section className="impact-section" id="about">
+        <div className="impact-header km-reveal">
+          <div className="impact-heading">
+            <span className="impact-kicker">{t.impactKicker}</span>
+            <h2>{t.impactTitle}</h2>
           </div>
-        ))}
+          <button type="button" className="impact-copy-btn" onClick={handleCopyEmail}>
+            <Copy size={14} />
+            <span>{t.copyEmail}</span>
+          </button>
+        </div>
+
+        <div className="proof-strip">
+          {t.metrics.map((m, idx) => (
+            <div
+              className="metric-card km-reveal"
+              key={m.label}
+              style={{ "--km-delay": `${idx * 85}ms`, "--mc-accent": m.accent }}
+              onPointerMove={handleCardSpotlight}
+              onPointerLeave={handleCardReset}
+            >
+              <div className="mc-top">
+                <span className="mc-idx">{m.kicker}</span>
+                <span className="mc-icon" aria-hidden="true">
+                  {m.icon === "award" && <Award size={18} />}
+                  {m.icon === "bot" && <Bot size={18} />}
+                  {m.icon === "db" && <Database size={18} />}
+                  {m.icon === "git" && <GitBranch size={18} />}
+                </span>
+              </div>
+              <AnimatedCounter target={m.target} prefix={m.prefix} suffix={m.suffix} />
+              <div className="mc-lbl">{m.label}</div>
+              <div className="mc-sub">{m.sub}</div>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* INFINITE TECH STACK MARQUEE */}
-      <section className="marquee-band" aria-label="Technology Stack">
-        <div className="marquee-track">
-          {[...TECH_MARQUEE, ...TECH_MARQUEE].map((item, idx) => (
-            <div className="marquee-pill" key={`${item.name}-${idx}`}>
-              <img src={item.icon} alt="" width={16} height={16} loading="lazy" />
-              <span>{item.name}</span>
-            </div>
-          ))}
+      <section className="marquee-wrap" aria-label="Technology Stack">
+        <div className="marquee-head">
+          <span>{t.techStackKicker}</span>
+        </div>
+        <div className="marquee-band">
+          <div className="marquee-track">
+            {[...TECH_MARQUEE, ...TECH_MARQUEE].map((item, idx) => (
+              <div className="marquee-pill" key={`${item.name}-${idx}`}>
+                <img src={item.icon} alt="" width={16} height={16} loading="lazy" />
+                <span>{item.name}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
