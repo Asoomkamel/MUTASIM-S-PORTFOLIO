@@ -178,31 +178,56 @@ img { display: block; max-width: 100%; }
   height: 100%;
   color: #0ea5e9;
 }
+.mm-pre-beam {
+  stroke-width: 1.1;
+  stroke-dasharray: 5 7;
+  opacity: 0.2;
+  transition: opacity 0.32s ease, stroke-width 0.32s ease;
+}
+.mm-pre-beam.is-active {
+  stroke-width: 2.4;
+  stroke-dasharray: 10 8;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: mmBeamFlow 0.75s linear infinite;
+}
 .mm-pre-card {
   position: absolute;
   margin: 0;
-  width: 196px;
+  width: 204px;
   border-radius: 16px;
   padding: 6px;
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid rgba(148, 163, 184, 0.26);
   box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
   backdrop-filter: blur(12px);
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.68) translateY(22px);
+  transform: translate(calc(-50% + var(--from-x, 0px)), calc(-50% + var(--from-y, 0px))) scale(0.32) rotate(-6deg);
   animation:
-    mmPreCardIn 0.68s cubic-bezier(0.2, 0.9, 0.25, 1) var(--pre-delay, 0ms) forwards,
-    mmPreFloat 4.2s ease-in-out calc(var(--pre-delay, 0ms) + 680ms) infinite alternate;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    mmPreRadialLaunch 0.82s cubic-bezier(0.22, 1.22, 0.36, 1) var(--pre-delay, 0ms) forwards,
+    mmPreFloat 3.8s ease-in-out calc(var(--pre-delay, 0ms) + 840ms) infinite alternate;
+  transition: border-color 0.32s ease, box-shadow 0.32s ease, filter 0.32s ease;
+  will-change: transform, opacity;
 }
 [data-theme="dark"] .mm-pre-card {
-  background: rgba(15, 23, 42, 0.82);
+  background: rgba(15, 23, 42, 0.86);
   border-color: rgba(148, 163, 184, 0.22);
   box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65);
 }
 .mm-pre-card.is-lit {
+  z-index: 8;
   border-color: var(--pre-accent, #0ea5e9);
-  box-shadow: 0 0 0 1px var(--pre-accent, #0ea5e9), 0 20px 42px -12px rgba(14, 165, 233, 0.38);
+  box-shadow: 0 0 0 2px var(--pre-accent, #0ea5e9), 0 26px 54px -10px rgba(14, 165, 233, 0.42);
+  filter: brightness(1.04) saturate(1.12);
+}
+.mm-pre-card.is-lit .mm-pre-card-media img {
+  transform: scale(1.11);
+}
+.mm-pre-card.is-dim {
+  filter: saturate(0.92);
+}
+.mm-preloader.is-exit .mm-pre-card {
+  animation: mmPreExitBurst 0.65s cubic-bezier(0.55, 0.05, 0.68, 0.53) forwards;
 }
 
 /* Balanced 8-Slot Orbital Coordinates */
@@ -440,12 +465,33 @@ img { display: block; max-width: 100%; }
   0% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.88); }
   100% { opacity: 0; transform: translate(-50%, -50%) scale(1.22); }
 }
-@keyframes mmPreCardIn {
-  to { opacity: 1; transform: translate(-50%, -50%) scale(1) translateY(0); }
+@keyframes mmPreRadialLaunch {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--from-x, 0px)), calc(-50% + var(--from-y, 0px))) scale(0.28) rotate(-7deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04) rotate(0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+@keyframes mmPreExitBurst {
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--exit-x, 0px)), calc(-50% + var(--exit-y, 0px))) scale(0.75);
+  }
+}
+@keyframes mmBeamFlow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
 }
 @keyframes mmPreFloat {
-  from { transform: translate(-50%, -50%) translateY(0px) rotate(-0.6deg); }
-  to { transform: translate(-50%, -50%) translateY(-9px) rotate(0.7deg); }
+  from { transform: translate(-50%, -50%) translateY(0px) rotate(-0.7deg); }
+  to { transform: translate(-50%, -50%) translateY(-10px) rotate(0.8deg); }
 }
 @keyframes mmPreKenBurns {
   from { transform: scale(1.12); }
@@ -1189,14 +1235,18 @@ html[data-theme="light"] .marquee-band { background: rgba(255, 255, 255, 0.65); 
 
 .km-reveal {
   opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(0.985);
+  filter: blur(3px);
+  transform: perspective(1000px) translate3d(0, 34px, 0) scale(0.955) rotateX(5deg);
+  transform-origin: center top;
   transition:
     opacity 0.68s var(--ease) var(--km-delay, 0ms),
-    transform 0.74s var(--ease) var(--km-delay, 0ms);
+    transform 0.78s cubic-bezier(0.22, 1.05, 0.36, 1) var(--km-delay, 0ms),
+    filter 0.62s var(--ease) var(--km-delay, 0ms);
 }
 .km-reveal.km-in {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  transform: perspective(1000px) translate3d(0, 0, 0) scale(1) rotateX(0deg);
 }
 
 /* --------------------------------------------------------------------------
@@ -1258,9 +1308,24 @@ html[data-theme="light"] .marquee-band { background: rgba(255, 255, 255, 0.65); 
   align-items: stretch;
 }
 .project-card:hover {
-  transform: translateY(-6px) !important;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px) scale(1.012) !important;
   border-color: var(--line-strong);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 26px 56px -18px rgba(14, 165, 233, 0.24), var(--shadow-card);
+}
+.project-image::after,
+.github-project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%);
+  transform: translateX(-140%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 3;
+}
+.project-card:hover .project-image::after,
+.github-project-card:hover .github-project-image::after {
+  transform: translateX(140%);
 }
 .project-image {
   position: relative;
@@ -1414,9 +1479,9 @@ html[data-theme="light"] .marquee-band { background: rgba(255, 255, 255, 0.65); 
   inset-inline-start: 10px;
 }
 .github-project-card:hover {
-  transform: translateY(-5px) !important;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-7px) scale(1.015) !important;
   border-color: var(--line-strong);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 24px 50px -16px rgba(14, 165, 233, 0.22), var(--shadow-card);
 }
 .github-project-image {
   position: relative;

@@ -639,14 +639,14 @@ export function PortfolioApp({ initialLang = "en" }) {
 
   const PRELOADER_SHOWCASE = useMemo(
     () => [
-      { img: "/opt-mars-hero-banner.jpg", en: "MARS Autonomous Robots", ar: "روبوتات MARS المستقلة", tagEn: "ROS 2 · AI", tagAr: "روبوتكس", accent: "#0ea5e9", slot: "s1" },
-      { img: "/opt-aerovtol-sar.jpg", en: "AeroVTOL SAR Drone", ar: "الطائرة المسيرة AeroVTOL", tagEn: "UAV · SAR", tagAr: "طائرات مسيرة", accent: "#6366f1", slot: "s2" },
-      { img: "/real-robotic-arm.jpg", en: "6-DOF Robotic Arm", ar: "الذراع الروبوتية الذكية", tagEn: "Kinematics", tagAr: "آرم روبوت", accent: "#f59e0b", slot: "s3" },
-      { img: "/real-ayn-al-laith.jpg", en: "Ayn Al-Laith Pro AI", ar: "منظومة عين الليث AI", tagEn: "Vision SOC", tagAr: "ذكاء اصطناعي", accent: "#10b981", slot: "s4" },
-      { img: "/real-electrical-machinery.jpg", en: "Electrical Machinery", ar: "مشروع الآلات الكهربائية", tagEn: "Power Lab", tagAr: "آلات كهربائية", accent: "#ec4899", slot: "s5" },
-      { img: "/real-solar-tracker.jpg", en: "Dual-Axis Solar Tracker", ar: "متتبع الشمس ثنائي المحور", tagEn: "Clean Tech", tagAr: "طاقة ذكية", accent: "#eab308", slot: "s6" },
-      { img: "/real-fuel-iot.jpg", en: "Smart Fuel Station IoT", ar: "المحطة الذكية IoT", tagEn: "IoT · Cloud", tagAr: "إنترنت الأشياء", accent: "#14b8a6", slot: "s7" },
-      { img: "/opt-kinect-hospital.jpg", en: "Hospital Assist Robot", ar: "روبوت المستشفى الذكي", tagEn: "RGB-D · AI", tagAr: "رؤية حاسوبية", accent: "#8b5cf6", slot: "s8" },
+      { img: "/opt-mars-hero-banner.jpg", en: "MARS Autonomous Robots", ar: "روبوتات MARS المستقلة", tagEn: "ROS 2 · AI", tagAr: "روبوتكس", accent: "#0ea5e9", slot: "s1", x: 168, y: 144, fx: "320px", fy: "180px", ex: "-120px", ey: "-70px" },
+      { img: "/opt-aerovtol-sar.jpg", en: "AeroVTOL SAR Drone", ar: "الطائرة المسيرة AeroVTOL", tagEn: "UAV · SAR", tagAr: "طائرات مسيرة", accent: "#6366f1", slot: "s2", x: 444, y: 100, fx: "120px", fy: "210px", ex: "-45px", ey: "-95px" },
+      { img: "/real-robotic-arm.jpg", en: "6-DOF Robotic Arm", ar: "الذراع الروبوتية الذكية", tagEn: "Kinematics", tagAr: "آرم روبوت", accent: "#f59e0b", slot: "s3", x: 756, y: 100, fx: "-120px", fy: "210px", ex: "45px", ey: "-95px" },
+      { img: "/real-ayn-al-laith.jpg", en: "Ayn Al-Laith Pro AI", ar: "منظومة عين الليث AI", tagEn: "Vision SOC", tagAr: "ذكاء اصطناعي", accent: "#10b981", slot: "s4", x: 1032, y: 144, fx: "-320px", fy: "180px", ex: "120px", ey: "-70px" },
+      { img: "/real-electrical-machinery.jpg", en: "Electrical Machinery", ar: "مشروع الآلات الكهربائية", tagEn: "Power Lab", tagAr: "آلات كهربائية", accent: "#ec4899", slot: "s5", x: 168, y: 576, fx: "320px", fy: "-180px", ex: "-120px", ey: "70px" },
+      { img: "/real-solar-tracker.jpg", en: "Dual-Axis Solar Tracker", ar: "متتبع الشمس ثنائي المحور", tagEn: "Clean Tech", tagAr: "طاقة ذكية", accent: "#eab308", slot: "s6", x: 444, y: 620, fx: "120px", fy: "-210px", ex: "-45px", ey: "95px" },
+      { img: "/real-fuel-iot.jpg", en: "Smart Fuel Station IoT", ar: "المحطة الذكية IoT", tagEn: "IoT · Cloud", tagAr: "إنترنت الأشياء", accent: "#14b8a6", slot: "s7", x: 756, y: 620, fx: "-120px", fy: "-210px", ex: "45px", ey: "95px" },
+      { img: "/opt-kinect-hospital.jpg", en: "Hospital Assist Robot", ar: "روبوت المستشفى الذكي", tagEn: "RGB-D · AI", tagAr: "رؤية حاسوبية", accent: "#8b5cf6", slot: "s8", x: 1032, y: 576, fx: "-320px", fy: "-180px", ex: "120px", ey: "70px" },
     ],
     []
   );
@@ -654,24 +654,24 @@ export function PortfolioApp({ initialLang = "en" }) {
   const dismissPreloader = () => {
     setPrePct(100);
     setPreloaderDone(true);
-    setTimeout(() => setPreloaderGone(true), 680);
+    setTimeout(() => setPreloaderGone(true), 720);
   };
 
   // Opening Kinetic Engineering Showcase Preloader choreography
   useEffect(() => {
     const start = performance.now();
-    const totalMs = 2650;
+    const totalMs = 3100;
     const rafTick = setInterval(() => {
       const elapsed = performance.now() - start;
       const ratio = Math.min(1, elapsed / totalMs);
       setPrePct(Math.round(ratio * 100));
       setPreStep(Math.min(7, Math.floor(ratio * 8)));
-    }, 55);
+    }, 50);
     const t1 = setTimeout(() => {
       setPrePct(100);
       setPreloaderDone(true);
     }, totalMs);
-    const t2 = setTimeout(() => setPreloaderGone(true), totalMs + 700);
+    const t2 = setTimeout(() => setPreloaderGone(true), totalMs + 740);
     return () => {
       clearInterval(rafTick);
       clearTimeout(t1);
@@ -865,8 +865,19 @@ export function PortfolioApp({ initialLang = "en" }) {
 
   const handleCardSpotlight = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const nx = x / rect.width - 0.5;
+    const ny = y / rect.height - 0.5;
+    e.currentTarget.style.setProperty("--mx", `${x}px`);
+    e.currentTarget.style.setProperty("--my", `${y}px`);
+    e.currentTarget.style.setProperty("--rx", `${(-ny * 6.5).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--ry", `${(nx * 6.5).toFixed(2)}deg`);
+  };
+
+  const handleCardReset = (e) => {
+    e.currentTarget.style.setProperty("--rx", "0deg");
+    e.currentTarget.style.setProperty("--ry", "0deg");
   };
 
   const handleHeroTilt = (e) => {
@@ -902,22 +913,30 @@ export function PortfolioApp({ initialLang = "en" }) {
           {/* Desktop Orbital Showcase Constellation (8 Real Flagship Projects) */}
           <div className="mm-pre-constellation" aria-hidden="true">
             <svg className="mm-pre-lines" viewBox="0 0 1200 720" preserveAspectRatio="none">
-              <g stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" opacity="0.22">
-                <line x1="600" y1="360" x2="175" y2="145" />
-                <line x1="600" y1="360" x2="445" y2="105" />
-                <line x1="600" y1="360" x2="755" y2="105" />
-                <line x1="600" y1="360" x2="1025" y2="145" />
-                <line x1="600" y1="360" x2="175" y2="575" />
-                <line x1="600" y1="360" x2="445" y2="615" />
-                <line x1="600" y1="360" x2="755" y2="615" />
-                <line x1="600" y1="360" x2="1025" y2="575" />
-              </g>
+              {PRELOADER_SHOWCASE.map((item, idx) => (
+                <line
+                  key={`ln-${item.slot}`}
+                  x1="600"
+                  y1="360"
+                  x2={item.x}
+                  y2={item.y}
+                  className={`mm-pre-beam ${preStep === idx ? "is-active" : ""}`}
+                  style={{ stroke: preStep === idx ? item.accent : "currentColor" }}
+                />
+              ))}
             </svg>
             {PRELOADER_SHOWCASE.map((item, idx) => (
               <figure
                 key={item.slot}
-                className={`mm-pre-card ${item.slot} ${preStep === idx ? "is-lit" : ""}`}
-                style={{ "--pre-accent": item.accent, "--pre-delay": `${idx * 75}ms` }}
+                className={`mm-pre-card ${item.slot} ${preStep === idx ? "is-lit" : "is-dim"}`}
+                style={{
+                  "--pre-accent": item.accent,
+                  "--pre-delay": `${idx * 85}ms`,
+                  "--from-x": item.fx,
+                  "--from-y": item.fy,
+                  "--exit-x": item.ex,
+                  "--exit-y": item.ey,
+                }}
               >
                 <div className="mm-pre-card-media">
                   <img src={item.img} alt={isAr ? item.ar : item.en} loading="eager" />
@@ -1214,9 +1233,10 @@ export function PortfolioApp({ initialLang = "en" }) {
             <article
               className={`project-card km-reveal ${index === 0 ? "project-featured" : ""}`}
               style={{ "--km-delay": `${Math.min(index * 85, 320)}ms` }}
-              key={project.id}
+              key={`${filter}-${project.id}`}
               onClick={() => openProject(project)}
               onPointerMove={handleCardSpotlight}
+              onPointerLeave={handleCardReset}
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && openProject(project)}
             >
@@ -1307,9 +1327,10 @@ export function PortfolioApp({ initialLang = "en" }) {
             <article
               className="github-project-card km-reveal"
               style={{ "--km-delay": `${Math.min((idx % 3) * 60, 180)}ms` }}
-              key={project.repo}
+              key={`${ghFilter}-${project.repo}`}
               onClick={() => openGithubProject(project)}
               onPointerMove={handleCardSpotlight}
+              onPointerLeave={handleCardReset}
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && openGithubProject(project)}
             >
