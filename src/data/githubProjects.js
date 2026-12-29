@@ -7,7 +7,14 @@ export const GITHUB_PROJECTS = [
     repo: "ayn-al-laith",
     filterTag: "ai",
     image: "/real-ayn-al-laith.jpg",
-    gallery: ["/real-ayn-al-laith.jpg"],
+    gallery: ["/real-ayn-al-laith.jpg", "/real-ayn-search.jpg", "/real-ayn-modal.jpg"],
+    videos: [
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith/main/assets/e2e/e2e_real_footage_cuda_demo.mp4",
+        label: "Real-Footage E2E GPU Search Demo (RTX 4060)",
+        labelAr: "عرض اختبار E2E الحقيقي على RTX 4060 CUDA",
+      },
+    ],
     title: "Ayn Al-Laith Pro v4.0 — AI Video Search & Smart Traffic (AcuSeek + ANPR)",
     titleAr: "عين الليث v4.0 — منصة البحث الذكي في الفيديو وأمن المنشآت والمرور",
     category: "Multimodal Video AI & ANPR",
