@@ -7,12 +7,12 @@ export const GITHUB_PROJECTS = [
     repo: "ayn-al-laith-showcase",
     filterTag: "ai",
     image: "/real-ayn-al-laith.jpg",
-    gallery: ["/real-ayn-al-laith.jpg", "/real-ayn-proof.jpg", "/real-ayn-search.jpg"],
+    gallery: ["/real-ayn-al-laith.jpg", "/real-ayn-traffic.jpg", "/real-ayn-proof.jpg", "/real-ayn-search.jpg"],
     videos: [
       {
-        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith-showcase/main/assets/e2e_real_footage_demo.mp4",
-        label: "Real-Footage E2E Video Search Demo (214–287 ms)",
-        labelAr: "عرض اختبار E2E الحقيقي للبحث الذكي في الفيديو",
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith-showcase/main/assets/ayn_al_laith_full_e2e_demo.mp4",
+        label: "Full Live Dashboard E2E Demo (43s HD · Prompts + Traffic Violations)",
+        labelAr: "عرض حي كامل للداشبورد (43 ثانية HD · البرومتات + رصد المخالفات)",
       },
     ],
     title: "Ayn Al-Laith Pro (عين الليث) — AI Video Search, Security & Smart Traffic",
