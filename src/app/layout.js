@@ -62,6 +62,10 @@ export const metadata = {
     'RAG Chatbot',
     'MARS Multi-Agent Robotic System',
     'AeroVTOL SAR Hybrid VTOL QuadPlane UAV',
+    'Ayn Al-Laith Pro v4.0 Video AI',
+    'عين الليث للبحث الذكي في الفيديو',
+    'AcuSeek Alternative ANPR',
+    'SigLIP 2 Qdrant Video Search',
     'Kinect v1 Human-Aware Autonomous Hospital Robot',
     'YOLO11n-Pose CUDA',
     'ArduPilot QuadPlane 4.6',
@@ -446,6 +450,15 @@ const structuredData = {
           description:
             '6-layer human-aware autonomous hospital robot reviving Microsoft Kinect v1 (custom 30 Hz libfreenect async driver) with YOLO11n-Pose CUDA (~14 ms), uncertainty-aware 3D Kalman MOT (MOTA 0.8897, Precision 98.27%), analytical TTC predictive social navigation, 2D LiDAR, and ROS 2 Humble + Gazebo.',
           codeRepository: 'https://github.com/Asoomkamel/kinect-v1-hospital-robot-showcase',
+          author: { '@id': `${SITE_URL}/#person` },
+        },
+        {
+          '@type': 'SoftwareSourceCode',
+          position: 12,
+          name: 'Ayn Al-Laith Pro v4.0 (عين الليث) — Multimodal AI Video Search, Facility Security & Smart Traffic Intelligence',
+          description:
+            'Open-source on-premises multimodal video search & forensic intelligence platform (Hikvision AcuSeek + ANPR alternative) built with FastAPI, Qdrant, YOLO11 + ByteTrack, Google SigLIP 2 (Arabic & English), SA-Rerank, NegBench Factored Negation, SAHI-Lite 2x2, YOLO-World OVD, ANPR OCR, and automated ROI traffic violation detection on NVIDIA CUDA.',
+          codeRepository: 'https://github.com/Asoomkamel/ayn-al-laith',
           author: { '@id': `${SITE_URL}/#person` },
         },
       ],

@@ -56,7 +56,9 @@ His multidisciplinary expertise covers:
    3D-printed 6-DOF robotic arm with Arduino, Bluetooth smartphone control, and kinematics.
 
 ### Artificial Intelligence, Deep Learning & Data Science
-7. **Local-AI-RAG-Chatbot** — https://github.com/Asoomkamel/Local-AI-RAG-Chatbot
+7. **ayn-al-laith** — https://github.com/Asoomkamel/ayn-al-laith
+   Ayn Al-Laith Pro v4.0 (عين الليث): Open-source on-premises multimodal AI video search, facility security & smart traffic intelligence platform (Hikvision AcuSeek + ANPR alternative) built with FastAPI, Qdrant, YOLO11 + ByteTrack, Google SigLIP 2 (Arabic & English), SA-Rerank, NegBench Factored Negation, SAHI-Lite 2x2, YOLO-World OVD, ANPR OCR, ROI traffic violations, and Qwen2.5-VL inspector on NVIDIA CUDA.
+8. **Local-AI-RAG-Chatbot** — https://github.com/Asoomkamel/Local-AI-RAG-Chatbot
    Full-stack offline/privacy-first RAG chatbot with Ollama, LangChain, ChromaDB, FastAPI, Streamlit, authentication, and Docker.
 8. **local-ai-chatbot** — https://github.com/Asoomkamel/local-ai-chatbot
    Local-first AI chatbot with dynamic PDF/TXT Retrieval-Augmented Generation (RAG) and persistent memory.

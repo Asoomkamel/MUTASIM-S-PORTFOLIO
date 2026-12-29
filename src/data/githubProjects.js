@@ -2,6 +2,21 @@
 // Authentic screenshots/photos extracted directly from each GitHub repository (no synthetic AI art for repos with real media)
 
 export const GITHUB_PROJECTS = [
+  // ── MULTIMODAL VIDEO AI & SMART TRAFFIC ──
+  {
+    repo: "ayn-al-laith",
+    filterTag: "ai",
+    image: null,
+    title: "Ayn Al-Laith Pro v4.0 — AI Video Search & Smart Traffic (AcuSeek + ANPR)",
+    titleAr: "عين الليث v4.0 — منصة البحث الذكي في الفيديو وأمن المنشآت والمرور",
+    category: "Multimodal Video AI & ANPR",
+    categoryAr: "الذكاء الاصطناعي البصري وأمن المنشآت والمرور",
+    tech: ["YOLO11 + ByteTrack", "Google SigLIP 2", "Qdrant", "ANPR OCR"],
+    description:
+      "On-premises multimodal video search & forensic intelligence platform (AcuSeek alternative) with Arabic/English SigLIP 2, SA-Rerank, NegBench negation, SAHI-Lite, YOLO-World OVD, ANPR OCR & ROI traffic violations on CUDA.",
+    descriptionAr:
+      "منصة محلية مفتوحة المصدر للبحث الذكي في الفيديو وأمن المنشآت والمرور (بديل AcuSeek + ANPR) بـ YOLO11 وByteTrack وGoogle SigLIP 2 بالعربية والإنجليزية وQdrant وقراءة اللوحات ورصد المخالفات على CUDA.",
+  },
   // ── ROBOTICS, DRONES & AUTONOMOUS SYSTEMS ──
   {
     repo: "aerovtol-sar-showcase",
