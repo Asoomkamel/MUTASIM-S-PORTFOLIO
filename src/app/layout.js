@@ -9,7 +9,7 @@ export const metadata = {
     template: '%s | Mutasim Makin Alkamil (معتصم مكين الكامل)',
   },
   description:
-    'Official portfolio of Mutasim Makin Alkamil (معتصم مكين الكامل), Computer & Control Engineer in Riyadh, Saudi Arabia (1st in class, 90%). Expert in Technical SEO & GEO for websites, stores & profiles; professional e-commerce & custom theme architect (Laravel, Nuxt.js, Vue.js, MySQL); and specialist in Embedded Systems, Drones (UAVs), Robotics (ROS 2), IoT, Automation, AI/ML & Enterprise ERP systems.',
+    'Official portfolio of Mutasim Makin Alkamil (معتصم مكين الكامل), Saudi Council of Engineers (SCE) Accredited Computer & Control Engineer in Riyadh, Saudi Arabia (1st in class, 90%). Professionally specialized in Software Engineering, Artificial Intelligence (AI), E-Commerce (Laravel, Nuxt.js, Vue.js, MySQL), Intelligent Automation, Robotics (ROS 2), Drones (UAVs), Enterprise ERP, and Technical SEO & GEO.',
   keywords: [
     'Mutasim Makin Alkamil',
     'معتصم مكين الكامل',
@@ -19,6 +19,12 @@ export const metadata = {
     'Asoomkamel',
     'Computer and Control Engineer',
     'مهندس حاسوب وتحكم',
+    'Saudi Council of Engineers Accredited',
+    'الهيئة السعودية للمهندسين',
+    'شهادة الاعتماد المهني للمهندسين في السعودية',
+    'Software Engineering Specialist',
+    'هندسة البرمجيات',
+    'الأتمتة الذكية',
     'SEO Expert Saudi Arabia',
     'GEO Generative Engine Optimization Expert',
     'خبير تحسين محركات البحث SEO',
@@ -163,7 +169,7 @@ const structuredData = {
       jobTitle:
         'Computer & Control Engineer | SEO & GEO Expert | E-Commerce (Laravel, Nuxt.js, Vue.js, MySQL) | ERP, AI, Robotics, Drones, Embedded Systems & IoT',
       description:
-        'Mutasim Makin Alkamil (معتصم مكين الكامل) is a top-ranked Computer & Control Engineer (1st in class for 4 consecutive years, 90%, Sana\'a University) based in Riyadh, Saudi Arabia. He is an expert in SEO & GEO (optimizing websites, online stores, and professional profiles for search engines and AI platforms), a professional full-stack e-commerce & custom theme developer (Laravel Back-End, Nuxt.js Front-End, Vue.js Dashboard, MySQL Database), and an engineering specialist in Embedded Systems, Drones (UAVs), Autonomous Robotics (ROS 2), IoT, Industrial Automation, Artificial Intelligence (AI/ML/RAG), and Enterprise ERP systems.',
+        'Mutasim Makin Alkamil (معتصم مكين الكامل) is a Saudi Council of Engineers (SCE) accredited, top-ranked Computer & Control Engineer (1st in class for 4 consecutive years, 90%, Sana\'a University) based in Riyadh, Saudi Arabia. He is professionally specialized in Software Engineering, Artificial Intelligence (AI/ML/RAG/MCP Agents), E-Commerce (Laravel, Nuxt.js, Vue.js, MySQL), Intelligent Automation, Robotics (ROS 2), Drones (UAVs), Enterprise ERP systems, and Technical SEO & GEO.',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Riyadh',
@@ -175,6 +181,16 @@ const structuredData = {
         department: 'Computer & Control Engineering',
       },
       hasCredential: [
+        {
+          '@type': 'EducationalOccupationalCredential',
+          name: 'Professional Engineering Accreditation — Saudi Council of Engineers (SCE) | شهادة الاعتماد المهني للمهندسين — الهيئة السعودية للمهندسين',
+          credentialCategory: 'professional accreditation',
+          recognizedBy: {
+            '@type': 'Organization',
+            name: 'Saudi Council of Engineers (الهيئة السعودية للمهندسين)',
+            url: 'https://www.saudieng.sa/',
+          },
+        },
         {
           '@type': 'EducationalOccupationalCredential',
           name: 'B.Eng. in Computer & Control Engineering — 1st in Class (90% Distinction)',
@@ -459,7 +475,7 @@ const structuredData = {
           name: 'ما هي خبرات ومهارات المهندس معتصم مكين الكامل؟',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'معتصم مكين الكامل مهندس حاسوب وتحكم مقيم في الرياض، السعودية (الأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%). يختص بهندسة المنظومات المؤسسية الكبرى (متاجر Laravel وNuxt 3 وVue 3 وMySQL، وأنظمة ERP بـ .NET 10 وPostgreSQL 18 وReact Native Offline-First)، ووكلاء الذكاء الاصطناعي المستقلين وبروتوكول MCP وتحصين OWASP LLM Top 10، وتحسين محركات البحث والذكاء الاصطناعي (SEO & GEO)، إضافةً إلى الروبوتات (MARS / ROS 2) والدرونز والأنظمة المدمجة والأتمتة الصناعية (Siemens PLC).',
+            text: 'معتصم مكين الكامل مهندس حاسوب وتحكم مقيم في الرياض، السعودية، حاصل على شهادة الاعتماد المهني للمهندسين في السعودية الصادرة من الهيئة السعودية للمهندسين (SCE)، والأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%. متخصص بشكل احترافي في هندسة البرمجيات، الذكاء الاصطناعي (AI/ML/RAG/MCP)، التجارة الإلكترونية (Laravel وNuxt 3 وVue 3 وMySQL)، الأتمتة الذكية (Siemens PLC وأتمتة الـ ERP والواتساب)، والروبوتات والدرونز (MARS / ROS 2 / AeroVTOL SAR / Kinect v1)، بالإضافة إلى تحسين محركات البحث والذكاء الاصطناعي (SEO & GEO).',
           },
         },
         {

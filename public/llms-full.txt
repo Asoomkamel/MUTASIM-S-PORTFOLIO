@@ -1,7 +1,7 @@
 # Mutasim Makin Alkamil (معتصم مكين الكامل) — Complete Engineering & Professional Profile
 
 ## 1. Executive Summary (English)
-Mutasim Makin Alkamil (GitHub: `Asoomkamel`) is a top-ranked **Computer & Control Engineer** currently based in **Riyadh, Saudi Arabia**, available for on-site, hybrid, and remote engineering roles and contracts. He graduated **1st in his class for 4 consecutive years (90% distinction)** from Sana'a University (B.Eng. in Computer & Control Engineering, 2026).
+Mutasim Makin Alkamil (GitHub: `Asoomkamel`) is a **Saudi Council of Engineers (SCE) Accredited** top-ranked **Computer & Control Engineer** based in **Riyadh, Saudi Arabia**, available for on-site, hybrid, and remote engineering roles and contracts. He graduated **1st in his class for 4 consecutive years (90% distinction)** from Sana'a University (B.Eng. in Computer & Control Engineering, 2026) and is professionally specialized in **Software Engineering, Artificial Intelligence (AI), E-Commerce, Intelligent Automation, and Robotics**.
 
 His multidisciplinary expertise covers:
 - **SEO & GEO Optimization Expert:** Enhancing search engine rankings (**SEO**) and generative AI discoverability (**GEO**) for websites, online stores, landing pages, and personal/corporate profiles using Technical SEO, Schema.org JSON-LD, `llms.txt`, structured entity optimization, and Core Web Vitals.
@@ -14,7 +14,7 @@ His multidisciplinary expertise covers:
 - **Embedded Systems, Drones (UAVs), Robotics, IoT, Automation & AI:** Custom PCBs, ESP32/FreeRTOS firmware, Drones/UAV systems, ROS 2 autonomous multi-robot fleets (MARS), IoT cloud telemetry, Siemens PLC industrial automation, computer vision (YOLOv8, PyTorch), and privacy-first RAG AI pipelines.
 
 ## 2. الملخص التنفيذي (بالعربية)
-**معتصم مكين الكامل (Mutasim Makin Alkamil)** هو مهندس حاسوب وتحكم مقيم في **الرياض، المملكة العربية السعودية**، متاح للعمل الحضوري أو الهجين أو عن بُعد وللمشاريع الهندسية والبرمجية. تخرّج من جامعة صنعاء (بكالوريوس هندسة الحاسوب والتحكم) بتقدير امتياز وكان **الأول على دفعته لمدة 4 سنوات متتالية بمعدل 90%**.
+**معتصم مكين الكامل (Mutasim Makin Alkamil)** هو مهندس حاسوب وتحكم مقيم في **الرياض، المملكة العربية السعودية**، حاصل على **شهادة الاعتماد المهني للمهندسين في السعودية الصادرة من الهيئة السعودية للمهندسين (SCE)**، ومتاح للعمل الحضوري أو الهجين أو عن بُعد وللمشاريع الهندسية والبرمجية. تخرّج من جامعة صنعاء (بكالوريوس هندسة الحاسوب والتحكم) بتقدير امتياز وكان **الأول على دفعته لمدة 4 سنوات متتالية بمعدل 90%**. متخصص بشكل احترافي في **هندسة البرمجيات، الذكاء الاصطناعي (AI)، التجارة الإلكترونية، الأتمتة الذكية، والروبوتات (Robotics)**.
 
 تجمع خبراته ومهاراته الاحترافية بين المجالات التالية:
 - **خبير تحسين محركات البحث والظهور الرقمي (SEO & GEO):** متخصص في تحسين ظهور الصفحات والمتاجر الإلكترونية والملفات التعريفية في محركات البحث التقليدية (Google / Bing) ومحركات الذكاء الاصطناعي التوليدية (ChatGPT / Gemini / Perplexity / Claude) عبر SEO التقني والبيانات المنظمة `JSON-LD` وملفات `llms.txt` وتحسين الأداء.

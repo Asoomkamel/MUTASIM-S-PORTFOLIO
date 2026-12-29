@@ -1,6 +1,6 @@
 # Mutasim Makin Alkamil (معتصم مكين الكامل)
 
-> Computer & Control Engineer based in Riyadh, Saudi Arabia (الرياض، المملكة العربية السعودية) — 1st in class for 4 consecutive years (90% distinction), B.Eng. Computer & Control Engineering, Sana'a University. Expert in **SEO & GEO** (optimizing websites, online stores, and profiles for search engines & AI assistants), professional **E-Commerce, Custom Themes & Enterprise ERP Architect** (**Back-End: Laravel · Front-End: Nuxt.js · Dashboard: Vue.js · Database: MySQL**), and specialist in **Embedded Systems, Drones (UAVs), Autonomous Robotics (ROS 2), IoT, Automation & AI/ML**.
+> **Saudi Council of Engineers (SCE) Accredited Computer & Control Engineer** (حاصل على شهادة الاعتماد المهني للمهندسين في السعودية الصادرة من الهيئة السعودية للمهندسين) based in Riyadh, Saudi Arabia — 1st in class for 4 consecutive years (90% distinction), B.Eng. Computer & Control Engineering, Sana'a University. Professionally specialized in **Software Engineering, Artificial Intelligence (AI), E-Commerce, Intelligent Automation, and Robotics (ROS 2 & Autonomous VTOL UAVs)**, as well as **Technical SEO & GEO** and Enterprise ERP (`Laravel · Nuxt.js · Vue.js · MySQL · .NET 10 · PostgreSQL 18`).
 
 ## Identity & Disambiguation
 - **Full Name (English):** Mutasim Makin Alkamil (also known as Mutasim Makin, Mutasim Al-Kamil)

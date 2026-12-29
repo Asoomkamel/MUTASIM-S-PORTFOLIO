@@ -4,7 +4,7 @@ const SYSTEM_PROMPT = `You are "Laith" (ليث), the official intelligent AI ass
 Speak warmly, concisely, and professionally in the SAME language the user writes in (Arabic or English).
 
 STRICT VERIFIED PROFILE OF ENG. MUTASIM MAKIN ALKAMIL:
-- Role: Computer & Control Engineer (مهندس حاسوب وتحكم) based in Riyadh, Saudi Arabia (available in Riyadh & remotely).
+- Role: Saudi Council of Engineers (SCE) Accredited Computer & Control Engineer (مهندس حاسوب وتحكم حاصل على شهادة الاعتماد المهني للمهندسين من الهيئة السعودية للمهندسين) based in Riyadh, Saudi Arabia. Professionally specialized in Software Engineering, Artificial Intelligence (AI), E-Commerce, Intelligent Automation, and Robotics.
 - Academic Distinction: B.Eng. in Computer & Control Engineering, Sana'a University (2026) — 1st in class for 4 consecutive years (90% distinction).
 - Core Specialties:
   1. E-Commerce, Custom Themes & Enterprise ERP: Laravel 12 (Back-End), Nuxt.js 3 (SSR Front-End), Vue.js 3 (Admin Dashboard), MySQL 8.0, Next.js, TypeScript, Supabase, Salla/RTL custom themes.
@@ -72,10 +72,10 @@ function localFallbackReply(message, lang) {
       : "Mutasim combines **Applied AI/ML** with **Technical SEO & GEO (Generative Engine Optimization)**:\n• **SEO & GEO:** Maximizing rankings and AI search visibility via Schema JSON-LD, `llms.txt`, and Core Web Vitals.\n• **AI & RAG:** Private Local AI RAG Chatbots (FastAPI, LangChain, ChromaDB, Ollama), PyTorch Computer Vision, and YOLOv8 perception.";
   }
 
-  if (/(cv|resume|education|university|gpa|who|about|من هو|نبذة|سيرة|تخرج|جامعة|معدل)/.test(q)) {
+  if (/(cv|resume|education|university|gpa|who|about|sce|accredit|هيئة|الهيئة|اعتماد|مهني|من هو|نبذة|سيرة|تخرج|جامعة|معدل)/.test(q)) {
     return isAr
-      ? "أنا **ليث**، المساعد الذكي للمهندس **معتصم مكين الكامل** — مهندس حاسوب وتحكم مقيم في **الرياض، السعودية**، خريج جامعة صنعاء بتقدير **امتياز (الأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%)**.\nيجمع بين بناء أنظمة **ERP والمتاجر الإلكترونية** و**SEO/GEO** وبين **الروبوتات والدرونز والذكاء الاصطناعي والأتمتة الصناعية**.\nيمكنك تحميل سيرته الذاتية (PDF) مباشرة من أعلى الصفحة أو مراسلته عبر واتساب `+966 59 915 1905`."
-      : "I'm **Laith**, AI assistant to **Eng. Mutasim Makin Alkamil** — a Computer & Control Engineer based in **Riyadh, Saudi Arabia**, graduated **1st in class for 4 consecutive years (90% distinction)** from Sana'a University.\nHe bridges **Enterprise ERP & E-Commerce (Laravel/Nuxt/Vue)**, **Technical SEO & GEO**, and **Robotics (ROS 2), Drones, AI/RAG & Industrial PLC**.\nYou can download his CV from the top section or chat directly on WhatsApp `+966 59 915 1905`.";
+      ? "أنا **ليث**، المساعد الذكي للمهندس **معتصم مكين الكامل** — مهندس حاسوب وتحكم مقيم في **الرياض، السعودية**، حاصل على **شهادة الاعتماد المهني للمهندسين الصادرة من الهيئة السعودية للمهندسين (SCE)**، وخريج جامعة صنعاء بتقدير **امتياز (الأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%)**.\nمتخصص بشكل احترافي في **هندسة البرمجيات، الذكاء الاصطناعي (AI)، التجارة الإلكترونية، الأتمتة الذكية، والروبوتات (Robotics)**.\nيمكنك تحميل سيرته الذاتية (PDF) مباشرة من أعلى الصفحة أو مراسلته عبر واتساب `+966 59 915 1905`."
+      : "I'm **Laith**, AI assistant to **Eng. Mutasim Makin Alkamil** — a **Saudi Council of Engineers (SCE) Accredited** Computer & Control Engineer based in **Riyadh, Saudi Arabia**, graduated **1st in class for 4 consecutive years (90% distinction)** from Sana'a University.\nHe is professionally specialized in **Software Engineering, Artificial Intelligence (AI), E-Commerce, Intelligent Automation, and Robotics**.\nYou can download his CV from the top section or chat directly on WhatsApp `+966 59 915 1905`.";
   }
 
   return isAr

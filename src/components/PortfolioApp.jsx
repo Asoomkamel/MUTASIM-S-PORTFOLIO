@@ -313,6 +313,7 @@ const SKILLS = [
 ];
 
 const TIMELINE = [
+  { year: "2026", title: "Saudi Council of Engineers (SCE) Professional Accreditation", titleAr: "شهادة الاعتماد المهني للمهندسين — الهيئة السعودية للمهندسين (SCE)", desc: "Officially accredited professional engineer in Saudi Arabia — Computer & Control Engineering", descAr: "اعتماد مهني رسمي للمهندسين في المملكة العربية السعودية من الهيئة السعودية للمهندسين" },
   { year: "Dec 2026", title: "Peer-Reviewed Research Paper Published (First Author)", titleAr: "نشر ورقة بحثية محكّمة كمؤلف أول (DOI: 10.59222/ustjet.4.2.3)", desc: "USTJET Vol. 4, Issue 2, pp. 39–68 (ISSN 2959-3166) — MARS: Three-Tier ROS 2 Multi-Robot Service System with YOLO-RGB-D & Dual ESP32", descAr: "مجلة USTJET المحكّمة (المجلد 4، العدد 2، ص 39–68) — منظومة MARS الروبوتية ثلاثية الطبقات بـ ROS 2 وYOLO-RGB-D وESP32" },
   { year: "2026", title: "B.Eng. completed — 1st in class", titleAr: "بكالوريوس هندسة الحاسوب والتحكم — الأول على الدفعة", desc: "Computer & Control Engineering · Sana'a University · 90% distinction", descAr: "جامعة صنعاء · الأول لـ 4 سنوات متتالية بتقدير امتياز (90%)" },
   { year: "2026", title: "MARS capstone completed", titleAr: "إنجاز مشروع التخرج MARS", desc: "Multi-agent robotics logistics system with AI perception and real-time control", descAr: "نظام روبوتات لوجستية متعددة الوكلاء بإدراك ذكي وتحكم فوري" },
@@ -883,7 +884,7 @@ export function PortfolioApp({ initialLang = "en" }) {
               <img src="/opt-profile.jpg" alt="Mutasim Makin Alkamil — Computer & Control Engineer" width={54} height={54} />
               <div className="hp-info">
                 <strong>{isAr ? "م. معتصم مكين الكامل" : "Eng. Mutasim Makin"}</strong>
-                <span>RIYADH, KSA · 1ST IN CLASS (90%)</span>
+                <span>{isAr ? "معتمد من الهيئة السعودية للمهندسين (SCE) · الرياض" : "SCE ACCREDITED ENGINEER · RIYADH, KSA"}</span>
               </div>
             </div>
             <div className="eyebrow">
@@ -1321,20 +1322,21 @@ export function PortfolioApp({ initialLang = "en" }) {
           <article className="bio-geo-card km-reveal" lang="en" dir="ltr" onPointerMove={handleCardSpotlight}>
             <h3>About Mutasim Makin Alkamil</h3>
             <p>
-              <strong>Mutasim Makin Alkamil</strong> is a top-ranked Computer &amp; Control Engineer based in{" "}
+              <strong>Mutasim Makin Alkamil</strong> is a{" "}
+              <strong>Saudi Council of Engineers (SCE) Accredited</strong> Computer &amp; Control Engineer based in{" "}
               <strong>Riyadh, Saudi Arabia</strong> (1st in class for 4 consecutive years, 90% distinction, Sana&apos;a University, 2026).
-              He architects production enterprise systems including{" "}
-              <strong>Suhob E-Commerce Architecture</strong> (Nuxt 3 SSR, Laravel 10, Vue 3, MySQL 8, 6+ FinTech/BNPL gateways, 99% latency reduction),{" "}
-              <strong>Field Service &amp; Multi-Branch ERP</strong> (.NET 10, PostgreSQL 18 with 57 zero-downtime phases, React Native Offline-First SQLite v29, SignalR &amp; SoD), and{" "}
-              <strong>Enterprise AI Operations</strong> (24/7 WhatsApp/Voice AI Agent, MCP Server, Hybrid LLM &amp; OWASP LLM Top 10 hardening, 45/45 scenarios).
-              He also specializes in <strong>SEO &amp; GEO</strong>, <strong>Application Security</strong>,{" "}
-              <strong>Autonomous Robotics (MARS / ROS 2)</strong>, <strong>Drones (UAVs)</strong>, <strong>Embedded Systems (ESP32)</strong>, and <strong>Siemens PLC Automation</strong>.
+              Professionally specialized in <strong>Software Engineering</strong>, <strong>Artificial Intelligence (AI)</strong>,{" "}
+              <strong>E-Commerce</strong>, <strong>Intelligent Automation</strong>, and <strong>Robotics &amp; Drones</strong>, he architects
+              production enterprise systems including <strong>Suhob E-Commerce</strong> (Nuxt 3, Laravel 10, 6+ FinTech/BNPL gateways, 99% latency cut),{" "}
+              <strong>Field Service ERP</strong> (.NET 10, PostgreSQL 18, React Native Offline-First), <strong>Enterprise AI &amp; MCP Automation</strong>{" "}
+              (OWASP LLM Top 10, 45/45 scenarios), <strong>AeroVTOL SAR UAV</strong> (8 mm AprilTag landing), <strong>Kinect v1 Hospital Robot</strong>, and{" "}
+              <strong>MARS</strong> (published USTJET paper, DOI: 10.59222/ustjet.4.2.3).
             </p>
             <div className="stack-pills">
-              <span>Enterprise ERP &amp; AI Agents (MCP)</span>
-              <span>Laravel · Nuxt 3 · .NET 10</span>
-              <span>SEO &amp; GEO Expert</span>
-              <span>Robotics · Drones · OWASP</span>
+              <span>SCE Accredited Engineer (KSA)</span>
+              <span>Software Eng · AI · E-Commerce</span>
+              <span>Intelligent Automation &amp; Robotics</span>
+              <span>SEO &amp; GEO · OWASP</span>
               <span>Riyadh, KSA · +966 59 915 1905</span>
             </div>
           </article>
@@ -1342,20 +1344,19 @@ export function PortfolioApp({ initialLang = "en" }) {
           <article className="bio-geo-card km-reveal" dir="rtl" lang="ar" style={{ "--km-delay": "100ms" }} onPointerMove={handleCardSpotlight}>
             <h3>نبذة عن المهندس معتصم مكين الكامل</h3>
             <p>
-              <strong>معتصم مكين الكامل</strong> مهندس حاسوب وتحكم مقيم في <strong>الرياض، المملكة العربية السعودية</strong>، خريج
-              جامعة صنعاء بتقدير امتياز (<strong>الأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%</strong>). مهندس معماري لمنظومات
-              إنتاجية كبرى أبرزها: <strong>معمارية متجر سُحب للتجارة الإلكترونية</strong> (Nuxt 3 SSR وLaravel 10 و6+ بوابات دفع مع
-              خفض زمن الاستجابة 99%)، و<strong>منظومة ERP للصيانة الميدانية</strong> (4 تطبيقات: .NET 10 وPostgreSQL 18 بـ 57 مرحلة
-              ترحيل دون توقف وتطبيق React Native يعمل دون إنترنت وSignalR)، و<strong>منظومة الذكاء الاصطناعي وأتمتة الـ ERP</strong>{" "}
-              (وكيل واتساب/صوت 24/7 ببروتوكول MCP وتحصين OWASP LLM Top 10 واجتياز 45/45 سيناريو). كما يختص بـ{" "}
-              <strong>SEO و GEO</strong>، <strong>أمن التطبيقات</strong>، <strong>الروبوتات (MARS / ROS 2)</strong>،{" "}
-              <strong>الدرونز</strong>، <strong>الأنظمة المدمجة</strong>، و<strong>الأتمتة الصناعية (Siemens PLC)</strong>.
+              <strong>معتصم مكين الكامل</strong> مهندس حاسوب وتحكم مقيم في <strong>الرياض، المملكة العربية السعودية</strong>، حاصل على{" "}
+              <strong>شهادة الاعتماد المهني للمهندسين في السعودية الصادرة من الهيئة السعودية للمهندسين (SCE)</strong>، وخريج جامعة صنعاء
+              بتقدير امتياز (<strong>الأول على الدفعة لـ 4 سنوات متتالية بنسبة 90%</strong>). متخصص بشكل احترافي في{" "}
+              <strong>هندسة البرمجيات، الذكاء الاصطناعي (AI)، التجارة الإلكترونية، الأتمتة الذكية، والروبوتات (Robotics)</strong>.
+              من أبرز أعماله الإنتاجية والبحثية: <strong>معمارية متجر سُحب</strong>، و<strong>منظومة ERP للصيانة الميدانية</strong>،
+              و<strong>منظومة الذكاء الاصطناعي وأتمتة الـ ERP ببروتوكول MCP</strong>، وطائرة <strong>AeroVTOL SAR</strong> الهجينة،
+              وروبوت المستشفى الذكي <strong>Kinect v1 AI</strong>، ومنظومة <strong>MARS</strong> المنشورة كورقة علمية محكّمة (`DOI: 10.59222/ustjet.4.2.3`).
             </p>
             <div className="stack-pills">
-              <span>أنظمة ERP ووكلاء AI / MCP</span>
-              <span>Laravel · Nuxt 3 · .NET 10</span>
-              <span>خبير SEO و GEO</span>
-              <span>روبوتات · درونز · أمن تطبيقات</span>
+              <span>اعتماد الهيئة السعودية للمهندسين (SCE)</span>
+              <span>هندسة البرمجيات والذكاء الاصطناعي</span>
+              <span>التجارة الإلكترونية والأتمتة الذكية</span>
+              <span>الروبوتات والدرونز · SEO/GEO</span>
               <span>الرياض، السعودية · 966599151905+</span>
             </div>
           </article>
