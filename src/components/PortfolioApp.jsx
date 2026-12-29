@@ -609,6 +609,8 @@ export function PortfolioApp({ initialLang = "en" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [preloaderGone, setPreloaderGone] = useState(false);
+  const [preStep, setPreStep] = useState(0);
+  const [prePct, setPrePct] = useState(0);
   const [scrollPct, setScrollPct] = useState(0);
   const [activeNav, setActiveNav] = useState("about");
   const [roleIdx, setRoleIdx] = useState(0);
@@ -635,11 +637,43 @@ export function PortfolioApp({ initialLang = "en" }) {
     [ghFilter]
   );
 
-  // Opening Preloader choreography
+  const PRELOADER_SHOWCASE = useMemo(
+    () => [
+      { img: "/opt-mars-hero-banner.jpg", en: "MARS Autonomous Robots", ar: "روبوتات MARS المستقلة", tagEn: "ROS 2 · AI", tagAr: "روبوتكس", accent: "#0ea5e9", slot: "s1" },
+      { img: "/opt-aerovtol-sar.jpg", en: "AeroVTOL SAR Drone", ar: "الطائرة المسيرة AeroVTOL", tagEn: "UAV · SAR", tagAr: "طائرات مسيرة", accent: "#6366f1", slot: "s2" },
+      { img: "/real-robotic-arm.jpg", en: "6-DOF Robotic Arm", ar: "الذراع الروبوتية الذكية", tagEn: "Kinematics", tagAr: "آرم روبوت", accent: "#f59e0b", slot: "s3" },
+      { img: "/real-ayn-al-laith.jpg", en: "Ayn Al-Laith Pro AI", ar: "منظومة عين الليث AI", tagEn: "Vision SOC", tagAr: "ذكاء اصطناعي", accent: "#10b981", slot: "s4" },
+      { img: "/real-electrical-machinery.jpg", en: "Electrical Machinery", ar: "مشروع الآلات الكهربائية", tagEn: "Power Lab", tagAr: "آلات كهربائية", accent: "#ec4899", slot: "s5" },
+      { img: "/real-solar-tracker.jpg", en: "Dual-Axis Solar Tracker", ar: "متتبع الشمس ثنائي المحور", tagEn: "Clean Tech", tagAr: "طاقة ذكية", accent: "#eab308", slot: "s6" },
+      { img: "/real-fuel-iot.jpg", en: "Smart Fuel Station IoT", ar: "المحطة الذكية IoT", tagEn: "IoT · Cloud", tagAr: "إنترنت الأشياء", accent: "#14b8a6", slot: "s7" },
+      { img: "/opt-kinect-hospital.jpg", en: "Hospital Assist Robot", ar: "روبوت المستشفى الذكي", tagEn: "RGB-D · AI", tagAr: "رؤية حاسوبية", accent: "#8b5cf6", slot: "s8" },
+    ],
+    []
+  );
+
+  const dismissPreloader = () => {
+    setPrePct(100);
+    setPreloaderDone(true);
+    setTimeout(() => setPreloaderGone(true), 680);
+  };
+
+  // Opening Kinetic Engineering Showcase Preloader choreography
   useEffect(() => {
-    const t1 = setTimeout(() => setPreloaderDone(true), 980);
-    const t2 = setTimeout(() => setPreloaderGone(true), 1650);
+    const start = performance.now();
+    const totalMs = 2650;
+    const rafTick = setInterval(() => {
+      const elapsed = performance.now() - start;
+      const ratio = Math.min(1, elapsed / totalMs);
+      setPrePct(Math.round(ratio * 100));
+      setPreStep(Math.min(7, Math.floor(ratio * 8)));
+    }, 55);
+    const t1 = setTimeout(() => {
+      setPrePct(100);
+      setPreloaderDone(true);
+    }, totalMs);
+    const t2 = setTimeout(() => setPreloaderGone(true), totalMs + 700);
     return () => {
+      clearInterval(rafTick);
       clearTimeout(t1);
       clearTimeout(t2);
     };
@@ -844,17 +878,108 @@ export function PortfolioApp({ initialLang = "en" }) {
 
   return (
     <main className={`site-shell ${preloaderDone ? "hero-ready" : ""}`} dir={isAr ? "rtl" : "ltr"} lang={lang}>
-      {/* Opening Kinetic Monogram Preloader */}
+      {/* Opening Kinetic Engineering Showcase Preloader */}
       {!preloaderGone && (
-        <div className={`mm-preloader ${preloaderDone ? "is-exit" : ""}`} aria-hidden="true">
-          <div className="mm-pre-core">
-            <div className="mm-pre-ring" />
-            <div className="mm-pre-ring r2" />
-            <img src="/mutasim-monogram.png" alt="" className="mm-pre-logo" width={54} height={54} />
+        <div className={`mm-preloader ${preloaderDone ? "is-exit" : ""}`} role="presentation">
+          {/* Subtle Blueprint Grid + Radial Radar Pulses */}
+          <div className="mm-pre-bg" aria-hidden="true">
+            <div className="mm-pre-grid" />
+            <div className="mm-pre-radar r1" />
+            <div className="mm-pre-radar r2" />
+            <div className="mm-pre-radar r3" />
           </div>
-          <div className="mm-pre-meta">
-            <span>MUTASIM MAKIN · SYSTEMS &amp; AI</span>
-            <div className="mm-pre-bar"><i /></div>
+
+          {/* Skip Button for instant entry */}
+          <button
+            type="button"
+            className="mm-pre-skip"
+            onClick={dismissPreloader}
+            aria-label={isAr ? "تخطي شاشة الترحيب" : "Skip intro"}
+          >
+            {isAr ? "تخطي ↵" : "Skip ↵"}
+          </button>
+
+          {/* Desktop Orbital Showcase Constellation (8 Real Flagship Projects) */}
+          <div className="mm-pre-constellation" aria-hidden="true">
+            <svg className="mm-pre-lines" viewBox="0 0 1200 720" preserveAspectRatio="none">
+              <g stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" opacity="0.22">
+                <line x1="600" y1="360" x2="175" y2="145" />
+                <line x1="600" y1="360" x2="445" y2="105" />
+                <line x1="600" y1="360" x2="755" y2="105" />
+                <line x1="600" y1="360" x2="1025" y2="145" />
+                <line x1="600" y1="360" x2="175" y2="575" />
+                <line x1="600" y1="360" x2="445" y2="615" />
+                <line x1="600" y1="360" x2="755" y2="615" />
+                <line x1="600" y1="360" x2="1025" y2="575" />
+              </g>
+            </svg>
+            {PRELOADER_SHOWCASE.map((item, idx) => (
+              <figure
+                key={item.slot}
+                className={`mm-pre-card ${item.slot} ${preStep === idx ? "is-lit" : ""}`}
+                style={{ "--pre-accent": item.accent, "--pre-delay": `${idx * 75}ms` }}
+              >
+                <div className="mm-pre-card-media">
+                  <img src={item.img} alt={isAr ? item.ar : item.en} loading="eager" />
+                  <span className="mm-pre-sweep" />
+                  <span className="mm-pre-tag">{isAr ? item.tagAr : item.tagEn}</span>
+                </div>
+                <figcaption>
+                  <i className="mm-pre-dot" />
+                  <span>{isAr ? item.ar : item.en}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          {/* Mobile Compact Top Filmstrip */}
+          <div className="mm-pre-strip top" aria-hidden="true">
+            <div className="mm-pre-strip-track">
+              {[...PRELOADER_SHOWCASE.slice(0, 4), ...PRELOADER_SHOWCASE.slice(0, 4)].map((item, i) => (
+                <div key={`t-${i}`} className="mm-pre-mini" style={{ "--pre-accent": item.accent }}>
+                  <img src={item.img} alt="" />
+                  <span>{isAr ? item.ar : item.en}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Central Kinetic Monogram Core */}
+          <div className="mm-pre-center">
+            <div className="mm-pre-core">
+              <div className="mm-pre-ring" />
+              <div className="mm-pre-ring r2" />
+              <div className="mm-pre-ring r3" />
+              <img src="/mutasim-monogram.png" alt="" className="mm-pre-logo" width={58} height={58} />
+            </div>
+            <div className="mm-pre-meta">
+              <strong className="mm-pre-title">
+                {isAr ? "م. معتصم مكين الكامل" : "ENG. MUTASIM MAKIN"}
+              </strong>
+              <span className="mm-pre-sub">
+                {isAr
+                  ? `جاري استعراض: ${PRELOADER_SHOWCASE[preStep]?.ar}`
+                  : `INITIALIZING · ${PRELOADER_SHOWCASE[preStep]?.en.toUpperCase()}`}
+              </span>
+              <div className="mm-pre-bar-row">
+                <div className="mm-pre-bar">
+                  <i style={{ transform: `scaleX(${prePct / 100})` }} />
+                </div>
+                <b className="mm-pre-pct">{prePct}%</b>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Compact Bottom Filmstrip */}
+          <div className="mm-pre-strip bottom" aria-hidden="true">
+            <div className="mm-pre-strip-track reverse">
+              {[...PRELOADER_SHOWCASE.slice(4), ...PRELOADER_SHOWCASE.slice(4)].map((item, i) => (
+                <div key={`b-${i}`} className="mm-pre-mini" style={{ "--pre-accent": item.accent }}>
+                  <img src={item.img} alt="" />
+                  <span>{isAr ? item.ar : item.en}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
