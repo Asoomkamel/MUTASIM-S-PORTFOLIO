@@ -7,12 +7,27 @@ export const GITHUB_PROJECTS = [
     repo: "ayn-al-laith-showcase",
     filterTag: "ai",
     image: "/real-ayn-al-laith.jpg",
-    gallery: ["/real-ayn-al-laith.jpg", "/real-ayn-traffic.jpg", "/real-ayn-proof.jpg", "/real-ayn-search.jpg"],
+    gallery: ["/real-ayn-al-laith.jpg", "/real-ayn-anpr.jpg", "/real-ayn-traffic.jpg", "/real-ayn-proof.jpg"],
     videos: [
       {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith-showcase/main/assets/demo_01_anpr_compound_search.mp4",
+        label: "ANPR License Plate + Vehicle Type & Color Compound Search (HD)",
+        labelAr: "اختبار البحث المركّب بالنوع واللون ورقم اللوحة ANPR (فيديو HD)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith-showcase/main/assets/demo_02_traffic_violations_report.mp4",
+        label: "Automated Traffic Violations & Official Report (HD)",
+        labelAr: "اختبار رصد المخالفات المرورية والتقرير الرسمي (فيديو HD)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith-showcase/main/assets/demo_03_forensic_facility_case.mp4",
+        label: "Industrial Safety & Facility Forensics + Case Manager (HD)",
+        labelAr: "اختبار أمن المنشآت والمستودعات وملف القضية (فيديو HD)",
+      },
+      {
         mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith-showcase/main/assets/ayn_al_laith_full_e2e_demo.mp4",
-        label: "Full Live Dashboard E2E Demo (43s HD · Prompts + Traffic Violations)",
-        labelAr: "عرض حي كامل للداشبورد (43 ثانية HD · البرومتات + رصد المخالفات)",
+        label: "Full Executive SOC Dashboard & Semantic Negation Tour (43s HD)",
+        labelAr: "جولة شاملة في لوحة القيادة والنفي الدلالي (43 ثانية HD)",
       },
     ],
     title: "Ayn Al-Laith Pro (عين الليث) — AI Video Search, Security & Smart Traffic",
