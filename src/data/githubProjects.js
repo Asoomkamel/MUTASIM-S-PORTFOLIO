@@ -4,26 +4,18 @@
 export const GITHUB_PROJECTS = [
   // ── MULTIMODAL VIDEO AI & SMART TRAFFIC ──
   {
-    repo: "ayn-al-laith",
+    repo: "ayn-al-laith-showcase",
     filterTag: "ai",
-    image: "/real-ayn-al-laith.jpg",
-    gallery: ["/real-ayn-al-laith.jpg", "/real-ayn-search.jpg", "/real-ayn-modal.jpg"],
-    videos: [
-      {
-        mp4: "https://raw.githubusercontent.com/Asoomkamel/ayn-al-laith/main/assets/e2e/e2e_real_footage_cuda_demo.mp4",
-        label: "Real-Footage E2E GPU Search Demo (RTX 4060)",
-        labelAr: "عرض اختبار E2E الحقيقي على RTX 4060 CUDA",
-      },
-    ],
-    title: "Ayn Al-Laith Pro v4.0 — AI Video Search & Smart Traffic (AcuSeek + ANPR)",
-    titleAr: "عين الليث v4.0 — منصة البحث الذكي في الفيديو وأمن المنشآت والمرور",
-    category: "Multimodal Video AI & ANPR",
+    image: null,
+    title: "Ayn Al-Laith Pro (عين الليث) — AI Video Search, Security & Smart Traffic",
+    titleAr: "عين الليث Pro — منظومة البحث البصري بالذكاء الاصطناعي وأمن المنشآت والمرور",
+    category: "AI Video Intelligence & Smart Traffic",
     categoryAr: "الذكاء الاصطناعي البصري وأمن المنشآت والمرور",
-    tech: ["YOLO11 + ByteTrack", "Google SigLIP 2", "Qdrant", "ANPR OCR"],
+    tech: ["On-Premises AI", "Arabic & English Search", "Smart Traffic", "SOC Command"],
     description:
-      "On-premises multimodal video search & forensic intelligence platform (AcuSeek alternative) with Arabic/English SigLIP 2, SA-Rerank, NegBench negation, SAHI-Lite, YOLO-World OVD, ANPR OCR & ROI traffic violations on CUDA.",
+      "Vendor-agnostic, 100% on-premises AI video search, digital forensics & smart traffic platform with sub-300ms Arabic dialect/English search, semantic negation, automated traffic violation detection, cross-camera storyline & official case reports.",
     descriptionAr:
-      "منصة محلية مفتوحة المصدر للبحث الذكي في الفيديو وأمن المنشآت والمرور (بديل AcuSeek + ANPR) بـ YOLO11 وByteTrack وGoogle SigLIP 2 بالعربية والإنجليزية وQdrant وقراءة اللوحات ورصد المخالفات على CUDA.",
+      "منظومة ذكاء اصطناعي مستقلة تعمل 100% محلياً للبحث البصري باللغة العربية والإنجليزية (زمن استجابة <300ms) وفهم النفي، ورصد المخالفات المرورية واللوحات، وتتبع الأهداف عبر الكاميرات، وإصدار تقارير القضايا الرسمية.",
   },
   // ── ROBOTICS, DRONES & AUTONOMOUS SYSTEMS ──
   {
