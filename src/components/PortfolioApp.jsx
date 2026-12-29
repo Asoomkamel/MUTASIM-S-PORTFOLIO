@@ -162,8 +162,8 @@ const PROJECTS = [
     categoryAr: "الروبوتات والذكاء الاصطناعي",
     tags: ["robotics", "ai"],
     kicker: "01 / CAPSTONE SYSTEM",
-    image: "/opt-mars-robot.jpg",
-    gallery: ["/opt-mars-robot.jpg", "/opt-mars-dashboard.jpg", "/mars-architecture.png"],
+    image: "/opt-mars-hero-banner.jpg",
+    gallery: ["/opt-mars-hero-banner.jpg", "/opt-mars-robot.jpg", "/opt-mars-dashboard.jpg", "/mars-architecture.png"],
     videos: [
       { id: "1gl5NoJ2DQFWw8pyVy3qDpriZbRH-9m_w", label: "Multi-Agent Navigation Test", labelAr: "اختبار الملاحة المتعددة" },
       { id: "1w_BwCKqQYVkbbFMpG29M60be989f4-x5", label: "Robot Interaction Mode", labelAr: "وضع تفاعل الروبوت" },
@@ -1114,8 +1114,8 @@ export function PortfolioApp({ initialLang = "en" }) {
             </div>
             <div className="hv-media">
               <img
-                src="/opt-mars-robot.jpg"
-                alt="MARS Multi-Agent Robotic System capstone built by Mutasim Makin Alkamil"
+                src="/opt-mars-hero-banner.jpg"
+                alt="MARS Multi-Agent Robotic System (KAMIL-01 & KAMIL-02 with Kinect v1) built by Mutasim Makin Alkamil"
                 fetchPriority="high"
               />
               <div className="hv-scanline" aria-hidden="true" />
