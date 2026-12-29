@@ -21,6 +21,7 @@ import {
   Video,
   X,
 } from "lucide-react";
+import { GITHUB_PROJECTS } from "../data/githubProjects";
 
 function GithubIcon({ size = 16, ...props }) {
   return (
@@ -226,8 +227,8 @@ const PROJECTS = [
     categoryAr: "الذكاء الاصطناعي والبيانات",
     tags: ["ai", "web"],
     kicker: "04 / INTELLIGENCE LAYER",
-    image: "/opt-ai-rag.jpg",
-    gallery: ["/opt-ai-rag.jpg"],
+    image: "/real-rag-ui.jpg",
+    gallery: ["/real-rag-ui.jpg", "/real-rag-ui2.jpg", "/real-local-chatbot.webp"],
     videos: [
       { id: "1E2kif4fAleSxQPrU9RjnaeJDCSGmHBBu", label: "Local AI RAG Chatbot Demo", labelAr: "عرض شاتبوت الذكاء الاصطناعي" },
     ],
@@ -248,8 +249,8 @@ const PROJECTS = [
     categoryAr: "الأنظمة المدمجة والأتمتة",
     tags: ["embedded"],
     kicker: "05 / PHYSICAL COMPUTING",
-    image: "/proj-fuel-machine.jpg",
-    gallery: ["/proj-fuel-machine.jpg", "/proj-robotic-arm.jpg", "/proj-solar-tracker.jpg"],
+    image: "/real-fuel-iot.jpg",
+    gallery: ["/real-fuel-iot.jpg", "/real-robotic-arm.jpg", "/real-solar-tracker.jpg", "/real-airport-plc.jpg"],
     videos: [
       { id: "1kZplOqTP3Qt6xMVKvH-_tCRyLZQGjJ4M", label: "Automated Fuel-Filling Machine", labelAr: "محطة الوقود المؤتمتة" },
       { id: "12_dRzJYfKY42lxWIlB0YwjpPFPRo-sfP", label: "6-DOF Robotic Arm Demo", labelAr: "الذراع الروبوتية 6 محاور" },
@@ -263,182 +264,6 @@ const PROJECTS = [
       "سلسلة مشاريع هندسية في الأنظمة المدمجة والأتمتة تشمل روبوتات micro-ROS، برمجة Siemens PLC، محطة وقود ذكية، متتبع شمسي، وذراع روبوتية.",
     stack: ["C++", "ESP32", "Arduino", "Siemens TIA Portal", "MQTT", "SolidWorks"],
     repoUrl: "https://github.com/Asoomkamel/Automated-Fuel-Filling-Machine-Unified",
-  },
-];
-
-const GITHUB_PROJECTS = [
-  {
-    repo: "aerovtol-sar-showcase",
-    image: "/opt-aerovtol-sar.jpg",
-    gallery: ["/opt-aerovtol-sar.jpg", "/opt-aerovtol-takeoff.jpg", "/opt-aerovtol-land.jpg"],
-    videos: [
-      {
-        mp4: "https://raw.githubusercontent.com/Asoomkamel/aerovtol-sar-showcase/main/assets/videos/s1_gazebo_takeoff_transition_1x.mp4",
-        label: "VTOL Takeoff & Transition (1× HD)",
-        labelAr: "الإقلاع العمودي والانتقال (1× HD)",
-      },
-      {
-        mp4: "https://raw.githubusercontent.com/Asoomkamel/aerovtol-sar-showcase/main/assets/videos/s2_gazebo_apriltag_precision_land_1x.mp4",
-        label: "8 mm AprilTag Precision Landing",
-        labelAr: "الهبوط البصري الدقيق 8 mm",
-      },
-    ],
-    title: "AeroVTOL SAR — Hybrid VTOL QuadPlane UAV",
-    category: "Drones & Autonomous AI",
-    tech: ["ROS 2 Jazzy", "ArduPilot 4.6", "YOLOv8-VisDrone", "8mm AprilTag"],
-    description: "Autonomous Hybrid VTOL Search & Rescue UAV with BoT-SORT + Unicycle UKF, 18 Hz HITL GCS, 8 mm precision landing & 17 applied papers.",
-  },
-  {
-    repo: "kinect-v1-hospital-robot-showcase",
-    image: "/opt-kinect-hospital.jpg",
-    gallery: ["/opt-kinect-hospital.jpg", "/opt-kinect-live.jpg", "/opt-kinect-pose.jpg"],
-    videos: [
-      {
-        mp4: "https://raw.githubusercontent.com/Asoomkamel/kinect-v1-hospital-robot-showcase/main/assets/videos/hospital_robot_demo_pro.mp4",
-        label: "Hospital Robot Demo (ROS 2)",
-        labelAr: "عرض روبوت المستشفى (ROS 2)",
-      },
-      {
-        mp4: "https://raw.githubusercontent.com/Asoomkamel/kinect-v1-hospital-robot-showcase/main/assets/videos/physical_kinect_live_demo.mp4",
-        label: "Physical Kinect v1 Live 3D",
-        labelAr: "عرض Kinect v1 الفعلي الحي",
-      },
-    ],
-    title: "Kinect v1 AI — Human-Aware Hospital Robot",
-    category: "Healthcare Robotics",
-    tech: ["ROS 2 Humble", "YOLO11n-Pose", "3D Kalman MOT", "TTC Social Nav"],
-    description: "6-layer human-aware autonomous hospital robot with custom 30 Hz Kinect v1 driver, MOTA 0.8897, Precision 98.27% & 32/32 passing tests.",
-  },
-  {
-    repo: "mars-ros2-research-paper",
-    image: "/opt-mars-robot.jpg",
-    title: "MARS Peer-Reviewed Research Paper (USTJET · DOI: 10.59222/ustjet.4.2.3)",
-    category: "Published Research",
-    tech: ["ROS 2", "YOLOv8 RGB-D", "ESP32 FreeRTOS", "DOI"],
-    description: "First-author peer-reviewed paper in USTJET Vol. 4(2), pp. 39–68 (2026): 100% sim / 89% physical success, 0 collisions, p=0.038.",
-  },
-  {
-    repo: "suhob-ecommerce-architecture",
-    image: "/opt-suhob-erp.jpg",
-    title: "Suhob E-Commerce Platform — Architecture Case Study",
-    category: "E-Commerce & FinTech",
-    tech: ["Nuxt 3 SSR", "Laravel 10", "Vue 3", "SEO/GEO"],
-    description: "Headless Saudi e-commerce architecture with 6+ FinTech/BNPL gateways, 99% latency reduction (27.2s→229ms), and Dual CAPI/GEO.",
-  },
-  {
-    repo: "field-service-erp-",
-    image: "/proj-security-erp.jpg",
-    title: "Field Service & Multi-Branch Operations ERP",
-    category: "Enterprise ERP",
-    tech: [".NET 10", "PostgreSQL 18", "React Native", "SignalR"],
-    description: "4-app enterprise ERP with 57 zero-downtime migration phases, Offline-First SQLite v29 Sync Outbox, and SoD financial governance.",
-  },
-  {
-    repo: "enterprise-ai-erp-omnichannel-architecture",
-    image: "/opt-ai-rag.jpg",
-    title: "Enterprise AI Operations — Omnichannel Agent & MCP",
-    category: "AI Agents & ERP",
-    tech: ["MCP Server", "Hybrid LLM", "OWASP LLM", "WhatsApp API"],
-    description: "Autonomous 24/7 WhatsApp/Voice AI agent with lifelong customer memory, HITL ERP auto-drafting, and 45/45 verified scenarios.",
-  },
-  {
-    repo: "MARS-Multi-Agent-Robotic-System",
-    image: "/opt-mars-robot.jpg",
-    gallery: ["/opt-mars-robot.jpg", "/opt-mars-dashboard.jpg", "/mars-architecture.png"],
-    videos: [
-      { id: "1gl5NoJ2DQFWw8pyVy3qDpriZbRH-9m_w", label: "Multi-Agent Navigation Test", labelAr: "اختبار الملاحة المتعددة" },
-      { id: "1w_BwCKqQYVkbbFMpG29M60be989f4-x5", label: "Robot Interaction Mode", labelAr: "وضع تفاعل الروبوت" },
-      { id: "1nJKNPv1eblrQK7WEjY_0S493wu484fjA", label: "RFID Technology Test", labelAr: "اختبار تقنية RFID" },
-    ],
-    title: "MARS — Multi-Agent Robotic System",
-    category: "Robotics & AI",
-    tech: ["ROS 2", "Nav2", "YOLOv8", "ESP32"],
-    description: "Multi-robot logistics platform with AI perception and real-time control.",
-  },
-  {
-    repo: "security-erp-typescript-",
-    image: "/proj-security-erp.jpg",
-    title: "Security ERP — Bilingual Arabic/English ERP",
-    category: "Enterprise ERP",
-    tech: ["TypeScript", "Supabase", "RTL", "Auth"],
-    description: "Bilingual enterprise resource planning system for security operations, HR, contracts, and payroll.",
-  },
-  {
-    repo: "Automated-Fuel-Filling-Machine-Unified",
-    image: "/proj-fuel-machine.jpg",
-    videos: [{ id: "1kZplOqTP3Qt6xMVKvH-_tCRyLZQGjJ4M", label: "Live Hardware Demo", labelAr: "عرض التشغيل الفعلي" }],
-    title: "Automated Fuel Filling Machine",
-    category: "Industrial Automation",
-    tech: ["Arduino", "LabVIEW", "RFID", "PID"],
-    description: "IoT-integrated fuel dispensing system with smart monitoring.",
-  },
-  {
-    repo: "Robotic-Arm-with-Smartphone-Control",
-    image: "/proj-robotic-arm.jpg",
-    videos: [{ id: "12_dRzJYfKY42lxWIlB0YwjpPFPRo-sfP", label: "6-DOF Robotic Arm Demo", labelAr: "عرض الذراع الروبوتية" }],
-    title: "Robotic Arm with Smartphone Control",
-    category: "Robotics & Embedded",
-    tech: ["Arduino", "Servo", "Bluetooth", "CAD"],
-    description: "A multi-joint robotic arm designed for smartphone-controlled movement.",
-  },
-  {
-    repo: "image-captioning-project-with-pytorch-",
-    image: "/proj-pytorch-captioning.jpg",
-    title: "PyTorch Image Captioning",
-    category: "Deep Learning",
-    tech: ["PyTorch", "CNN", "NLP", "OpenCV"],
-    description: "Deep learning neural network generating descriptive natural captions from complex images.",
-  },
-  {
-    repo: "Local-AI-RAG-Chatbot",
-    image: "/opt-ai-rag.jpg",
-    videos: [{ id: "1E2kif4fAleSxQPrU9RjnaeJDCSGmHBBu", label: "RAG Chatbot Live Demo", labelAr: "عرض الشاتبوت المباشر" }],
-    title: "Local AI RAG Chatbot",
-    category: "AI & Data",
-    tech: ["Python", "FastAPI", "ChromaDB", "Ollama"],
-    description: "Private document Q&A system with local inference and semantic retrieval.",
-  },
-  {
-    repo: "ESP32-microROS-Mobile-Robot",
-    image: "/opt-mars-dashboard.jpg",
-    videos: [{ id: "1nJKNPv1eblrQK7WEjY_0S493wu484fjA", label: "RFID & micro-ROS Test", labelAr: "اختبار RFID و micro-ROS" }],
-    title: "ESP32 micro-ROS Mobile Robot",
-    category: "Embedded Robotics",
-    tech: ["ESP32", "micro-ROS", "FreeRTOS", "C++"],
-    description: "Differential-drive robot with encoder odometry and RFID integration.",
-  },
-  {
-    repo: "forest-fire-prediction",
-    image: "/proj-forest-fire.jpg",
-    title: "Forest Fire Prediction Pipeline",
-    category: "ML & APIs",
-    tech: ["Python", "Scikit-Learn", "Flask", "PostgreSQL"],
-    description: "End-to-end predictive machine learning pipeline with automated preprocessing and web API.",
-  },
-  {
-    repo: "dual-axis-solar-tracker-arduino-esp8266",
-    image: "/proj-solar-tracker.jpg",
-    videos: [{ id: "1-hMHNcXQQwbJA4C68-uWunwjya-c2PKr", label: "Solar Tracking Live Demo", labelAr: "عرض التتبع الشمسي الفعلي" }],
-    title: "Dual-Axis Solar Tracker",
-    category: "Embedded Systems",
-    tech: ["Arduino", "ESP8266", "RemoteXY"],
-    description: "Wi-Fi connected solar tracking prototype with remote monitoring.",
-  },
-  {
-    repo: "airport-lighting-simulation-arduino-plc",
-    image: "/proj-airport-plc.jpg",
-    title: "Airport Runway Lighting",
-    category: "Control Systems",
-    tech: ["Arduino", "Siemens PLC", "TIA Portal"],
-    description: "Six-zone runway lighting simulation with PWM dimming and sensing.",
-  },
-  {
-    repo: "Hospital-management-system-with-Java-Data-structure-and-Algorithm-main",
-    image: "/proj-hospital-java.jpg",
-    title: "Hospital Management System",
-    category: "Software Engineering",
-    tech: ["Java", "DSA", "Algorithms"],
-    description: "Desktop hospital workflow system for doctors, patients, and appointments.",
   },
 ];
 
@@ -525,7 +350,7 @@ const COPY = {
       { target: 1, prefix: "0", suffix: "", label: "1st in Class · 4 Years (90%)" },
       { target: 6, prefix: "0", suffix: "", label: "Coordinated Autonomous Robots" },
       { target: 5500, prefix: "", suffix: "+", label: "ERP Catalog Items Managed" },
-      { target: 11, prefix: "", suffix: "+", label: "Public Engineering Repositories" },
+      { target: 35, prefix: "", suffix: "+", label: "Public Engineering Repositories" },
     ],
     workIndex: "01",
     workLabel: "Featured Systems",
@@ -602,7 +427,7 @@ const COPY = {
       { target: 1, prefix: "0", suffix: "", label: "الأول على الدفعة · 4 سنوات (90%)" },
       { target: 6, prefix: "0", suffix: "", label: "روبوتات ذاتية الحركة متزامنة" },
       { target: 5500, prefix: "", suffix: "+", label: "منتج مُدار في منظومة ERP" },
-      { target: 11, prefix: "", suffix: "+", label: "مستودعاً هندسياً على GitHub" },
+      { target: 35, prefix: "", suffix: "+", label: "مستودعاً هندسياً على GitHub" },
     ],
     workIndex: "01",
     workLabel: "المشاريع المختارة",
@@ -721,6 +546,7 @@ export function PortfolioApp({ initialLang = "en" }) {
   const [lang, setLang] = useState(initialLang);
   const [theme, setTheme] = useState("light");
   const [filter, setFilter] = useState("all");
+  const [ghFilter, setGhFilter] = useState("all");
   const [selected, setSelected] = useState(null);
   const [modalImage, setModalImage] = useState(null);
   const [modalVideo, setModalVideo] = useState(null);
@@ -746,6 +572,11 @@ export function PortfolioApp({ initialLang = "en" }) {
   const visibleProjects = useMemo(
     () => (filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.tags.includes(filter))),
     [filter]
+  );
+
+  const visibleGithubProjects = useMemo(
+    () => (ghFilter === "all" ? GITHUB_PROJECTS : GITHUB_PROJECTS.filter((p) => p.filterTag === ghFilter)),
+    [ghFilter]
   );
 
   // Opening Preloader choreography
@@ -819,7 +650,7 @@ export function PortfolioApp({ initialLang = "en" }) {
       revObs.disconnect();
       clearTimeout(sweep);
     };
-  }, [filter, lang]);
+  }, [filter, ghFilter, lang]);
 
   // Close modal on Escape
   useEffect(() => {
@@ -915,13 +746,16 @@ export function PortfolioApp({ initialLang = "en" }) {
     openProject(
       {
         title: gh.title,
-        titleAr: gh.title,
-        kicker: `GITHUB // ${gh.category.toUpperCase()}`,
+        titleAr: gh.titleAr || gh.title,
+        kicker: isAr
+          ? `GITHUB // ${gh.categoryAr || gh.category}`
+          : `GITHUB // ${gh.category.toUpperCase()}`,
+        repo: gh.repo,
         image: gh.image,
-        gallery: gh.gallery || [gh.image],
+        gallery: gh.gallery || (gh.image ? [gh.image] : []),
         videos: gh.videos || [],
         description: gh.description,
-        descriptionAr: gh.description,
+        descriptionAr: gh.descriptionAr || gh.description,
         outcome: `Public Repository · ${gh.tech.join(" · ")}`,
         outcomeAr: `مستودع مفتوح · ${gh.tech.join(" · ")}`,
         stack: gh.tech,
@@ -1254,11 +1088,44 @@ export function PortfolioApp({ initialLang = "en" }) {
           desc={t.ghDesc}
         />
 
+        <div className="filter-row km-reveal">
+          <span className="filter-count" dir="ltr">
+            VAULT / {visibleGithubProjects.length.toString().padStart(2, "0")} OF {GITHUB_PROJECTS.length} REPOS
+          </span>
+          <div className="filter-pills">
+            {(isAr
+              ? [
+                  ["all", `الكل (${GITHUB_PROJECTS.length})`],
+                  ["robotics", "الروبوتات والدرونز"],
+                  ["enterprise", "ERP والمتاجر والويب"],
+                  ["ai", "الذكاء الاصطناعي"],
+                  ["embedded", "المدمجة و PLC"],
+                ]
+              : [
+                  ["all", `All (${GITHUB_PROJECTS.length})`],
+                  ["robotics", "Robotics & Drones"],
+                  ["enterprise", "ERP, E-Commerce & Web"],
+                  ["ai", "AI & Data Science"],
+                  ["embedded", "Embedded & PLC"],
+                ]
+            ).map(([key, label]) => (
+              <button
+                type="button"
+                className={ghFilter === key ? "active" : ""}
+                key={key}
+                onClick={() => setGhFilter(key)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="github-projects-grid">
-          {GITHUB_PROJECTS.map((project, idx) => (
+          {visibleGithubProjects.map((project, idx) => (
             <article
               className="github-project-card km-reveal"
-              style={{ "--km-delay": `${Math.min((idx % 3) * 80, 240)}ms` }}
+              style={{ "--km-delay": `${Math.min((idx % 3) * 60, 180)}ms` }}
               key={project.repo}
               onClick={() => openGithubProject(project)}
               onPointerMove={handleCardSpotlight}
@@ -1266,12 +1133,25 @@ export function PortfolioApp({ initialLang = "en" }) {
               onKeyDown={(e) => e.key === "Enter" && openGithubProject(project)}
             >
               <div className="github-project-image">
-                <img
-                  src={project.image}
-                  alt={`${project.title} by Mutasim Makin Alkamil`}
-                  loading="lazy"
-                  decoding="async"
-                />
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={`${isAr ? project.titleAr : project.title} — Mutasim Makin Alkamil`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div className="gh-code-poster" aria-hidden="true">
+                    <div className="gh-cp-dots"><i /><i /><i /></div>
+                    <span className="gh-cp-cat">{isAr ? project.categoryAr : project.category}</span>
+                    <code className="gh-cp-slug" dir="ltr">Asoomkamel / {project.repo}</code>
+                    <div className="gh-cp-tags">
+                      {project.tech.slice(0, 3).map((tg) => (
+                        <span key={tg}>{tg}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 {project.videos && project.videos.length > 0 && (
                   <span className="video-badge gh-vbadge">
                     <Play size={11} fill="currentColor" />
@@ -1289,9 +1169,11 @@ export function PortfolioApp({ initialLang = "en" }) {
                 </a>
               </div>
               <div className="github-project-body">
-                <span className="github-project-category">{project.category}</span>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
+                <span className="github-project-category">
+                  {isAr ? project.categoryAr : project.category}
+                </span>
+                <h3>{isAr ? project.titleAr : project.title}</h3>
+                <p>{isAr ? project.descriptionAr : project.description}</p>
                 <div className="stack-pills compact">
                   {project.tech.map((tag) => (
                     <span key={tag}>{tag}</span>
@@ -1589,8 +1471,21 @@ export function PortfolioApp({ initialLang = "en" }) {
                       allowFullScreen
                     />
                   )
+                ) : modalImage || selected.image ? (
+                  <img src={modalImage || selected.image} alt={isAr ? selected.titleAr : selected.title} />
                 ) : (
-                  <img src={modalImage || selected.image} alt={selected.title} />
+                  <div className="gh-code-poster modal-code-poster">
+                    <div className="gh-cp-dots"><i /><i /><i /></div>
+                    <span className="gh-cp-cat">{selected.kicker}</span>
+                    <code className="gh-cp-slug" dir="ltr">
+                      github.com/Asoomkamel/{selected.repo || ""}
+                    </code>
+                    <div className="gh-cp-tags">
+                      {(selected.stack || []).map((tg) => (
+                        <span key={tg}>{tg}</span>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
 
