@@ -1251,6 +1251,28 @@ export function PortfolioApp({ initialLang = "en" }) {
             <span className="pulse-dot" />
             <span>Laravel · Nuxt · ROS 2 · AI</span>
           </div>
+
+          {/* Floating Hexagonal Hardware Project Satellites (Pure Visuals — No Captions) */}
+          <div className="hv-hex-halo" aria-hidden="true">
+            {[
+              { img: "/real-robotic-arm.jpg", cls: "h1", accent: "#f59e0b", delay: "0s" },
+              { img: "/opt-aerovtol-sar.jpg", cls: "h2", accent: "#6366f1", delay: "-1.4s" },
+              { img: "/real-solar-tracker.jpg", cls: "h3", accent: "#eab308", delay: "-2.8s" },
+              { img: "/real-fuel-iot.jpg", cls: "h4", accent: "#14b8a6", delay: "-0.9s" },
+              { img: "/real-electrical-machinery.jpg", cls: "h5", accent: "#ec4899", delay: "-2.2s" },
+              { img: "/opt-kinect-hospital.jpg", cls: "h6", accent: "#0ea5e9", delay: "-3.5s" },
+            ].map((hex) => (
+              <div
+                key={hex.cls}
+                className={`hv-hex-sat ${hex.cls}`}
+                style={{ "--hex-accent": hex.accent, "--hex-delay": hex.delay }}
+              >
+                <div className="hv-hex-frame">
+                  <img src={hex.img} alt="" loading="eager" />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

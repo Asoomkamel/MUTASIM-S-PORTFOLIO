@@ -1059,6 +1059,83 @@ html[data-theme="light"] .hv-topbar { background: rgba(241, 245, 249, 0.85); }
   50%      { transform: translateY(-7px); }
 }
 
+/* Floating Hexagonal Hardware Project Satellites around Hero MARS Card */
+.hv-hex-halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.hv-hex-sat {
+  position: absolute;
+  pointer-events: auto;
+  filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.22));
+  animation: hvHexFloat 5.2s ease-in-out var(--hex-delay, 0s) infinite;
+  transition: filter 0.3s ease, z-index 0.1s;
+}
+.hv-hex-sat:hover {
+  z-index: 12;
+  filter: drop-shadow(0 0 18px var(--hex-accent, #0ea5e9)) drop-shadow(0 16px 26px rgba(15, 23, 42, 0.28));
+}
+.hv-hex-frame {
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  background: linear-gradient(145deg, #ffffff 15%, var(--hex-accent, #0ea5e9) 100%);
+  transition: transform 0.32s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+[data-theme="dark"] .hv-hex-frame {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 10%, var(--hex-accent, #38bdf8) 100%);
+}
+.hv-hex-sat:hover .hv-hex-frame {
+  transform: scale(1.18) rotate(3deg);
+}
+.hv-hex-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  background: #0f172a;
+}
+
+/* 6 Balanced Orbital Positions Flanking the MARS Card */
+.hv-hex-sat.h1 { width: 68px; height: 76px; top: 8%;    inset-inline-start: -34px; }
+.hv-hex-sat.h2 { width: 78px; height: 88px; top: 38%;   inset-inline-start: -46px; }
+.hv-hex-sat.h3 { width: 64px; height: 72px; bottom: 16%; inset-inline-start: -30px; }
+.hv-hex-sat.h4 { width: 68px; height: 76px; top: 15%;   inset-inline-end: -34px; }
+.hv-hex-sat.h5 { width: 76px; height: 86px; top: 44%;   inset-inline-end: -44px; }
+.hv-hex-sat.h6 { width: 66px; height: 74px; bottom: 8%; inset-inline-end: -30px; }
+
+@keyframes hvHexFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-9px); }
+}
+
+@media (max-width: 1060px) {
+  .hv-hex-halo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .hv-hex-sat,
+  .hv-hex-sat.h1,
+  .hv-hex-sat.h2,
+  .hv-hex-sat.h3,
+  .hv-hex-sat.h4,
+  .hv-hex-sat.h5,
+  .hv-hex-sat.h6 {
+    position: static;
+    width: 54px;
+    height: 60px;
+  }
+}
+
 /* --------------------------------------------------------------------------
    PROOF METRICS STRIP & INFINITE TECH MARQUEE
    -------------------------------------------------------------------------- */
