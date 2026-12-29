@@ -6,7 +6,8 @@ export const GITHUB_PROJECTS = [
   {
     repo: "ayn-al-laith",
     filterTag: "ai",
-    image: null,
+    image: "/real-ayn-al-laith.jpg",
+    gallery: ["/real-ayn-al-laith.jpg"],
     title: "Ayn Al-Laith Pro v4.0 — AI Video Search & Smart Traffic (AcuSeek + ANPR)",
     titleAr: "عين الليث v4.0 — منصة البحث الذكي في الفيديو وأمن المنشآت والمرور",
     category: "Multimodal Video AI & ANPR",
