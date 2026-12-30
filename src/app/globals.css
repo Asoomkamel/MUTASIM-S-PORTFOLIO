@@ -3173,3 +3173,726 @@ html[data-theme="light"] .contact-loc { color: #475569; background: rgba(241, 24
   display: inline-block;
   animation: laithHoverFlight 2.6s ease-in-out infinite;
 }
+
+/* ==========================================================================
+   ACADEMIC JOURNEY CTA BUTTON & LEFT SLIDE-OVER DRAWER
+   ========================================================================== */
+.button-academic {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #92400e 0%, #d97706 52%, #b45309 100%);
+  color: #ffffff;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 10px 26px -10px rgba(217, 119, 6, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.button-academic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 48%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.button-academic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -10px rgba(217, 119, 6, 0.7), 0 0 0 2px rgba(251, 191, 36, 0.35);
+  color: #ffffff;
+}
+.button-academic:hover::after {
+  transform: translateX(130%);
+}
+[data-theme="dark"] .button-academic {
+  background: linear-gradient(135deg, #b45309 0%, #f59e0b 52%, #d97706 100%);
+  color: #090d16;
+  font-weight: 700;
+  border-color: rgba(253, 224, 71, 0.65);
+  box-shadow: 0 12px 30px -10px rgba(245, 158, 11, 0.55);
+}
+[data-theme="dark"] .button-academic:hover {
+  color: #090d16;
+}
+.acad-btn-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  color: inherit;
+  letter-spacing: 0.02em;
+}
+[data-theme="dark"] .acad-btn-badge {
+  background: rgba(9, 13, 22, 0.16);
+}
+
+.hv-float-chip.chip-clickable {
+  cursor: pointer;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  font-family: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.hv-float-chip.chip-clickable:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: rgba(245, 158, 11, 0.75);
+  box-shadow: 0 14px 32px -10px rgba(217, 119, 6, 0.42);
+}
+
+.journey-academic-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(14, 165, 233, 0.06));
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+[data-theme="dark"] .journey-academic-cta {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.75));
+  border-color: rgba(251, 191, 36, 0.28);
+}
+.journey-academic-cta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.journey-academic-cta-copy strong {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.journey-academic-cta-copy span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Frosted Backdrop */
+.acad-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  background: rgba(5, 9, 18, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.38s ease;
+}
+.acad-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Left Slide-Over Drawer (Always Slides from Left) */
+.acad-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(880px, 95vw);
+  z-index: 330;
+  display: flex;
+  flex-direction: column;
+  background: #0b1120;
+  color: #f8fafc;
+  border-right: 1px solid rgba(251, 191, 36, 0.24);
+  box-shadow: 24px 0 80px rgba(0, 0, 0, 0.58);
+  transform: translateX(-104%);
+  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  overflow: hidden;
+}
+.acad-drawer.is-open {
+  transform: translateX(0);
+}
+
+/* Sticky Top Header */
+.acad-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(180deg, #111a2e 0%, #0d1424 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  flex-shrink: 0;
+  z-index: 20;
+}
+.acad-head-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.acad-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(217, 119, 6, 0.12));
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  color: #fbbf24;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.22);
+}
+.acad-head-title h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+.acad-head-title p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+.acad-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.acad-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-size: 0.77rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.acad-pill-btn:hover {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(251, 191, 36, 0.65);
+  color: #fde68a;
+  transform: translateY(-1px);
+}
+.acad-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.acad-close-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #ffffff;
+}
+
+/* Scrollable Drawer Body */
+.acad-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(251, 191, 36, 0.42) rgba(15, 23, 42, 0.6);
+}
+.acad-body::-webkit-scrollbar {
+  width: 8px;
+}
+.acad-body::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+.acad-body::-webkit-scrollbar-thumb {
+  background: rgba(251, 191, 36, 0.35);
+  border-radius: 999px;
+}
+.acad-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(251, 191, 36, 0.6);
+}
+
+/* SECTION 1: 5 ANIMATED HONOR SHIELDS GALLERY */
+.acad-shields-section {
+  position: relative;
+  padding: 22px 20px 26px;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(245, 158, 11, 0.16), transparent 68%),
+    linear-gradient(180deg, #0d1527 0%, #090e1a 100%);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+}
+.acad-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.acad-kicker {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 4px;
+}
+.acad-section-head h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.acad-hint {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.acad-shields-stage {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  perspective: 1000px;
+}
+.acad-shield-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 7px;
+  border-radius: 15px;
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.92));
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  color: inherit;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s ease;
+}
+.acad-drawer.is-open .acad-shield-card {
+  animation: acadShieldReveal 0.58s cubic-bezier(0.16, 1, 0.3, 1) calc(140ms + var(--sh-delay, 0ms)) backwards;
+}
+@keyframes acadShieldReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.9) rotateY(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateY(0deg);
+  }
+}
+.acad-drawer.is-open .acad-shield-card:hover {
+  transform: translateY(-7px) scale(1.035);
+  border-color: rgba(251, 191, 36, 0.75);
+  box-shadow: 0 20px 38px -12px rgba(245, 158, 11, 0.36), 0 0 0 1px rgba(253, 224, 71, 0.3);
+  z-index: 4;
+}
+.acad-shield-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #070b14;
+}
+.acad-shield-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.acad-shield-card:hover .acad-shield-frame img {
+  transform: scale(1.07);
+}
+
+/* Golden Diagonal Metallic Sheen Sweep */
+.acad-shield-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    transparent 24%,
+    rgba(254, 240, 138, 0.32) 48%,
+    rgba(255, 255, 255, 0.45) 51%,
+    transparent 74%
+  );
+  transform: translateX(-145%);
+  pointer-events: none;
+}
+.acad-drawer.is-open .acad-shield-sheen {
+  animation: acadShieldSweep 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: calc(650ms + var(--sh-delay, 0ms));
+}
+.acad-shield-card:hover .acad-shield-sheen {
+  animation: none;
+  transform: translateX(145%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes acadShieldSweep {
+  0%, 72% {
+    transform: translateX(-145%);
+  }
+  92%, 100% {
+    transform: translateX(145%);
+  }
+}
+
+.acad-shield-rank {
+  position: absolute;
+  top: 7px;
+  inset-inline-start: 7px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  background: rgba(9, 13, 22, 0.8);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  backdrop-filter: blur(6px);
+  letter-spacing: 0.01em;
+}
+.acad-zoom-hint {
+  position: absolute;
+  bottom: 7px;
+  inset-inline-end: 7px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 13, 22, 0.78);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.acad-shield-card:hover .acad-zoom-hint {
+  opacity: 1;
+  transform: scale(1);
+}
+.acad-shield-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 4px 3px;
+}
+.acad-shield-year {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #fbbf24;
+  opacity: 0.92;
+}
+.acad-shield-meta strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.3;
+}
+.acad-shield-meta small {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+
+/* SECTION 2: CONTINUOUS ZERO-GAP PDF CERTIFICATE STREAM */
+.acad-pdf-section {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  background: #090d16;
+}
+.acad-pdf-sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: rgba(11, 17, 32, 0.93);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+}
+.acad-pdf-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fde68a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.acad-pdf-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.acad-pdf-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.acad-pdf-current {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #38bdf8;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+.acad-pdf-counter {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #0b1120;
+  background: #fbbf24;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* ZERO-GAP SEAMLESS PDF STACK */
+.acad-pdf-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+  background: #090d16;
+}
+.acad-pdf-page {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0;
+  line-height: 0;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.acad-pdf-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  vertical-align: top;
+}
+.acad-page-hover-tag {
+  position: absolute;
+  bottom: 12px;
+  inset-inline-start: 14px;
+  inset-inline-end: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(9, 13, 22, 0.84);
+  border: 1px solid rgba(251, 191, 36, 0.38);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  pointer-events: none;
+}
+.acad-page-hover-tag span:first-child {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: #fbbf24;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.acad-pdf-page:hover .acad-page-hover-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FULLSCREEN ZOOM LIGHTBOX */
+.acad-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 410;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(3, 6, 14, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: acadFadeIn 0.22s ease;
+}
+@keyframes acadFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.acad-lb-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 94vw;
+  max-height: 92vh;
+}
+.acad-lb-inner img {
+  display: block;
+  max-width: min(1080px, 88vw);
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+}
+.acad-lb-close {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 420;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.acad-lb-close:hover {
+  background: rgba(239, 68, 68, 0.82);
+  transform: scale(1.06);
+}
+.acad-lb-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: rgba(15, 23, 42, 0.86);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 420;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.acad-lb-nav.prev {
+  left: 18px;
+}
+.acad-lb-nav.next {
+  right: 18px;
+}
+.acad-lb-nav:hover {
+  background: rgba(245, 158, 11, 0.9);
+  border-color: #fde68a;
+  color: #0b1120;
+  transform: translateY(-50%) scale(1.08);
+}
+.acad-lb-caption {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+.acad-lb-idx {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+.acad-lb-caption strong {
+  font-size: 0.9rem;
+  color: #f8fafc;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 820px) {
+  .acad-drawer {
+    width: 100vw;
+  }
+  .acad-shields-stage {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .acad-pill-btn span {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .acad-header {
+    padding: 12px 14px;
+  }
+  .acad-shields-section {
+    padding: 16px 14px 20px;
+  }
+  .acad-shields-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .acad-pdf-sticky-bar {
+    padding: 9px 14px;
+  }
+  .acad-lb-nav.prev {
+    left: 8px;
+  }
+  .acad-lb-nav.next {
+    right: 8px;
+  }
+}
+

@@ -13,6 +13,7 @@ import {
   ExternalLink,
   GitBranch,
   Globe2,
+  GraduationCap,
   Mail,
   MapPin,
   Menu,
@@ -27,6 +28,7 @@ import {
   X,
 } from "lucide-react";
 import { GITHUB_PROJECTS } from "../data/githubProjects";
+import AcademicJourneyDrawer from "./AcademicJourneyDrawer";
 
 function GithubIcon({ size = 16, ...props }) {
   return (
@@ -706,6 +708,7 @@ export function PortfolioApp({ initialLang = "en" }) {
   const [laithInput, setLaithInput] = useState("");
   const [laithBusy, setLaithBusy] = useState(false);
   const [laithMsgs, setLaithMsgs] = useState([]);
+  const [academicOpen, setAcademicOpen] = useState(false);
   const laithEndRef = useRef(null);
 
   const t = COPY[lang];
@@ -1221,6 +1224,15 @@ export function PortfolioApp({ initialLang = "en" }) {
               <span>{t.exploreWork}</span>
               <ArrowUpRight size={16} />
             </a>
+            <button
+              type="button"
+              className="button button-academic"
+              onClick={() => setAcademicOpen(true)}
+            >
+              <GraduationCap size={17} />
+              <span>{isAr ? "شاهد مسيرتي الأكاديمية" : "View My Academic Journey"}</span>
+              <span className="acad-btn-badge" dir="ltr">5 · 23</span>
+            </button>
             <a className="button button-wa" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
               <WhatsappIcon size={17} />
               <span>{isAr ? "واتساب مباشر" : "WhatsApp"}</span>
@@ -1270,10 +1282,15 @@ export function PortfolioApp({ initialLang = "en" }) {
             </div>
           </div>
 
-          <div className="hv-float-chip chip-a">
+          <button
+            type="button"
+            className="hv-float-chip chip-a chip-clickable"
+            onClick={() => setAcademicOpen(true)}
+            title={isAr ? "اضغط لمشاهدة المسيرة الأكاديمية والدروع والشهادات" : "Click to open Academic Journey drawer"}
+          >
             <Sparkles size={14} />
             <span>{isAr ? "الأول على الدفعة · 90%" : "1st in Class · 90%"}</span>
-          </div>
+          </button>
           <div className="hv-float-chip chip-b">
             <span className="pulse-dot" />
             <span>Laravel · Nuxt · ROS 2 · AI</span>
@@ -1612,6 +1629,30 @@ export function PortfolioApp({ initialLang = "en" }) {
           titleEm={t.jnTitleEm}
           desc={t.jnDesc}
         />
+
+        <div className="journey-academic-cta km-reveal">
+          <div className="journey-academic-cta-copy">
+            <strong>
+              {isAr
+                ? "أرشيف التفوق الأكاديمي الموثّق (2009 – 2026)"
+                : "Verified Academic Honor Archive (2009 – 2026)"}
+            </strong>
+            <span>
+              {isAr
+                ? "استعرض الدروع الخمسة وكامل الشهادات الدراسية والجامعية والمهنية بترتيب زمني متصل."
+                : "Explore all 5 honor shields and 23 academic & professional certificates in seamless chronological order."}
+            </span>
+          </div>
+          <button
+            type="button"
+            className="button button-academic"
+            onClick={() => setAcademicOpen(true)}
+          >
+            <GraduationCap size={17} />
+            <span>{isAr ? "شاهد مسيرتي الأكاديمية" : "View My Academic Journey"}</span>
+            <span className="acad-btn-badge" dir="ltr">5 · 23</span>
+          </button>
+        </div>
 
         <div className="timeline-track">
           <div className="timeline-beam" aria-hidden="true" />
@@ -2237,6 +2278,13 @@ export function PortfolioApp({ initialLang = "en" }) {
           <span>{toast}</span>
         </div>
       )}
+
+      {/* LEFT SLIDE-OVER ACADEMIC JOURNEY DRAWER */}
+      <AcademicJourneyDrawer
+        open={academicOpen}
+        onClose={() => setAcademicOpen(false)}
+        isAr={isAr}
+      />
     </main>
   );
 }
