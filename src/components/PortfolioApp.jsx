@@ -2010,35 +2010,110 @@ export function PortfolioApp({ initialLang = "en" }) {
             </div>
 
             <div className="laith-messages">
-              <div className="laith-bubble bot">
-                {isAr
-                  ? "أهلاً بك! أنا «ليث»، المساعد الذكي للمهندس معتصم مكين الكامل. اسألني عن منظومتي فيجن الجودة وعين الليث، الروبوتات والدرونز، متجر سُحب وأنظمة ERP، أو كيفية التواصل."
-                  : "Welcome! I'm Laith, Eng. Mutasim Makin Alkamil's AI assistant. Ask me about Al-Jawdah Vision & Ayn Al-Laith Pro, Robotics & Drones, Suhob & ERP systems, or how to hire him."}
-              </div>
+              {laithMsgs.length === 0 ? (
+                <div className="laith-welcome-stage">
+                  <div className="laith-hero-card">
+                    <div className="laith-hero-badge">
+                      <span className="lwt-dot" />
+                      <span>{isAr ? "متصل الآن · المساعد التنفيذي لـ م. معتصم" : "Online · Executive AI Copilot"}</span>
+                    </div>
+                    <p>
+                      {isAr
+                        ? "أهلاً بك! أنا «ليث»، المساعد الذكي للمهندس معتصم مكين الكامل (معتمد من الهيئة السعودية للمهندسين SCE). اختر موضوعاً أو اكتب سؤالك مباشرة:"
+                        : "Welcome! I'm Laith, Eng. Mutasim Makin Alkamil's AI Copilot (SCE Accredited). Pick a topic or ask anything directly:"}
+                    </p>
+                  </div>
 
-              {laithMsgs.map((m, idx) => (
-                <div key={idx} className={`laith-bubble ${m.role}`}>
-                  {m.text.split("\n").map((line, li) => (
-                    <p key={li}>{renderLaithLine(line)}</p>
-                  ))}
+                  <div className="laith-action-grid">
+                    {(isAr
+                      ? [
+                          { icon: "🛡️", title: "فيجن الجودة", sub: "SFDA · بلدي · PDPL", q: "منظومة فيجن الجودة (SFDA)" },
+                          { icon: "🦅", title: "عين الليث AI", sub: "البحث البصري · ANPR", q: "منظومة عين الليث و ANPR" },
+                          { icon: "🤖", title: "الروبوتات والدرونز", sub: "MARS · AeroVTOL", q: "مشاريع الروبوتات والدرونز" },
+                          { icon: "🏢", title: "سُحب و ERP", sub: "suhob.sa · المتاجر", q: "متجر سُحب وأنظمة ERP" },
+                        ]
+                      : [
+                          { icon: "🛡️", title: "Al-Jawdah Vision", sub: "SFDA · PDPL · CAPA", q: "Al-Jawdah Vision (SFDA AI)" },
+                          { icon: "🦅", title: "Ayn Al-Laith Pro", sub: "Video AI · ANPR 99%", q: "Ayn Al-Laith Pro & ANPR" },
+                          { icon: "🤖", title: "Robotics & UAVs", sub: "MARS · AeroVTOL", q: "Robotics & Drone projects" },
+                          { icon: "🏢", title: "Suhob & ERP", sub: "suhob.sa · Full-Stack", q: "Suhob & Enterprise ERP" },
+                        ]
+                    ).map((card) => (
+                      <button
+                        key={card.title}
+                        type="button"
+                        className="laith-act-card"
+                        onClick={() => sendLaithMessage(card.q)}
+                        disabled={laithBusy}
+                      >
+                        <span className="lac-ico" aria-hidden="true">{card.icon}</span>
+                        <strong>{card.title}</strong>
+                        <small>{card.sub}</small>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="laith-quick-links">
+                    <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="lql-btn wa">
+                      <WhatsappIcon size={14} />
+                      <span>{isAr ? "واتساب مباشر" : "WhatsApp"}</span>
+                    </a>
+                    <a href="/Mutasim_Makin_CV_Reordered.pdf" target="_blank" rel="noreferrer" className="lql-btn cv">
+                      <Download size={13} />
+                      <span>{isAr ? "السيرة الذاتية PDF" : "Download CV"}</span>
+                    </a>
+                  </div>
                 </div>
-              ))}
+              ) : (
+                laithMsgs.map((m, idx) => (
+                  <div key={idx} className={`laith-msg-row ${m.role}`}>
+                    {m.role === "bot" && (
+                      <img src="/hw3d-drone.png" alt="" className="laith-msg-ava" width={24} height={24} />
+                    )}
+                    <div className={`laith-bubble ${m.role}`}>
+                      {m.text.split("\n").map((line, li) => (
+                        <p key={li}>{renderLaithLine(line)}</p>
+                      ))}
+                      {m.role === "bot" && (
+                        <button
+                          type="button"
+                          className="laith-copy-msg"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(m.text.replace(/\*\*/g, ""));
+                            setToast(isAr ? "تم نسخ الرد" : "Reply copied");
+                            setTimeout(() => setToast(""), 2000);
+                          }}
+                          title={isAr ? "نسخ الرد" : "Copy reply"}
+                        >
+                          <Copy size={11} />
+                          <span>{isAr ? "نسخ" : "Copy"}</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
 
               {laithBusy && (
-                <div className="laith-bubble bot laith-typing" aria-label="Typing">
-                  <span /><span /><span />
+                <div className="laith-msg-row bot">
+                  <img src="/hw3d-drone.png" alt="" className="laith-msg-ava" width={24} height={24} />
+                  <div className="laith-bubble bot laith-typing" aria-label="Typing">
+                    <span /><span /><span />
+                  </div>
                 </div>
               )}
               <div ref={laithEndRef} />
             </div>
 
-            <div className="laith-chips">
-              {laithQuickPrompts.map((q) => (
-                <button key={q} type="button" onClick={() => sendLaithMessage(q)} disabled={laithBusy}>
-                  {q}
-                </button>
-              ))}
-            </div>
+            {laithMsgs.length > 0 && (
+              <div className="laith-chips">
+                {laithQuickPrompts.map((q) => (
+                  <button key={q} type="button" onClick={() => sendLaithMessage(q)} disabled={laithBusy}>
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
 
             <form
               className="laith-form"

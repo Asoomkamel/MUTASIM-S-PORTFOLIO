@@ -3017,3 +3017,128 @@ html[data-theme="light"] .contact-loc { color: #475569; background: rgba(241, 24
   border-color: #0284c7;
   color: #ffffff;
 }
+
+/* ── LAITH EXECUTIVE AI COPILOT STAGE & RICH MESSAGE ROWS ── */
+.laith-welcome-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.laith-hero-card {
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.12);
+}
+.laith-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #059669;
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+[data-theme="dark"] .laith-hero-badge { color: #34d399; }
+.laith-hero-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-title);
+}
+.laith-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.laith-act-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--line);
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.laith-act-card:hover {
+  transform: translateY(-2px);
+  border-color: #0ea5e9;
+  box-shadow: 0 10px 22px -12px rgba(14, 165, 233, 0.32);
+}
+.laith-act-card .lac-ico {
+  font-size: 16px;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.laith-act-card strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-title);
+}
+.laith-act-card small {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.laith-quick-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.lql-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.lql-btn:hover { transform: translateY(-1px); opacity: 0.94; }
+.lql-btn.wa { background: #16a34a; color: #ffffff; }
+.lql-btn.cv {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--line-strong);
+  color: var(--text-title);
+}
+.laith-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+}
+.laith-msg-row.user { justify-content: flex-end; }
+.laith-msg-ava {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.12);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.laith-copy-msg {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.laith-copy-msg:hover { background: rgba(14, 165, 233, 0.18); color: #0284c7; }
