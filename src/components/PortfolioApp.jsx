@@ -1231,7 +1231,7 @@ export function PortfolioApp({ initialLang = "en" }) {
             >
               <GraduationCap size={17} />
               <span>{isAr ? "شاهد مسيرتي الأكاديمية" : "View My Academic Journey"}</span>
-              <span className="acad-btn-badge" dir="ltr">5 · 23</span>
+              <span className="acad-btn-badge" dir="ltr">5 · 25</span>
             </button>
             <a className="button button-wa" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
               <WhatsappIcon size={17} />
@@ -1640,7 +1640,7 @@ export function PortfolioApp({ initialLang = "en" }) {
             <span>
               {isAr
                 ? "استعرض الدروع الخمسة وكامل الشهادات الدراسية والجامعية والمهنية بترتيب زمني متصل."
-                : "Explore all 5 honor shields and 23 academic & professional certificates in seamless chronological order."}
+                : "Explore all 5 honor shields and 25 academic & professional certificates in seamless chronological order."}
             </span>
           </div>
           <button
@@ -1650,7 +1650,7 @@ export function PortfolioApp({ initialLang = "en" }) {
           >
             <GraduationCap size={17} />
             <span>{isAr ? "شاهد مسيرتي الأكاديمية" : "View My Academic Journey"}</span>
-            <span className="acad-btn-badge" dir="ltr">5 · 23</span>
+            <span className="acad-btn-badge" dir="ltr">5 · 25</span>
           </button>
         </div>
 

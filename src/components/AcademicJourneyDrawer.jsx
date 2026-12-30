@@ -110,8 +110,8 @@ export default function AcademicJourneyDrawer({ open, onClose, isAr }) {
               <h2>{isAr ? "مسيرتي الأكاديمية" : "My Academic Journey"}</h2>
               <p>
                 {isAr
-                  ? "5 دروع تكريم · 23 شهادة مرتبة من الأقدم (2009) إلى الأحدث (2026)"
-                  : "5 Honor Shields · 23 Certificates (Oldest 2009 → Newest 2026)"}
+                  ? `${ACADEMIC_SHIELDS.length} دروع تكريم · ${ACADEMIC_CERTIFICATES.length} شهادة مرتبة من الأقدم (2009) إلى الأحدث (2026)`
+                  : `${ACADEMIC_SHIELDS.length} Honor Shields · ${ACADEMIC_CERTIFICATES.length} Certificates (Oldest 2009 → Newest 2026)`}
               </p>
             </div>
           </div>
@@ -123,7 +123,7 @@ export default function AcademicJourneyDrawer({ open, onClose, isAr }) {
               onClick={() => jumpTo(shieldsSectionRef)}
             >
               <Award size={14} />
-              <span>{isAr ? "الدروع (5)" : "Shields (5)"}</span>
+              <span>{isAr ? `الدروع (${ACADEMIC_SHIELDS.length})` : `Shields (${ACADEMIC_SHIELDS.length})`}</span>
             </button>
             <button
               type="button"
@@ -131,7 +131,7 @@ export default function AcademicJourneyDrawer({ open, onClose, isAr }) {
               onClick={() => jumpTo(certsSectionRef)}
             >
               <FileText size={14} />
-              <span>{isAr ? "الشهادات (23)" : "Certificates (23)"}</span>
+              <span>{isAr ? `الشهادات (${ACADEMIC_CERTIFICATES.length})` : `Certificates (${ACADEMIC_CERTIFICATES.length})`}</span>
             </button>
             <button
               type="button"

@@ -169,6 +169,20 @@ export const ACADEMIC_CERTIFICATES = [
     titleEn: "Elementary Diploma in English Studies (2019/2020) · Leaders Institute",
   },
   {
+    id: "cert-toefl-2022",
+    image: "/academic/cert-toefl-2022.jpg",
+    year: "Feb 2022",
+    titleAr: "شهادة التخرج — دورة التحضير لاختبار TOEFL ITP الأكاديمي (الدرجة: 500 · 100 ساعة) · أكاديمية سكلز",
+    titleEn: "Certificate of Graduation — Academic TOEFL ITP Preparation (Score: 500 · 100 Hours) · Skills Academy",
+  },
+  {
+    id: "cert-tesol-2022",
+    image: "/academic/cert-tesol-2022.jpg",
+    year: "Jun 2022",
+    titleAr: "شهادة TESOL/TEFL المعتمدة لتدريس اللغة الإنجليزية (120 ساعة) · أكاديمية سكلز",
+    titleEn: "120-Hour Accredited TESOL/TEFL Certificate (SAO2022-308) · Skills Academy",
+  },
+  {
     id: "cert-16",
     image: "/academic/cert-16.jpg",
     year: "2022–2023",
