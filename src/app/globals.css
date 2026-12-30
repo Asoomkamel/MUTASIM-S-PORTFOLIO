@@ -934,10 +934,16 @@ html[data-theme="light"] .ambient-orb { opacity: 0.14; }
 /* 3D Tilt MARS Telemetry Visual Deck */
 .hero-visual-wrap {
   position: relative;
-  padding: 14px 0;
+  padding: 68px 74px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .hero-visual-card {
   position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 440px;
   border-radius: 24px;
   background: var(--bg-card);
   border: 1px solid var(--line-strong);
@@ -1052,44 +1058,81 @@ html[data-theme="light"] .hv-topbar { background: rgba(241, 245, 249, 0.85); }
   animation: floatChip 5.5s ease-in-out infinite;
 }
 .hv-float-chip svg { color: var(--cyan); }
-.chip-a { top: -4px; inset-inline-end: -10px; }
-.chip-b { bottom: -4px; inset-inline-start: -10px; animation-delay: -2.6s; font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+.chip-a { top: 52px; inset-inline-end: 62px; z-index: 8; }
+.chip-b { bottom: 52px; inset-inline-start: 62px; z-index: 8; animation-delay: -2.6s; font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
 @keyframes floatChip {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-7px); }
 }
 
-/* Floating Hexagonal Hardware Project Satellites around Hero MARS Card */
+/* True Outer Circular Orbital Ring of 6 Hexagonal Hardware Medallions */
 .hv-hex-halo {
   position: absolute;
   inset: 0;
+  display: grid;
+  place-items: center;
   pointer-events: none;
-  z-index: 6;
+  z-index: 2;
+  --orbit-r: 268px;
+}
+.hv-orbit-track {
+  position: absolute;
+  width: calc(var(--orbit-r) * 2);
+  height: calc(var(--orbit-r) * 2);
+  border-radius: 50%;
+  border: 1.5px dashed rgba(14, 165, 233, 0.28);
+  box-shadow: inset 0 0 40px rgba(14, 165, 233, 0.05);
+  animation: hvTrackSpin 48s linear infinite reverse;
+}
+.hv-orbit-rotor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation: hvOrbitSpin 34s linear infinite;
+}
+.hv-hex-halo:has(.hv-hex-sat:hover) .hv-orbit-rotor,
+.hv-hex-halo:has(.hv-hex-sat:hover) .hv-hex-upright {
+  animation-play-state: paused;
+}
+.hv-orbit-arm {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(var(--orb-angle, 0deg)) translateY(calc(var(--orbit-r) * -1));
 }
 .hv-hex-sat {
-  position: absolute;
+  position: relative;
+  width: 82px;
+  height: 92px;
+  margin-left: -41px;
+  margin-top: -46px;
+  transform: rotate(calc(var(--orb-angle, 0deg) * -1));
   pointer-events: auto;
-  filter: drop-shadow(0 12px 22px rgba(15, 23, 42, 0.22));
-  animation: hvHexFloat 5.2s ease-in-out var(--hex-delay, 0s) infinite;
-  transition: filter 0.3s ease, z-index 0.1s;
+  filter: drop-shadow(0 12px 24px rgba(15, 23, 42, 0.22));
+  transition: filter 0.3s ease;
 }
 .hv-hex-sat:hover {
-  z-index: 12;
-  filter: drop-shadow(0 0 18px var(--hex-accent, #0ea5e9)) drop-shadow(0 16px 26px rgba(15, 23, 42, 0.28));
+  z-index: 15;
+  filter: drop-shadow(0 0 20px var(--hex-accent, #0ea5e9)) drop-shadow(0 18px 30px rgba(15, 23, 42, 0.3));
+}
+.hv-hex-upright {
+  width: 100%;
+  height: 100%;
+  animation: hvOrbitCounter 34s linear infinite;
 }
 .hv-hex-frame {
   width: 100%;
   height: 100%;
-  padding: 3px;
+  padding: 3.5px;
   clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
   background: linear-gradient(145deg, #ffffff 15%, var(--hex-accent, #0ea5e9) 100%);
-  transition: transform 0.32s cubic-bezier(0.22, 1.2, 0.36, 1);
+  transition: transform 0.34s cubic-bezier(0.22, 1.25, 0.36, 1);
 }
 [data-theme="dark"] .hv-hex-frame {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85) 10%, var(--hex-accent, #38bdf8) 100%);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 10%, var(--hex-accent, #38bdf8) 100%);
 }
 .hv-hex-sat:hover .hv-hex-frame {
-  transform: scale(1.18) rotate(3deg);
+  transform: scale(1.26);
 }
 .hv-hex-frame img {
   width: 100%;
@@ -1100,40 +1143,60 @@ html[data-theme="light"] .hv-topbar { background: rgba(241, 245, 249, 0.85); }
   background: #0f172a;
 }
 
-/* 6 Balanced Orbital Positions Flanking the MARS Card */
-.hv-hex-sat.h1 { width: 68px; height: 76px; top: 8%;    inset-inline-start: -34px; }
-.hv-hex-sat.h2 { width: 78px; height: 88px; top: 38%;   inset-inline-start: -46px; }
-.hv-hex-sat.h3 { width: 64px; height: 72px; bottom: 16%; inset-inline-start: -30px; }
-.hv-hex-sat.h4 { width: 68px; height: 76px; top: 15%;   inset-inline-end: -34px; }
-.hv-hex-sat.h5 { width: 76px; height: 86px; top: 44%;   inset-inline-end: -44px; }
-.hv-hex-sat.h6 { width: 66px; height: 74px; bottom: 8%; inset-inline-end: -30px; }
-
-@keyframes hvHexFloat {
-  0%, 100% { transform: translateY(0px); }
-  50%      { transform: translateY(-9px); }
+@keyframes hvOrbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes hvOrbitCounter {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+@keyframes hvTrackSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1180px) {
+  .hero-visual-wrap { padding: 54px 56px; }
+  .hv-hex-halo { --orbit-r: 235px; }
+  .hv-hex-sat { width: 70px; height: 78px; margin-left: -35px; margin-top: -39px; }
+}
+@media (max-width: 1020px) {
+  .hero-visual-wrap {
+    padding: 14px 0;
+    flex-direction: column;
+  }
+  .chip-a { top: -4px; inset-inline-end: -6px; }
+  .chip-b { bottom: 84px; inset-inline-start: -6px; }
   .hv-hex-halo {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 16px;
+    gap: 12px;
+    margin-top: 18px;
   }
-  .hv-hex-sat,
-  .hv-hex-sat.h1,
-  .hv-hex-sat.h2,
-  .hv-hex-sat.h3,
-  .hv-hex-sat.h4,
-  .hv-hex-sat.h5,
-  .hv-hex-sat.h6 {
+  .hv-orbit-track { display: none; }
+  .hv-orbit-rotor {
     position: static;
-    width: 54px;
-    height: 60px;
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    animation: none;
   }
+  .hv-orbit-arm { position: static; transform: none; }
+  .hv-hex-sat {
+    position: static;
+    margin: 0;
+    width: 62px;
+    height: 70px;
+    transform: none;
+  }
+  .hv-hex-upright { animation: none; }
 }
 
 /* --------------------------------------------------------------------------
