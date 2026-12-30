@@ -4,6 +4,33 @@
 export const GITHUB_PROJECTS = [
   // ── MULTIMODAL VIDEO AI & SMART TRAFFIC ──
   {
+    repo: "al-jawdah-vision-showcase",
+    filterTag: "ai",
+    image: "/real-jawdah-workbench.jpg",
+    gallery: ["/real-jawdah-workbench.jpg", "/real-jawdah-phone.jpg", "/real-jawdah-pdpl.jpg", "/real-jawdah-report.jpg"],
+    videos: [
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/al-jawdah-vision-showcase/main/assets/demo_01_live_hygiene_pdpl_audit.mp4",
+        label: "Live Kitchen Hygiene Audit & Saudi PDPL Auto Face-Blur (32s HD)",
+        labelAr: "عرض حي للتدقيق الصحي وتعتيم الوجوه PDPL (32 ثانية HD)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/al-jawdah-vision-showcase/main/assets/demo_02_video_shift_capa_sfda_report.mp4",
+        label: "Kitchen Shift Video Audit, CAPA Workflow & SFDA Report (36s HD)",
+        labelAr: "فحص فيديو وردية المطبخ ودورة CAPA والتقرير الرسمي SFDA (36 ثانية HD)",
+      },
+    ],
+    title: "Al-Jawdah Vision (فيجن الجودة) — AI Food Hygiene & SFDA Compliance",
+    titleAr: "فيجن الجودة (Al-Jawdah Vision) — منظومة مراقبة نظافة الغذاء وامتثال SFDA وبلدي",
+    category: "Food Safety AI & Regulatory Compliance",
+    categoryAr: "ذكاء اصطناعي لسلامة الغذاء والامتثال الصحي",
+    tech: ["On-Premises AI", "SFDA / HACCP", "Saudi PDPL Blur", "Closed-Loop CAPA"],
+    description:
+      "100% on-premises AI food hygiene & regulatory compliance platform (SFDA / MOMAH Balady / HACCP) for central kitchens, restaurants, and food factories — with Saudi PDPL auto face-blur, zone-aware policies, WHO handwash auditing, closed-loop CAPA tickets, and printable audit reports.",
+    descriptionAr:
+      "منظومة ذكاء اصطناعي مستقلة تعمل 100% محلياً لمراقبة نظافة الغذاء والامتثال للوائح هيئة الغذاء والدواء (SFDA) وبلدي وHACCP في المطابخ المركزية والمطاعم ومصانع الأغذية، مع تعتيم تلقائي للوجوه وفق PDPL، دورة تصحيح CAPA، وتقارير تفتيش رسمية جاهزة للطباعة.",
+  },
+  {
     repo: "ayn-al-laith-showcase",
     filterTag: "ai",
     image: "/real-ayn-al-laith.jpg",
