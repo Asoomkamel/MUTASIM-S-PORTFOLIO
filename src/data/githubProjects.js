@@ -6,29 +6,29 @@ export const GITHUB_PROJECTS = [
   {
     repo: "al-jawdah-vision-showcase",
     filterTag: "ai",
-    image: "/real-jawdah-workbench.jpg",
-    gallery: ["/real-jawdah-workbench.jpg", "/real-jawdah-phone.jpg", "/real-jawdah-pdpl.jpg", "/real-jawdah-report.jpg"],
+    image: "/real-jawdah-kitchen-live.jpg",
+    gallery: ["/real-jawdah-kitchen-live.jpg", "/real-jawdah-buffet-live.jpg", "/real-jawdah-workbench.jpg", "/real-jawdah-report.jpg"],
     videos: [
       {
         mp4: "https://raw.githubusercontent.com/Asoomkamel/al-jawdah-vision-showcase/main/assets/demo_01_live_hygiene_pdpl_audit.mp4",
-        label: "Live Kitchen Hygiene Audit & Saudi PDPL Auto Face-Blur (32s HD)",
-        labelAr: "عرض حي للتدقيق الصحي وتعتيم الوجوه PDPL (32 ثانية HD)",
+        label: "Live Moving Commercial Kitchen Staff Audit (15 FPS HD)",
+        labelAr: "رصد حي لحركة الموظفين في مطبخ تجاري (فيديو HD متحرك)",
       },
       {
         mp4: "https://raw.githubusercontent.com/Asoomkamel/al-jawdah-vision-showcase/main/assets/demo_02_video_shift_capa_sfda_report.mp4",
-        label: "Kitchen Shift Video Audit, CAPA Workflow & SFDA Report (36s HD)",
-        labelAr: "فحص فيديو وردية المطبخ ودورة CAPA والتقرير الرسمي SFDA (36 ثانية HD)",
+        label: "Live Restaurant & Buffet Counter + PDPL Face-Blur (15 FPS HD)",
+        labelAr: "رصد حي لكاونتر مطعم وبوفيه مع تعتيم الوجوه PDPL (فيديو HD)",
       },
     ],
-    title: "Al-Jawdah Vision (فيجن الجودة) — AI Food Hygiene & SFDA Compliance",
-    titleAr: "فيجن الجودة (Al-Jawdah Vision) — منظومة مراقبة نظافة الغذاء وامتثال SFDA وبلدي",
+    title: "Al-Jawdah Vision (فيجن الجودة) — AI Food Hygiene for Restaurants, Buffets & Kitchens",
+    titleAr: "فيجن الجودة (Al-Jawdah Vision) — مراقبة نظافة الغذاء للمطاعم والبوفيهات والمطابخ",
     category: "Food Safety AI & Regulatory Compliance",
     categoryAr: "ذكاء اصطناعي لسلامة الغذاء والامتثال الصحي",
-    tech: ["On-Premises AI", "SFDA / HACCP", "Saudi PDPL Blur", "Closed-Loop CAPA"],
+    tech: ["On-Premises AI", "15 SFDA / Balady Rules", "Saudi PDPL Blur", "Buffets & Restaurants"],
     description:
-      "100% on-premises AI food hygiene & regulatory compliance platform (SFDA / MOMAH Balady / HACCP) for central kitchens, restaurants, and food factories — with Saudi PDPL auto face-blur, zone-aware policies, WHO handwash auditing, closed-loop CAPA tickets, and printable audit reports.",
+      "100% on-premises AI food hygiene & regulatory compliance platform (15 SFDA / MOMAH Balady / HACCP rules across 9 zones: buffets, restaurants, cafés, bakeries, cashiers & kitchens) with live staff tracking, uncovered buffet & cash-to-food contamination alerts, Saudi PDPL auto face-blur, and closed-loop CAPA.",
     descriptionAr:
-      "منظومة ذكاء اصطناعي مستقلة تعمل 100% محلياً لمراقبة نظافة الغذاء والامتثال للوائح هيئة الغذاء والدواء (SFDA) وبلدي وHACCP في المطابخ المركزية والمطاعم ومصانع الأغذية، مع تعتيم تلقائي للوجوه وفق PDPL، دورة تصحيح CAPA، وتقارير تفتيش رسمية جاهزة للطباعة.",
+      "منظومة ذكاء اصطناعي مستقلة تعمل 100% محلياً لمراقبة نظافة الغذاء في المطاعم والبوفيهات والبوافي والكافيهات والمخابز والمطابخ (15 بنداً تنظيمياً لـ SFDA وبلدي وHACCP عبر 9 مناطق تشغيلية)، مع تتبع حي لحركة الموظفين، رصد الطعام المكشوف وتداخل النقود مع الطعام، تعتيم PDPL، ودورة تصحيح CAPA.",
   },
   {
     repo: "ayn-al-laith-showcase",
