@@ -2478,31 +2478,50 @@ html[data-theme="light"] .contact-loc { color: #475569; background: rgba(241, 24
 
 /* Laith Chat Drawer (Pops up cleanly from Bottom-Left) */
 .laith-drawer {
-  width: min(370px, calc(100vw - 32px));
-  height: min(500px, calc(100vh - 140px));
-  border-radius: 22px;
-  background: var(--bg-card-solid);
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 26px 70px rgba(7, 27, 66, 0.28);
+  width: min(392px, calc(100vw - 28px));
+  height: min(540px, calc(100vh - 132px));
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 28px 72px -18px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   transform-origin: bottom left;
-  animation: laithDrawerIn 0.28s var(--ease);
+  animation: laithDrawerIn 0.34s cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+[data-theme="dark"] .laith-drawer {
+  background: rgba(15, 23, 42, 0.94);
+  border-color: rgba(56, 189, 248, 0.24);
+  box-shadow: 0 28px 72px -16px rgba(0, 0, 0, 0.72);
 }
 @keyframes laithDrawerIn {
-  from { opacity: 0; transform: translateY(18px) scale(0.94); }
+  from { opacity: 0; transform: translateY(20px) scale(0.92); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .laith-head {
   padding: 14px 16px;
-  background: linear-gradient(135deg, #071b42 0%, #0c4a82 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 60%, #ecfeff 100%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  border-top: 3px solid transparent;
+  background-image:
+    linear-gradient(135deg, #f8fbff 0%, #eef6ff 60%, #ecfeff 100%),
+    linear-gradient(90deg, #0ea5e9, #6366f1, #10b981);
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  color: #0f172a;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+}
+[data-theme="dark"] .laith-head {
+  background-image:
+    linear-gradient(135deg, #0f172a 0%, #132544 65%, #0c3556 100%),
+    linear-gradient(90deg, #0ea5e9, #6366f1, #10b981);
+  color: #f8fafc;
 }
 .laith-head-id {
   display: flex;
@@ -2511,58 +2530,92 @@ html[data-theme="light"] .contact-loc { color: #475569; background: rgba(241, 24
 }
 .laith-mini-drone {
   position: relative;
-  width: 48px;
-  height: 36px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(125, 211, 252, 0.32);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #e0f2fe);
+  border: 1.5px solid rgba(14, 165, 233, 0.38);
+  box-shadow: 0 6px 16px -6px rgba(14, 165, 233, 0.35);
   display: grid;
   place-items: center;
-  padding: 3px;
+}
+[data-theme="dark"] .laith-mini-drone {
+  background: radial-gradient(circle at 30% 30%, #1e293b, #0f172a);
 }
 .laith-mini-drone img {
-  width: 42px;
-  height: auto;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  transform: scale(1.12);
+  filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.25));
   animation: laithHoverFlight 3s ease-in-out infinite;
 }
 .laith-online-dot {
   position: absolute;
-  bottom: -2px;
-  right: -2px;
+  bottom: 0;
+  right: 0;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: #10b981;
-  border: 2px solid #071b42;
+  border: 2px solid #ffffff;
 }
+[data-theme="dark"] .laith-online-dot { border-color: #0f172a; }
 .laith-head-id strong {
   display: block;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
 }
 .laith-head-id small {
   display: block;
   font-size: 11px;
-  color: #bae6fd;
+  color: #0284c7;
+  font-weight: 600;
 }
+[data-theme="dark"] .laith-head-id small { color: #7dd3fc; }
 .laith-head-acts {
   display: flex;
   align-items: center;
   gap: 6px;
 }
+.laith-reset,
 .laith-wa-mini,
 .laith-close {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
   display: grid;
   place-items: center;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
-.laith-wa-mini:hover { background: #16a34a; }
-.laith-close:hover { background: rgba(255, 255, 255, 0.24); }
+[data-theme="dark"] .laith-reset,
+[data-theme="dark"] .laith-wa-mini,
+[data-theme="dark"] .laith-close {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+.laith-wa-mini:hover { background: #16a34a; color: #ffffff; transform: scale(1.06); }
+.laith-reset:hover,
+.laith-close:hover { background: rgba(14, 165, 233, 0.16); color: #0284c7; }
+.laith-link {
+  color: #0284c7;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+[data-theme="dark"] .laith-link { color: #38bdf8; }
+.laith-bubble.user .laith-link { color: #ffffff; }
+.laith-code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(14, 165, 233, 0.12);
+  font: 600 11.5px 'IBM Plex Mono', monospace;
+  color: #0369a1;
+}
+[data-theme="dark"] .laith-code { color: #7dd3fc; }
 
 .laith-messages {
   flex: 1;

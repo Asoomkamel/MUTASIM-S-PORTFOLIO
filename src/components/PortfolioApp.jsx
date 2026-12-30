@@ -18,6 +18,7 @@ import {
   Menu,
   Moon,
   Play,
+  RotateCcw,
   Send,
   Sparkles,
   Sun,
@@ -893,17 +894,41 @@ export function PortfolioApp({ initialLang = "en" }) {
 
   const laithQuickPrompts = isAr
     ? [
-        "من هو المهندس معتصم؟",
+        "منظومة فيجن الجودة (SFDA)",
+        "منظومة عين الليث و ANPR",
         "مشاريع الروبوتات والدرونز",
-        "بناء المتاجر وأنظمة ERP",
+        "متجر سُحب وأنظمة ERP",
         "كيف أتواصل أو أطلب مشروع؟",
       ]
     : [
-        "Who is Eng. Mutasim?",
+        "Al-Jawdah Vision (SFDA AI)",
+        "Ayn Al-Laith Pro & ANPR",
         "Robotics & Drone projects",
-        "E-Commerce & ERP systems",
+        "Suhob & Enterprise ERP",
         "How to hire or contact?",
       ];
+
+  const renderLaithLine = (line) => {
+    const tokens = line.split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)]+|`[^`]+`)/g);
+    return tokens.map((tok, i) => {
+      if (tok.startsWith("**") && tok.endsWith("**")) {
+        return <strong key={i}>{tok.slice(2, -2)}</strong>;
+      }
+      if (tok.startsWith("`") && tok.endsWith("`")) {
+        return <code key={i} className="laith-code">{tok.slice(1, -1)}</code>;
+      }
+      if (/^https?:\/\//.test(tok)) {
+        const cleanUrl = tok.replace(/[.,;]+$/, "");
+        const label = cleanUrl.replace(/^https?:\/\/(www\.)?/, "").slice(0, 38);
+        return (
+          <a key={i} href={cleanUrl} target="_blank" rel="noreferrer" className="laith-link" dir="ltr">
+            {label}
+          </a>
+        );
+      }
+      return tok;
+    });
+  };
 
   const openProject = (project, preferVideo = true) => {
     setSelected(project);
@@ -1943,15 +1968,26 @@ export function PortfolioApp({ initialLang = "en" }) {
             <div className="laith-head">
               <div className="laith-head-id">
                 <div className="laith-mini-drone">
-                  <img src="/laith-drone.png" alt="Laith VTOL Drone" width={46} height={24} />
+                  <img src="/hw3d-drone.png" alt="Laith VTOL Drone" width={42} height={42} />
                   <span className="laith-online-dot" aria-hidden="true" />
                 </div>
                 <div>
                   <strong>{isAr ? "ليث · المساعد الذكي" : "Laith · AI Assistant"}</strong>
-                  <small>{isAr ? "مساعد المهندس معتصم مكين الكامل" : "Eng. Mutasim Makin's Portfolio AI"}</small>
+                  <small>{isAr ? "مساعد م. معتصم مكين (SCE)" : "Eng. Mutasim Makin's AI (SCE)"}</small>
                 </div>
               </div>
               <div className="laith-head-acts">
+                {laithMsgs.length > 0 && (
+                  <button
+                    type="button"
+                    className="laith-reset"
+                    onClick={() => setLaithMsgs([])}
+                    title={isAr ? "محادثة جديدة" : "New chat"}
+                    aria-label={isAr ? "محادثة جديدة" : "New chat"}
+                  >
+                    <RotateCcw size={14} />
+                  </button>
+                )}
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
@@ -1976,14 +2012,14 @@ export function PortfolioApp({ initialLang = "en" }) {
             <div className="laith-messages">
               <div className="laith-bubble bot">
                 {isAr
-                  ? "أهلاً بك! أنا «ليث»، المساعد الذكي للمهندس معتصم مكين الكامل. اسألني عن مشاريعه في الروبوتات والدرونز، أنظمة ERP والمتاجر، SEO/GEO، أو كيفية التواصل معه."
-                  : "Welcome! I'm Laith, Eng. Mutasim Makin Alkamil's AI assistant. Ask me about his Robotics & Drone builds, ERP & E-Commerce platforms, SEO/GEO expertise, or how to hire him."}
+                  ? "أهلاً بك! أنا «ليث»، المساعد الذكي للمهندس معتصم مكين الكامل. اسألني عن منظومتي فيجن الجودة وعين الليث، الروبوتات والدرونز، متجر سُحب وأنظمة ERP، أو كيفية التواصل."
+                  : "Welcome! I'm Laith, Eng. Mutasim Makin Alkamil's AI assistant. Ask me about Al-Jawdah Vision & Ayn Al-Laith Pro, Robotics & Drones, Suhob & ERP systems, or how to hire him."}
               </div>
 
               {laithMsgs.map((m, idx) => (
                 <div key={idx} className={`laith-bubble ${m.role}`}>
                   {m.text.split("\n").map((line, li) => (
-                    <p key={li}>{line.replace(/\*\*/g, "")}</p>
+                    <p key={li}>{renderLaithLine(line)}</p>
                   ))}
                 </div>
               ))}
@@ -2066,14 +2102,14 @@ export function PortfolioApp({ initialLang = "en" }) {
             <span className="lth-lens" />
           </span>
 
-          {/* Flying + Micro-Vibrating VTOL Drone */}
+          {/* Flying + Micro-Vibrating Transparent 3D VTOL Drone */}
           <span className="laith-drone-flight">
             <img
-              src="/laith-drone.png"
+              src="/hw3d-drone.png"
               alt="Laith VTOL Drone AI"
               className="laith-drone-img"
               width={92}
-              height={47}
+              height={92}
             />
           </span>
 
