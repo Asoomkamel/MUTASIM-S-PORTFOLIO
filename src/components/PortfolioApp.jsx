@@ -248,8 +248,10 @@ const PROJECTS = [
     categoryAr: "الأنظمة المؤسسية والمتاجر",
     tags: ["enterprise", "commerce", "web"],
     kicker: "02 / ENTERPRISE ECOSYSTEM",
-    image: "/suhob-platform-real.png",
-    gallery: ["/suhob-platform-real.png", "/suhob-hero2.png"],
+    image: "/suhob-products-lineup.jpg",
+    gallery: ["/suhob-products-lineup.jpg", "/suhob-hero2.png"],
+    liveUrl: "https://suhob.sa/",
+    liveLabel: "suhob.sa",
     outcome: "5,500+ items · Live GPS Dispatch · Arabic RTL",
     outcomeAr: "5,500+ صنف · تتبع GPS لحظي · عربي RTL",
     description:
@@ -257,7 +259,7 @@ const PROJECTS = [
     descriptionAr:
       "منظومة إنتاجية متكاملة متعددة البوابات: واجهة برمجية Laravel 12، متجر Nuxt 3 عربي فائق السرعة، ولوحة عمليات Vue 3 مع تتبع حي للفنيين عبر GPS.",
     stack: ["Laravel 12", "Vue 3", "Nuxt 3 (SSR)", "MySQL 8.0", "Tailwind RTL", "Docker", "Android"],
-    repoUrl: "https://github.com/Asoomkamel",
+    repoUrl: "https://github.com/Asoomkamel/suhob-ecommerce-architecture",
   },
   {
     id: "golden",
@@ -1402,9 +1404,24 @@ export function PortfolioApp({ initialLang = "en" }) {
                     <span key={tech}>{tech}</span>
                   ))}
                 </div>
-                <span className="card-cta-hint">
-                  {t.inspectCase} <ArrowUpRight size={14} />
-                </span>
+                <div className="card-footer-row">
+                  <span className="card-cta-hint">
+                    {t.inspectCase} <ArrowUpRight size={14} />
+                  </span>
+                  {project.liveUrl && (
+                    <a
+                      className="card-live-link"
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Globe2 size={13} />
+                      <span dir="ltr">{project.liveLabel || "Live Site"}</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}
@@ -1881,7 +1898,19 @@ export function PortfolioApp({ initialLang = "en" }) {
                 </div>
               </div>
               <div className="modal-actions">
-                <a className="button button-primary" href={selected.repoUrl} target="_blank" rel="noreferrer">
+                {selected.liveUrl && (
+                  <a className="button button-primary" href={selected.liveUrl} target="_blank" rel="noreferrer">
+                    <Globe2 size={15} />
+                    <span>{isAr ? `زيارة الموقع (${selected.liveLabel || "مباشر"})` : `Visit ${selected.liveLabel || "Live Site"}`}</span>
+                    <ExternalLink size={14} />
+                  </a>
+                )}
+                <a
+                  className={`button ${selected.liveUrl ? "button-glass" : "button-primary"}`}
+                  href={selected.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   <GithubIcon size={15} />
                   <span>{t.viewGithub}</span>
                   <ExternalLink size={14} />

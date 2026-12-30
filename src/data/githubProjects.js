@@ -222,8 +222,8 @@ export const GITHUB_PROJECTS = [
   {
     repo: "suhob-ecommerce-architecture",
     filterTag: "enterprise",
-    image: "/opt-suhob-erp.jpg",
-    gallery: ["/opt-suhob-erp.jpg", "/suhob-platform-real.png", "/suhob-hero2.png"],
+    image: "/suhob-products-lineup.jpg",
+    gallery: ["/suhob-products-lineup.jpg", "/suhob-hero2.png"],
     title: "Suhob E-Commerce Platform — Architecture",
     titleAr: "معمارية منصة سُحب للتجارة الإلكترونية",
     category: "E-Commerce & FinTech",
