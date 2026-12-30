@@ -1254,27 +1254,27 @@ export function PortfolioApp({ initialLang = "en" }) {
             <span>Laravel · Nuxt · ROS 2 · AI</span>
           </div>
 
-          {/* True Outer Circular Orbital Ring of 6 Clear Hexagonal Hardware Medallions */}
+          {/* True Outer Circular Orbital Ring of 6 Pop-Out 3D Hardware Medallions */}
           <div className="hv-hex-halo" aria-hidden="true">
             <div className="hv-orbit-track" />
             <div className="hv-orbit-rotor">
               {[
-                { img: "/proj-robotic-arm.jpg", angle: "0deg", accent: "#f59e0b" },
-                { img: "/opt-aerovtol-sar.jpg", angle: "60deg", accent: "#6366f1" },
-                { img: "/proj-fuel-machine.jpg", angle: "120deg", accent: "#14b8a6" },
-                { img: "/proj-solar-tracker.jpg", angle: "180deg", accent: "#eab308" },
-                { img: "/real-electrical-machinery.jpg", angle: "240deg", accent: "#ec4899" },
-                { img: "/opt-kinect-hospital.jpg", angle: "300deg", accent: "#0ea5e9" },
-              ].map((hex, i) => (
+                { img: "/hw3d-arm.png", angle: "0deg", accent: "#f59e0b" },
+                { img: "/hw3d-drone.png", angle: "60deg", accent: "#6366f1" },
+                { img: "/hw3d-fuel.png", angle: "120deg", accent: "#14b8a6" },
+                { img: "/hw3d-solar.png", angle: "180deg", accent: "#eab308" },
+                { img: "/hw3d-motor.png", angle: "240deg", accent: "#ec4899" },
+                { img: "/hw3d-hospital.png", angle: "300deg", accent: "#0ea5e9" },
+              ].map((orb, i) => (
                 <div
                   key={i}
                   className="hv-orbit-arm"
-                  style={{ "--orb-angle": hex.angle, "--hex-accent": hex.accent }}
+                  style={{ "--orb-angle": orb.angle, "--hex-accent": orb.accent }}
                 >
                   <div className="hv-hex-sat">
                     <div className="hv-hex-upright">
-                      <div className="hv-hex-frame">
-                        <img src={hex.img} alt="" loading="eager" />
+                      <div className="hv-orb-disc">
+                        <img src={orb.img} alt="" loading="eager" />
                       </div>
                     </div>
                   </div>
