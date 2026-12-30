@@ -3142,3 +3142,34 @@ html[data-theme="light"] .contact-loc { color: #475569; background: rgba(241, 24
   transition: background 0.18s, color 0.18s;
 }
 .laith-copy-msg:hover { background: rgba(14, 165, 233, 0.18); color: #0284c7; }
+
+/* Signature Fun Prompt Pill inside Laith Welcome Stage */
+.laith-fun-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(99, 102, 241, 0.12));
+  border: 1.5px dashed rgba(14, 165, 233, 0.5);
+  color: #0369a1;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+[data-theme="dark"] .laith-fun-pill {
+  color: #7dd3fc;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.18));
+}
+.laith-fun-pill:hover {
+  transform: translateY(-2px);
+  border-style: solid;
+  border-color: #0ea5e9;
+  box-shadow: 0 10px 22px -12px rgba(14, 165, 233, 0.45);
+}
+.laith-fun-pill .lfp-wave {
+  display: inline-block;
+  animation: laithHoverFlight 2.6s ease-in-out infinite;
+}

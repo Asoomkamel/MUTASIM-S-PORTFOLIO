@@ -40,9 +40,30 @@ STRICT VERIFIED PROFILE OF ENG. MUTASIM MAKIN ALKAMIL:
 
 Keep answers concise (2–5 sentences or short bullet points), accurate, and invite the visitor to reach out via WhatsApp (+966 59 915 1905) or email (mutasimalkamil@gmail.com) when they want to start a project or hire Mutasim.`;
 
+const SIGNATURE_WAVE_AR = `🌊 **مع موج التكنولوجيا يا عزيزي!**
+يأخذنا يمينًا ويسارًا بسرعة كالبرق، فنختار أن **نعتلي الموجة ونقودها**… لا أن ننتظرها لتُغرقنا! 😄🚀
+**ولنُجدّف معاً نحو جزيرةٍ لا «صداع تقني» فيها** — جزيرة أنظمتها تعمل بسلاسة، ذكاؤها الاصطناعي يفهمك من نصف كلمة، وأتمتتها تنجز العمل بينما تشرب قهوتك بهدوء ☕️🏝
+ها… هل نمسك المجاذيف ونبني مشروعك القادم معاً؟ 😉
+💬 **واتساب مباشر:** https://wa.me/966599151905`;
+
+const SIGNATURE_WAVE_EN = `🌊 **Riding the tech wave, my friend!**
+It pulls us left and right like lightning, so we choose to **surf and steer the wave**… never wait for it to sink us! 😄🚀
+**Let's row together toward a zero-headache island** — where systems run smoothly, AI understands you in half a word, and automation handles the work while you sip your coffee in peace ☕️🏝
+So… ready to grab an oar and build your next project together? 😉
+💬 **Direct WhatsApp:** https://wa.me/966599151905`;
+
+function isWhereToNextQuery(text) {
+  const q = String(text || "").toLowerCase();
+  return /(إلى أين|الى اين|إلى اين|الى أين|وين رايح|رايح فين|بش مهندس|بشمهندس|موج التكنولوجيا|where to next|where are you heading)/.test(q);
+}
+
 function localFallbackReply(message, lang) {
   const q = String(message || "").toLowerCase();
   const isAr = lang === "ar" || /[\u0600-\u06FF]/.test(q);
+
+  if (isWhereToNextQuery(q)) {
+    return isAr ? SIGNATURE_WAVE_AR : SIGNATURE_WAVE_EN;
+  }
 
   if (/(contact|email|phone|whatsapp|hire|price|quote|تواصل|واتس|رقم|ايميل|إيميل|بريد|سعر|توظيف|مشروع جديد)/.test(q)) {
     return isAr
@@ -103,6 +124,14 @@ export async function POST(req) {
         { reply: lang === "ar" ? "اكتب سؤالك وسأجيبك فوراً." : "Please type your question and I'll help right away." },
         { status: 400 }
       );
+    }
+
+    if (isWhereToNextQuery(message)) {
+      const isArMsg = lang === "ar" || /[\u0600-\u06FF]/.test(message);
+      return NextResponse.json({
+        reply: isArMsg ? SIGNATURE_WAVE_AR : SIGNATURE_WAVE_EN,
+        engine: "signature",
+      });
     }
 
     const apiKey = process.env.GEMINI_API_KEY;

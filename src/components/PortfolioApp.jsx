@@ -894,18 +894,18 @@ export function PortfolioApp({ initialLang = "en" }) {
 
   const laithQuickPrompts = isAr
     ? [
+        "🧭 إلى أين يا بشمهندس معتصم؟",
         "منظومة فيجن الجودة (SFDA)",
         "منظومة عين الليث و ANPR",
         "مشاريع الروبوتات والدرونز",
         "متجر سُحب وأنظمة ERP",
-        "كيف أتواصل أو أطلب مشروع؟",
       ]
     : [
+        "🧭 Where to next, Eng. Mutasim?",
         "Al-Jawdah Vision (SFDA AI)",
         "Ayn Al-Laith Pro & ANPR",
         "Robotics & Drone projects",
         "Suhob & Enterprise ERP",
-        "How to hire or contact?",
       ];
 
   const renderLaithLine = (line) => {
@@ -2052,6 +2052,19 @@ export function PortfolioApp({ initialLang = "en" }) {
                       </button>
                     ))}
                   </div>
+
+                  <button
+                    type="button"
+                    className="laith-fun-pill"
+                    onClick={() =>
+                      sendLaithMessage(isAr ? "إلى أين يا بشمهندس معتصم؟" : "Where to next, Eng. Mutasim?")
+                    }
+                    disabled={laithBusy}
+                  >
+                    <span>🧭</span>
+                    <strong>{isAr ? "إلى أين يا بشمهندس معتصم؟" : "Where to next, Eng. Mutasim?"}</strong>
+                    <span className="lfp-wave">🌊</span>
+                  </button>
 
                   <div className="laith-quick-links">
                     <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="lql-btn wa">
