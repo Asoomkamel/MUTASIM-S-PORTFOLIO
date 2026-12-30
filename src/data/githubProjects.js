@@ -1,7 +1,41 @@
-// Complete bilingual catalog of all 35 public engineering repositories by Mutasim Makin Alkamil
+// Complete bilingual catalog of all 36 public engineering repositories by Mutasim Makin Alkamil
 // Authentic screenshots/photos extracted directly from each GitHub repository (no synthetic AI art for repos with real media)
 
 export const GITHUB_PROJECTS = [
+  // ── 4D SILICON-PHOTONICS LIDAR, AUTONOMOUS MINING & MULTIMODAL AI ──
+  {
+    repo: "rimal-4d-showcase",
+    filterTag: "robotics",
+    image: "/real-rimal4d-studio.jpg",
+    gallery: [
+      "/real-rimal4d-studio.jpg",
+      "/real-rimal4d-storm3d.jpg",
+      "/real-rimal4d-benchmarks.jpg",
+      "/real-rimal4d-optical.jpg",
+      "/real-rimal4d-multiseed.jpg",
+    ],
+    videos: [
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/rimal-4d-showcase/main/assets/media/rimal4d_demo_comparison.mp4",
+        label: "3D ToF vs. Rimal-4D 1550 nm QD-FMCW + Beat FFT & Deep IRL (8% Ramp Wake Dust)",
+        labelAr: "مقارنة حية: 3D ToF مقابل Rimal-4D 1550nm + طيف FFT وتوقعات IRL (منحدر 8%)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/rimal-4d-showcase/main/assets/media/rimal4d_sandstorm_switchback.mp4",
+        label: "Unseen 10% Blind Switchback Severe Sandstorm (1.30× Dust, 250t Trucks)",
+        labelAr: "اختبار عاصفة رملية شديدة (1.30×) على منعطف 10% غير مرئي (شاحنات 250 طن)",
+      },
+    ],
+    title: "Rimal-4D (رِمال-4D) — 4D Silicon-Photonics QD-FMCW LiDAR, 4D-DustViT & Deep MaxEnt IRL for Autonomous Desert Mining",
+    titleAr: "رِمال-4D (Rimal-4D) — التعدين الصحراوي الذاتي برادار 4D QD-FMCW LiDAR ومحول 4D-DustViT وDeep IRL",
+    category: "4D LiDAR Autonomy & Robotics Research",
+    categoryAr: "الروبوتات المستقلة ورادار 4D FMCW LiDAR",
+    tech: ["4D QD-FMCW (1550nm)", "4D-DustViT (PyTorch)", "Deep MaxEnt IRL", "ROS 2 Jazzy", "Lorenz-Mie Optics"],
+    description:
+      "Physics-grounded 4D Silicon-Photonics QD-FMCW LiDAR (1550 nm, >=30 mW, <=0.15° res, dual-return Doppler) simulation, perception & trajectory forecasting framework for desert open-pit mining (aligned with KAUST IPL & Vision 2030). Achieves 90.9% Dust F1 (+62.0% vs DSOR, p=6.8e-17), 3.22x sandstorm point recovery, 67.9±2.8% 3D Instance F1 across 5 seeds (beating SalsaNext-4D, p=0.0053), and 63.2% lower 4.0s IRL forecasting error in 1.91 ms/actor.",
+    descriptionAr:
+      "إطار بحثي ومحاكاة فيزيائية متكاملة لرادار الليزر الفوتوني رباعي الأبعاد 4D QD-FMCW (1550 nm، ≥30 mW، دقة ≤0.15°، ارتداد مزدوج ودوبلر فوري) للتعدين الصحراوي ذاتي القيادة (متوافق مع مواصفات KAUST IPL ورؤية 2030). يحقق 90.9% Dust F1 (+62.0% فوق DSOR)، استعادة 3.22× لنقاط المركبات في العواصف، 67.9±2.8% كشف أجسام 3D عبر 5 بذور (متفوقاً على SalsaNext-4D)، وخفض خطأ توقع المسار بنسبة 63.2% عبر Deep MaxEnt IRL في 1.91 ms.",
+  },
   // ── MULTIMODAL VIDEO AI & SMART TRAFFIC ──
   {
     repo: "al-jawdah-vision-showcase",

@@ -146,13 +146,57 @@ const PROJECTS = [
     repoUrl: "https://github.com/Asoomkamel/ayn-al-laith-showcase",
   },
   {
+    id: "rimal-4d",
+    title: "Rimal-4D (رِمال-4D) / 4D Silicon-Photonics QD-FMCW LiDAR & Deep MaxEnt IRL for Autonomous Desert Mining",
+    titleAr: "رِمال-4D / رادار الليزر الفوتوني 4D QD-FMCW وDeep MaxEnt IRL للتعدين الصحراوي الذاتي",
+    category: "4D LiDAR Autonomy & Robotics Research",
+    categoryAr: "القيادة الذاتية ورادار 4D FMCW LiDAR",
+    tags: ["robotics", "ai"],
+    kicker: "02 / 4D FMCW LIDAR & MINING",
+    image: "/real-rimal4d-studio.jpg",
+    gallery: [
+      "/real-rimal4d-studio.jpg",
+      "/real-rimal4d-storm3d.jpg",
+      "/real-rimal4d-benchmarks.jpg",
+      "/real-rimal4d-optical.jpg",
+      "/real-rimal4d-multiseed.jpg",
+    ],
+    videos: [
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/rimal-4d-showcase/main/assets/media/rimal4d_demo_comparison.mp4",
+        label: "3D ToF vs. Rimal-4D 1550 nm QD-FMCW + Beat FFT & Deep IRL (8% Ramp Wake Dust)",
+        labelAr: "مقارنة حية: 3D ToF مقابل Rimal-4D 1550nm + طيف FFT وتوقعات IRL (منحدر 8%)",
+      },
+      {
+        mp4: "https://raw.githubusercontent.com/Asoomkamel/rimal-4d-showcase/main/assets/media/rimal4d_sandstorm_switchback.mp4",
+        label: "Unseen 10% Blind Switchback Severe Sandstorm (1.30× Dust, 250t Trucks)",
+        labelAr: "اختبار عاصفة رملية شديدة (1.30×) على منعطف 10% غير مرئي (شاحنات 250 طن)",
+      },
+    ],
+    outcome: "90.9% Dust F1 · 3.22× Storm Recovery · 67.9% 3D F1 (5 Seeds) · 1.91 ms IRL",
+    outcomeAr: "90.9% إزالة غبار · 3.22× اختراق العاصفة · 67.9% كشف 3D (5 بذور) · 1.91 ms IRL",
+    description:
+      "Publication-grade physics simulation, 4D perception & trajectory forecasting framework modeled on KAUST IPL's 1550 nm Silicon-Photonics QD-FMCW LiDAR (>=30 mW, <=0.15° res, coherent dual-return Doppler) for autonomous desert open-pit mining. Combines exact Lorenz-Mie silicate optics (miepython), ego-compensated ground-preserving denoising (90.9% F1, +62% vs DSOR), 9-Ch 4D-DustViT (176.9K params, beating SalsaNext-4D across 5 seeds, p=0.0053), and real-time Terrain-Aware Deep MaxEnt IRL (1.91 ms/actor, -63.2% ADE vs ToF GRU) with ROS 2 Jazzy.",
+    descriptionAr:
+      "إطار بحثي ومحاكاة فيزيائية متكاملة بمستوى أوراق IEEE Q1 مصمّم على مواصفات رادار فوتونيات السيليكون 1550 nm QD-FMCW (قدرة ≥30 mW، دقة ≤0.15°، ارتداد مزدوج ودوبلر فوري) للتعدين الصحراوي الذاتي. يدمج تشتت Lorenz–Mie الدقيق، تنقية الغبار الحافظة للأرضية (90.9% Dust F1)، محول الرؤية 4D-DustViT (متفوقاً على SalsaNext-4D عبر 5 بذور، p=0.0053)، والتعلم المعزز العكسي الواعي بالمنحدرات Deep MaxEnt IRL (زمن 1.91 ms) مع جسر ROS 2 Jazzy.",
+    stack: [
+      "4D QD-FMCW (1550nm)",
+      "4D-DustViT (PyTorch)",
+      "Deep MaxEnt IRL",
+      "Lorenz-Mie Optics",
+      "ROS 2 Jazzy",
+      "5-Seed IEEE Benchmarks",
+    ],
+    repoUrl: "https://github.com/Asoomkamel/rimal-4d-showcase",
+  },
+  {
     id: "aerovtol",
     title: "AeroVTOL SAR / Autonomous Hybrid VTOL QuadPlane UAV",
     titleAr: "AeroVTOL SAR / طائرة مسيّرة هجينة للبحث والإنقاذ",
     category: "Drones & Autonomous AI",
     categoryAr: "الدرونز والذكاء الاصطناعي",
     tags: ["robotics", "ai"],
-    kicker: "02 / HYBRID VTOL UAV",
+    kicker: "03 / HYBRID VTOL UAV",
     image: "/opt-aerovtol-sar.jpg",
     gallery: ["/opt-aerovtol-sar.jpg", "/opt-aerovtol-takeoff.jpg", "/opt-aerovtol-land.jpg"],
     videos: [
@@ -193,7 +237,7 @@ const PROJECTS = [
     category: "Healthcare Robotics & AI",
     categoryAr: "روبوتات الرعاية الصحية والذكاء الاصطناعي",
     tags: ["robotics", "ai", "embedded"],
-    kicker: "03 / HUMAN-AWARE ROBOTICS",
+    kicker: "04 / HUMAN-AWARE ROBOTICS",
     image: "/opt-kinect-hospital.jpg",
     gallery: ["/opt-kinect-hospital.jpg", "/opt-kinect-live.jpg", "/opt-kinect-pose.jpg"],
     videos: [
