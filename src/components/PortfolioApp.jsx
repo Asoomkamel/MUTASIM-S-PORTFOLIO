@@ -764,9 +764,16 @@ export function PortfolioApp({ initialLang = "en" }) {
     [filter]
   );
 
+  const uniqueGithubProjects = useMemo(() => {
+    const featuredRepos = new Set(
+      PROJECTS.map((p) => (p.repoUrl || "").split("/").filter(Boolean).pop()?.toLowerCase()).filter(Boolean)
+    );
+    return GITHUB_PROJECTS.filter((p) => !featuredRepos.has((p.repo || "").toLowerCase()));
+  }, []);
+
   const visibleGithubProjects = useMemo(
-    () => (ghFilter === "all" ? GITHUB_PROJECTS : GITHUB_PROJECTS.filter((p) => p.filterTag === ghFilter)),
-    [ghFilter]
+    () => (ghFilter === "all" ? uniqueGithubProjects : uniqueGithubProjects.filter((p) => p.filterTag === ghFilter)),
+    [ghFilter, uniqueGithubProjects]
   );
 
   const PRELOADER_SHOWCASE = useMemo(
@@ -1605,19 +1612,19 @@ export function PortfolioApp({ initialLang = "en" }) {
 
         <div className="filter-row km-reveal">
           <span className="filter-count" dir="ltr">
-            VAULT / {visibleGithubProjects.length.toString().padStart(2, "0")} OF {GITHUB_PROJECTS.length} REPOS
+            VAULT / {visibleGithubProjects.length.toString().padStart(2, "0")} OF {uniqueGithubProjects.length} REPOS
           </span>
           <div className="filter-pills">
             {(isAr
               ? [
-                  ["all", `الكل (${GITHUB_PROJECTS.length})`],
+                  ["all", `الكل (${uniqueGithubProjects.length})`],
                   ["robotics", "الروبوتات والدرونز"],
                   ["enterprise", "ERP والمتاجر والويب"],
                   ["ai", "الذكاء الاصطناعي"],
                   ["embedded", "المدمجة و PLC"],
                 ]
               : [
-                  ["all", `All (${GITHUB_PROJECTS.length})`],
+                  ["all", `All (${uniqueGithubProjects.length})`],
                   ["robotics", "Robotics & Drones"],
                   ["enterprise", "ERP, E-Commerce & Web"],
                   ["ai", "AI & Data Science"],
