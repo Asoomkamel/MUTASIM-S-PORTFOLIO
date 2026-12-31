@@ -2,7 +2,7 @@
    MUTASIM MAKIN ALKAMIL — KINETIC SYSTEMS & AI ARCHITECT DESIGN SYSTEM
    Obsidian Slate + Luminous Cyan / Electric Indigo / Signal Emerald (+ Light Mode)
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root,
 html[data-theme="light"] {
@@ -66,13 +66,19 @@ body {
   margin: 0;
   color: var(--text-main);
   background: var(--bg-base);
-  font-family: 'IBM Plex Sans', 'Alexandria', sans-serif;
+  font-family: 'IBM Plex Sans', 'El Messiri', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
-[dir="rtl"] {
-  font-family: 'Alexandria', 'IBM Plex Sans', sans-serif;
+[dir="rtl"],
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] button,
+[dir="rtl"] input {
+  font-family: 'El Messiri', 'IBM Plex Sans', sans-serif;
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
@@ -3896,3 +3902,198 @@ html[data-theme="light"] .contact-loc { color: #475569; background: rgba(241, 24
   }
 }
 
+/* ==========================================================================
+   EXECUTIVE LUXURY POLISH (Portrait Preloader, Velvet Curtain, Official Icons)
+   ========================================================================== */
+.mm-preloader {
+  transition: transform 0.88s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.55s ease !important;
+}
+.mm-preloader.is-exit {
+  transform: translateY(-100%) !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.mm-pre-portrait-core {
+  position: relative;
+  width: 140px !important;
+  height: 140px !important;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 14px;
+}
+.mm-pre-dashed-orbit {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(12, 134, 200, 0.35);
+  animation: mmPreOrbitSpin 24s linear infinite;
+}
+.mm-pre-svg-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.mm-pre-svg-bg {
+  fill: none;
+  stroke: rgba(12, 134, 200, 0.14);
+  stroke-width: 2.5;
+}
+.mm-pre-svg-fg {
+  fill: none;
+  stroke: #0c86c8;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 389.56;
+  transition: stroke-dashoffset 0.1s linear;
+}
+[data-theme="dark"] .mm-pre-svg-fg { stroke: #38bdf8; }
+.mm-pre-avatar-wrap {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 14px 36px rgba(7, 27, 66, 0.2), 0 0 28px rgba(12, 134, 200, 0.18);
+  background: #eaf2fa;
+}
+[data-theme="dark"] .mm-pre-avatar-wrap {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 32px rgba(56, 189, 248, 0.25);
+}
+.mm-pre-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+.mm-pre-mono-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(12, 134, 200, 0.35);
+  box-shadow: 0 6px 14px rgba(7, 27, 66, 0.18);
+  display: grid;
+  place-items: center;
+}
+[data-theme="dark"] .mm-pre-mono-badge {
+  background: #0f172a;
+  border-color: rgba(56, 189, 248, 0.5);
+}
+.mm-pre-card.is-dim {
+  opacity: 0.86 !important;
+  filter: saturate(1.04) brightness(1.02) !important;
+}
+.mm-pre-card.is-lit {
+  opacity: 1 !important;
+  border-color: var(--pre-accent, #0c86c8) !important;
+  box-shadow: 0 0 28px color-mix(in srgb, var(--pre-accent, #0c86c8) 45%, transparent), 0 18px 36px rgba(7, 27, 66, 0.18) !important;
+}
+.mm-pre-card.is-lit .mm-pre-card-media img {
+  filter: brightness(1.08) contrast(1.05) saturate(1.1);
+}
+@keyframes mmPreOrbitSpin { to { transform: rotate(360deg); } }
+
+/* Official Brand-Colored Floating Contact Icons */
+.floating-contact-dock {
+  right: 14px !important;
+  bottom: 18px !important;
+  gap: 9px !important;
+}
+.floating-contact-dock .dock-fab {
+  width: 44px !important;
+  height: 44px !important;
+}
+.dock-fab.dock-li {
+  background: #0A66C2 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 8px 22px rgba(10, 102, 194, 0.38) !important;
+}
+.dock-fab.dock-li:hover {
+  transform: translateY(-3px) scale(1.07);
+  box-shadow: 0 12px 28px rgba(10, 102, 194, 0.55) !important;
+}
+.dock-fab.dock-wa {
+  background: #25D366 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.42) !important;
+}
+.dock-fab.dock-wa:hover {
+  transform: translateY(-3px) scale(1.07);
+  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.62) !important;
+}
+.dock-fab.dock-email {
+  background: linear-gradient(135deg, #0c86c8, #4f46e5) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: 0 8px 22px rgba(12, 134, 200, 0.38) !important;
+}
+
+/* Executive Glass Header & Card Sheen Polish */
+.site-nav {
+  backdrop-filter: blur(18px) saturate(1.45) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.45) !important;
+}
+.project-card,
+.gh-card {
+  position: relative;
+  overflow: hidden;
+}
+.project-card::after,
+.gh-card::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.24) 50%, transparent 65%);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+  transition: transform 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.project-card:hover::after,
+.gh-card:hover::after {
+  transform: translateX(160%) skewX(-18deg);
+}
+
+/* Executive Footer Official Social Row */
+.site-footer {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.sf-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.sf-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.sf-soc {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 6px 16px rgba(7, 27, 66, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.2s ease;
+}
+.sf-soc:hover {
+  transform: translateY(-3px) scale(1.08);
+  filter: brightness(1.06);
+}
+.sf-soc.sf-wa { background: #25D366; }
+.sf-soc.sf-li { background: #0A66C2; }
+.sf-soc.sf-gh { background: #181717; }
+.sf-soc.sf-mail { background: linear-gradient(135deg, #0c86c8, #4f46e5); }

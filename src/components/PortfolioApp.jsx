@@ -786,30 +786,89 @@ export function PortfolioApp({ initialLang = "en" }) {
   const dismissPreloader = () => {
     setPrePct(100);
     setPreloaderDone(true);
-    setTimeout(() => setPreloaderGone(true), 720);
+    setTimeout(() => setPreloaderGone(true), 880);
   };
 
-  // Opening Kinetic Engineering Showcase Preloader choreography
+  // Opening Kinetic Engineering Showcase Preloader choreography (4.0s smooth ease-in-out)
   useEffect(() => {
-    const start = performance.now();
-    const totalMs = 3100;
-    const rafTick = setInterval(() => {
-      const elapsed = performance.now() - start;
-      const ratio = Math.min(1, elapsed / totalMs);
-      setPrePct(Math.round(ratio * 100));
-      setPreStep(Math.min(7, Math.floor(ratio * 8)));
-    }, 50);
-    const t1 = setTimeout(() => {
-      setPrePct(100);
-      setPreloaderDone(true);
-    }, totalMs);
-    const t2 = setTimeout(() => setPreloaderGone(true), totalMs + 740);
+    const totalMs = 4000;
+    let start = null;
+    let rafId = 0;
+    let done = false;
+    const step = (now) => {
+      if (done) return;
+      if (start === null) start = now;
+      const elapsed = Math.max(0, now - start);
+      const raw = Math.max(0, Math.min(1, elapsed / totalMs));
+      const eased = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+      setPrePct(Math.round(eased * 100));
+      setPreStep(Math.max(0, Math.min(7, Math.floor(raw * 8))));
+      if (raw < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        done = true;
+        setPrePct(100);
+        setTimeout(() => {
+          setPreloaderDone(true);
+          setTimeout(() => setPreloaderGone(true), 880);
+        }, 240);
+      }
+    };
+    rafId = requestAnimationFrame(step);
+    const hardStop = setTimeout(() => {
+      if (!done) {
+        done = true;
+        setPrePct(100);
+        setPreloaderDone(true);
+        setTimeout(() => setPreloaderGone(true), 880);
+      }
+    }, 6200);
     return () => {
-      clearInterval(rafTick);
-      clearTimeout(t1);
-      clearTimeout(t2);
+      done = true;
+      cancelAnimationFrame(rafId);
+      clearTimeout(hardStop);
     };
   }, []);
+
+  // Crystal chime when Laith welcome tip pops up (with mobile/desktop autoplay unlock)
+  useEffect(() => {
+    const audioEl = document.getElementById("laithChimeAudio");
+    if (!audioEl) return;
+    let unlocked = false;
+    const unlock = () => {
+      if (unlocked) return;
+      audioEl.muted = true;
+      const p = audioEl.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          audioEl.pause();
+          audioEl.currentTime = 0;
+          audioEl.muted = false;
+          unlocked = true;
+          ["touchend", "pointerup", "click", "keydown"].forEach((ev) => window.removeEventListener(ev, unlock));
+        }).catch(() => {});
+      }
+    };
+    ["touchend", "pointerup", "click", "keydown"].forEach((ev) => window.addEventListener(ev, unlock, { passive: true }));
+    return () => {
+      ["touchend", "pointerup", "click", "keydown"].forEach((ev) => window.removeEventListener(ev, unlock));
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!preloaderDone || !laithTip || laithOpen) return;
+    const tChime = setTimeout(() => {
+      const audioEl = document.getElementById("laithChimeAudio");
+      if (!audioEl) return;
+      try {
+        audioEl.muted = false;
+        audioEl.volume = 0.8;
+        audioEl.currentTime = 0;
+        audioEl.play().catch(() => {});
+      } catch {}
+    }, 900);
+    return () => clearTimeout(tChime);
+  }, [preloaderDone, laithTip, laithOpen]);
 
   // Rotating hero specialization ticker
   useEffect(() => {
@@ -1119,13 +1178,26 @@ export function PortfolioApp({ initialLang = "en" }) {
             </div>
           </div>
 
-          {/* Central Kinetic Monogram Core */}
+          {/* Central Executive Portrait & SVG Progress Ring Core */}
           <div className="mm-pre-center">
-            <div className="mm-pre-core">
-              <div className="mm-pre-ring" />
-              <div className="mm-pre-ring r2" />
-              <div className="mm-pre-ring r3" />
-              <img src="/mutasim-monogram.png" alt="" className="mm-pre-logo" width={58} height={58} />
+            <div className="mm-pre-core mm-pre-portrait-core">
+              <span className="mm-pre-dashed-orbit" aria-hidden="true" />
+              <svg className="mm-pre-svg-ring" viewBox="0 0 140 140" aria-hidden="true">
+                <circle className="mm-pre-svg-bg" cx="70" cy="70" r="62" />
+                <circle
+                  className="mm-pre-svg-fg"
+                  cx="70"
+                  cy="70"
+                  r="62"
+                  style={{ strokeDashoffset: (389.56 * (1 - prePct / 100)).toFixed(2) }}
+                />
+              </svg>
+              <div className="mm-pre-avatar-wrap">
+                <img src="/profile.jpg" alt="Eng. Mutasim Makin Alkamil" className="mm-pre-avatar" width={108} height={108} />
+              </div>
+              <span className="mm-pre-mono-badge" aria-hidden="true">
+                <img src="/mutasim-monogram.png" alt="" width={20} height={20} />
+              </span>
             </div>
             <div className="mm-pre-meta">
               <strong className="mm-pre-title">
@@ -1133,14 +1205,14 @@ export function PortfolioApp({ initialLang = "en" }) {
               </strong>
               <span className="mm-pre-sub">
                 {isAr
-                  ? `جاري استعراض: ${PRELOADER_SHOWCASE[preStep]?.ar}`
-                  : `INITIALIZING · ${PRELOADER_SHOWCASE[preStep]?.en.toUpperCase()}`}
+                  ? `0${preStep + 1} / 08 · ${PRELOADER_SHOWCASE[preStep]?.ar}`
+                  : `0${preStep + 1} / 08 · ${PRELOADER_SHOWCASE[preStep]?.en.toUpperCase()}`}
               </span>
               <div className="mm-pre-bar-row">
                 <div className="mm-pre-bar">
                   <i style={{ transform: `scaleX(${prePct / 100})` }} />
                 </div>
-                <b className="mm-pre-pct">{prePct}%</b>
+                <b className="mm-pre-pct">{String(prePct).padStart(2, "0")}%</b>
               </div>
             </div>
           </div>
@@ -1904,8 +1976,24 @@ export function PortfolioApp({ initialLang = "en" }) {
 
       {/* FOOTER */}
       <footer className="site-footer">
-        <span>© 2026 Mutasim Makin Alkamil (معتصم مكين الكامل)</span>
-        <span className="sf-mid">RIYADH, KSA · SYSTEMS, AI &amp; ROBOTICS</span>
+        <div className="sf-left">
+          <span>© 2026 Mutasim Makin Alkamil (معتصم مكين الكامل)</span>
+          <span className="sf-mid">RIYADH, KSA · SYSTEMS, AI &amp; ROBOTICS</span>
+        </div>
+        <div className="sf-social" aria-label={isAr ? "حسابات التواصل" : "Social Links"}>
+          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="sf-soc sf-wa" aria-label="WhatsApp" title="WhatsApp +966 59 915 1905">
+            <WhatsappIcon size={18} />
+          </a>
+          <a href="https://www.linkedin.com/in/mutasim-makin-alkamil-023879282" target="_blank" rel="noreferrer" className="sf-soc sf-li" aria-label="LinkedIn" title="LinkedIn">
+            <LinkedinIcon size={16} />
+          </a>
+          <a href="https://github.com/Asoomkamel" target="_blank" rel="noreferrer" className="sf-soc sf-gh" aria-label="GitHub" title="GitHub">
+            <GithubIcon size={16} />
+          </a>
+          <a href={`mailto:${EMAIL_ADDR}`} className="sf-soc sf-mail" aria-label="Email" title={EMAIL_ADDR}>
+            <Mail size={16} />
+          </a>
+        </div>
         <a href="#top" className="sf-top">↑ {t.backTop}</a>
       </footer>
 
@@ -2293,15 +2381,27 @@ export function PortfolioApp({ initialLang = "en" }) {
         </button>
       </div>
 
-      {/* FLOATING QUICK-CONTACT STACK (WHATSAPP & EMAIL) */}
+      <audio id="laithChimeAudio" src="/audio/chime.wav" preload="auto" playsInline />
+
+      {/* FLOATING QUICK-CONTACT STACK (OFFICIAL BRAND ICONS: LINKEDIN, EMAIL & WHATSAPP) */}
       <div className="floating-contact-dock" aria-label={isAr ? "التواصل المباشر السريع" : "Quick Direct Contact"}>
+        <a
+          href="https://www.linkedin.com/in/mutasim-makin-alkamil-023879282"
+          target="_blank"
+          rel="noreferrer"
+          className="dock-fab dock-li"
+          title="LinkedIn · Mutasim Makin Alkamil"
+          aria-label={isAr ? "حساب لينكدإن" : "LinkedIn Profile"}
+        >
+          <LinkedinIcon size={19} />
+        </a>
         <a
           href={`mailto:${EMAIL_ADDR}`}
           className="dock-fab dock-email"
           title={EMAIL_ADDR}
           aria-label={isAr ? "مراسلة عبر البريد الإلكتروني" : "Send Email"}
         >
-          <Mail size={20} />
+          <Mail size={19} />
         </a>
         <a
           href={WHATSAPP_URL}
