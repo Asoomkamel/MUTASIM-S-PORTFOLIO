@@ -756,7 +756,76 @@ export function PortfolioApp({ initialLang = "en" }) {
   const [laithMsgs, setLaithMsgs] = useState([]);
   const [academicOpen, setAcademicOpen] = useState(false);
   const [activeFolder, setActiveFolder] = useState(null);
+  const [sfxOn, setSfxOn] = useState(true);
+  const uiAudioRef = useRef(null);
   const laithEndRef = useRef(null);
+
+  // Executive tactile UI sound synthesizer (crisp click + folder open chime)
+  const playUiSfx = (kind = "click") => {
+    if (!sfxOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!uiAudioRef.current) uiAudioRef.current = new AC();
+      const ctx = uiAudioRef.current;
+      const run = () => {
+        const now = ctx.currentTime;
+        if (kind === "folder") {
+          [
+            { f: 523.25, t: 0, d: 0.16, v: 0.11 },
+            { f: 783.99, t: 0.06, d: 0.24, v: 0.1 },
+          ].forEach((n) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = "sine";
+            o.frequency.setValueAtTime(n.f, now + n.t);
+            g.gain.setValueAtTime(0.0001, now + n.t);
+            g.gain.exponentialRampToValueAtTime(n.v, now + n.t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start(now + n.t);
+            o.stop(now + n.t + n.d + 0.03);
+          });
+        } else {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(760, now);
+          o.frequency.exponentialRampToValueAtTime(420, now + 0.032);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(0.085, now + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
+          o.connect(g);
+          g.connect(ctx.destination);
+          o.start(now);
+          o.stop(now + 0.045);
+        }
+      };
+      if (ctx.state === "suspended") ctx.resume().then(run).catch(() => {});
+      else run();
+    } catch {}
+  };
+
+  // Global tactile click sound + subtle visual ripple on buttons/links
+  useEffect(() => {
+    const onGlobalClick = (e) => {
+      const target = e.target?.closest?.("button, a, .ef-folder, .ef-item-card");
+      if (!target) return;
+      if (target.classList.contains("ef-folder")) playUiSfx("folder");
+      else playUiSfx("click");
+      if (typeof e.clientX === "number" && e.clientX > 0) {
+        const dot = document.createElement("span");
+        dot.className = "mm-ripple-dot";
+        dot.style.left = `${e.clientX}px`;
+        dot.style.top = `${e.clientY}px`;
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 500);
+      }
+    };
+    document.addEventListener("click", onGlobalClick, { passive: true });
+    return () => document.removeEventListener("click", onGlobalClick);
+  }, [sfxOn]);
 
   const t = COPY[lang];
   const isAr = lang === "ar";
@@ -1395,6 +1464,16 @@ export function PortfolioApp({ initialLang = "en" }) {
             >
               <Globe2 size={14} />
               <span>{isAr ? "EN" : "العربية"}</span>
+            </button>
+            <button
+              type="button"
+              className={`tool-icon-btn ${sfxOn ? "is-sound-on" : ""}`}
+              onClick={() => setSfxOn((v) => !v)}
+              aria-pressed={sfxOn}
+              aria-label={isAr ? "تشغيل أو كتم أصوات النقرات" : "Toggle UI click sounds"}
+              title={isAr ? (sfxOn ? "صوت النقرات: يعمل" : "صوت النقرات: مغلق") : (sfxOn ? "UI Sound: On" : "UI Sound: Off")}
+            >
+              <span style={{ fontSize: "15px", lineHeight: 1 }}>{sfxOn ? "♪" : "✕"}</span>
             </button>
             <button
               type="button"

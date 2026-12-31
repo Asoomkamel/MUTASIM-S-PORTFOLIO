@@ -1490,7 +1490,7 @@ html[data-theme="light"] .marquee-band { background: transparent; }
   z-index: 2;
   max-width: 1260px;
   margin: 0 auto;
-  padding: clamp(50px, 5.5vw, 82px) clamp(20px, 4vw, 48px);
+  padding: clamp(26px, 2.8vw, 40px) clamp(20px, 4vw, 48px);
 }
 .section-heading {
   display: flex;
@@ -4411,4 +4411,27 @@ html[data-theme="light"] .contact-loc { color: #475569; background: rgba(241, 24
   .ef-folder { height: 226px; }
   .ef-modal { padding: 18px; border-radius: 18px; }
   .ef-modal-grid { grid-template-columns: 1fr; }
+}
+
+/* Sound Toggle Active State & Subtle Tactile Click Ripple */
+.tool-icon-btn.is-sound-on {
+  border-color: rgba(12, 134, 200, 0.45);
+  color: var(--cyan);
+  background: var(--pill-bg);
+}
+.mm-ripple-dot {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(12, 134, 200, 0.65);
+  background: rgba(12, 134, 200, 0.14);
+  pointer-events: none;
+  z-index: 9998;
+  animation: mmClickRipple 0.48s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+@keyframes mmClickRipple {
+  from { transform: scale(0.5); opacity: 0.9; }
+  to   { transform: scale(2.8); opacity: 0; }
 }
