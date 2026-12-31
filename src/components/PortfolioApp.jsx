@@ -758,11 +758,40 @@ export function PortfolioApp({ initialLang = "en" }) {
   const [activeFolder, setActiveFolder] = useState(null);
   const [sfxOn, setSfxOn] = useState(true);
   const uiAudioRef = useRef(null);
+  const pendingArchiveRef = useRef(false);
   const laithEndRef = useRef(null);
 
-  // Executive tactile UI sound synthesizer (crisp click + folder open chime)
+  // Executive tactile UI sound engine (real studio WAV for archive/folder/chat + crisp WebAudio click)
+  const playWavById = (id, volume = 0.82) => {
+    const el = document.getElementById(id);
+    if (!el) return Promise.reject();
+    try {
+      el.muted = false;
+      el.volume = volume;
+      el.currentTime = 0;
+      const p = el.play();
+      return p && typeof p.then === "function" ? p : Promise.resolve();
+    } catch {
+      return Promise.reject();
+    }
+  };
+
   const playUiSfx = (kind = "click") => {
     if (!sfxOn) return;
+    if (kind === "archive") {
+      playWavById("archiveOpenAudio", 0.85).catch(() => {
+        pendingArchiveRef.current = true;
+      });
+      return;
+    }
+    if (kind === "folder") {
+      playWavById("folderOpenAudio", 0.82).catch(() => {});
+      return;
+    }
+    if (kind === "chat") {
+      playWavById("chatOpenAudio", 0.8).catch(() => {});
+      return;
+    }
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -770,37 +799,18 @@ export function PortfolioApp({ initialLang = "en" }) {
       const ctx = uiAudioRef.current;
       const run = () => {
         const now = ctx.currentTime;
-        if (kind === "folder") {
-          [
-            { f: 523.25, t: 0, d: 0.16, v: 0.11 },
-            { f: 783.99, t: 0.06, d: 0.24, v: 0.1 },
-          ].forEach((n) => {
-            const o = ctx.createOscillator();
-            const g = ctx.createGain();
-            o.type = "sine";
-            o.frequency.setValueAtTime(n.f, now + n.t);
-            g.gain.setValueAtTime(0.0001, now + n.t);
-            g.gain.exponentialRampToValueAtTime(n.v, now + n.t + 0.012);
-            g.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
-            o.connect(g);
-            g.connect(ctx.destination);
-            o.start(now + n.t);
-            o.stop(now + n.t + n.d + 0.03);
-          });
-        } else {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
-          o.type = "triangle";
-          o.frequency.setValueAtTime(760, now);
-          o.frequency.exponentialRampToValueAtTime(420, now + 0.032);
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.exponentialRampToValueAtTime(0.085, now + 0.005);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
-          o.connect(g);
-          g.connect(ctx.destination);
-          o.start(now);
-          o.stop(now + 0.045);
-        }
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(760, now);
+        o.frequency.exponentialRampToValueAtTime(420, now + 0.032);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(0.085, now + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(now);
+        o.stop(now + 0.045);
       };
       if (ctx.state === "suspended") ctx.resume().then(run).catch(() => {});
       else run();
@@ -813,7 +823,11 @@ export function PortfolioApp({ initialLang = "en" }) {
       const target = e.target?.closest?.("button, a, .ef-folder, .ef-item-card");
       if (!target) return;
       if (target.classList.contains("ef-folder")) playUiSfx("folder");
-      else playUiSfx("click");
+      else if (target.classList.contains("laith-drone-launcher") || target.classList.contains("lwt-body")) {
+        // Chat sound is handled when laithOpen transitions to true
+      } else {
+        playUiSfx("click");
+      }
       if (typeof e.clientX === "number" && e.clientX > 0) {
         const dot = document.createElement("span");
         dot.className = "mm-ripple-dot";
@@ -1017,45 +1031,61 @@ export function PortfolioApp({ initialLang = "en" }) {
     };
   }, []);
 
-  // Crystal chime when Laith welcome tip pops up (with mobile/desktop autoplay unlock)
+  // Mobile/desktop autoplay unlock for all studio WAV audio elements
   useEffect(() => {
-    const audioEl = document.getElementById("laithChimeAudio");
-    if (!audioEl) return;
+    const ids = ["archiveOpenAudio", "folderOpenAudio", "chatOpenAudio", "laithChimeAudio"];
     let unlocked = false;
     const unlock = () => {
       if (unlocked) return;
-      audioEl.muted = true;
-      const p = audioEl.play();
-      if (p && typeof p.then === "function") {
-        p.then(() => {
-          audioEl.pause();
-          audioEl.currentTime = 0;
-          audioEl.muted = false;
-          unlocked = true;
-          ["touchend", "pointerup", "click", "keydown"].forEach((ev) => window.removeEventListener(ev, unlock));
-        }).catch(() => {});
-      }
+      unlocked = true;
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === "archiveOpenAudio" && pendingArchiveRef.current && sfxOn) {
+          pendingArchiveRef.current = false;
+          el.muted = false;
+          el.volume = 0.85;
+          el.currentTime = 0;
+          el.play().catch(() => {});
+          return;
+        }
+        el.muted = true;
+        const p = el.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            el.pause();
+            el.currentTime = 0;
+            el.muted = false;
+          }).catch(() => {});
+        }
+      });
+      ["pointerdown", "touchend", "pointerup", "click", "keydown"].forEach((ev) => window.removeEventListener(ev, unlock));
     };
-    ["touchend", "pointerup", "click", "keydown"].forEach((ev) => window.addEventListener(ev, unlock, { passive: true }));
+    ["pointerdown", "touchend", "pointerup", "click", "keydown"].forEach((ev) => window.addEventListener(ev, unlock, { passive: true }));
     return () => {
-      ["touchend", "pointerup", "click", "keydown"].forEach((ev) => window.removeEventListener(ev, unlock));
+      ["pointerdown", "touchend", "pointerup", "click", "keydown"].forEach((ev) => window.removeEventListener(ev, unlock));
     };
-  }, []);
+  }, [sfxOn]);
+
+  // Play Hybrid Archive Open sound right when page preloader completes
+  useEffect(() => {
+    if (!preloaderDone || !sfxOn) return;
+    playUiSfx("archive");
+  }, [preloaderDone]);
+
+  // Play Chat Open sound when Laith AI Chat drawer opens
+  useEffect(() => {
+    if (!laithOpen || !sfxOn) return;
+    playUiSfx("chat");
+  }, [laithOpen]);
 
   useEffect(() => {
-    if (!preloaderDone || !laithTip || laithOpen) return;
+    if (!preloaderDone || !laithTip || laithOpen || !sfxOn) return;
     const tChime = setTimeout(() => {
-      const audioEl = document.getElementById("laithChimeAudio");
-      if (!audioEl) return;
-      try {
-        audioEl.muted = false;
-        audioEl.volume = 0.8;
-        audioEl.currentTime = 0;
-        audioEl.play().catch(() => {});
-      } catch {}
-    }, 900);
+      playWavById("laithChimeAudio", 0.72).catch(() => {});
+    }, 1200);
     return () => clearTimeout(tChime);
-  }, [preloaderDone, laithTip, laithOpen]);
+  }, [preloaderDone, laithTip, laithOpen, sfxOn]);
 
   // Rotating hero specialization ticker
   useEffect(() => {
@@ -2493,6 +2523,9 @@ export function PortfolioApp({ initialLang = "en" }) {
         </button>
       </div>
 
+      <audio id="archiveOpenAudio" src="/audio/archive-open.wav" preload="auto" playsInline />
+      <audio id="folderOpenAudio" src="/audio/folder-open.wav" preload="auto" playsInline />
+      <audio id="chatOpenAudio" src="/audio/chat-open.wav" preload="auto" playsInline />
       <audio id="laithChimeAudio" src="/audio/chime.wav" preload="auto" playsInline />
 
       {/* FLOATING QUICK-CONTACT STACK (OFFICIAL BRAND ICONS: LINKEDIN, EMAIL & WHATSAPP) */}
