@@ -1533,10 +1533,6 @@ export function PortfolioApp({ initialLang = "en" }) {
           <p className="hero-lede h-anim d4">{t.heroLede}</p>
 
           <div className="hero-actions h-anim d5">
-            <a className="button button-primary" href="#work">
-              <span>{t.exploreWork}</span>
-              <ArrowUpRight size={16} />
-            </a>
             <button
               type="button"
               className="button button-academic"
@@ -1550,18 +1546,10 @@ export function PortfolioApp({ initialLang = "en" }) {
               <WhatsappIcon size={17} />
               <span>{isAr ? "واتساب مباشر" : "WhatsApp"}</span>
             </a>
-            <a className="button button-glass" href={`mailto:${EMAIL_ADDR}`}>
-              <Mail size={15} />
-              <span>{isAr ? "إيميل" : "Email"}</span>
-            </a>
             <a className="button button-glass" href="/Mutasim_Makin_CV_Reordered.pdf" target="_blank" rel="noreferrer">
               <Download size={15} />
               <span>{t.downloadCv}</span>
             </a>
-            <button type="button" className="button button-glass" onClick={handleCopyEmail}>
-              <Copy size={14} />
-              <span>{t.copyEmail}</span>
-            </button>
           </div>
         </div>
 
