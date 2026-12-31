@@ -9,7 +9,7 @@ export const metadata = {
     template: '%s | Mutasim Makin Alkamil (معتصم مكين الكامل)',
   },
   description:
-    'Official portfolio of Mutasim Makin Alkamil (معتصم مكين الكامل), Saudi Council of Engineers (SCE) Accredited Computer & Control Engineer in Riyadh, Saudi Arabia (1st in class, 90%). Professionally specialized in Software Engineering, Artificial Intelligence (AI), E-Commerce (Laravel, Nuxt.js, Vue.js, MySQL), Intelligent Automation, Robotics (ROS 2), Drones (UAVs), Enterprise ERP, and Technical SEO & GEO.',
+    'Official portfolio of Mutasim Makin Alkamil (معتصم مكين الكامل), Saudi Council of Engineers (SCE) Accredited Computer & Control Engineer in Riyadh, Saudi Arabia (1st in class, 90%). Professionally specialized in Web Design & Full-Stack Development (designer & developer of suhob.sa), Software Engineering, Artificial Intelligence (AI), E-Commerce (Laravel, Nuxt.js, Vue.js, MySQL), Intelligent Automation, Robotics (ROS 2), Drones (UAVs), Enterprise ERP, and Technical SEO & GEO.',
   keywords: [
     'Mutasim Makin Alkamil',
     'معتصم مكين الكامل',
@@ -30,6 +30,10 @@ export const metadata = {
     'خبير تحسين محركات البحث SEO',
     'خبير تحسين ظهور المتاجر والصفحات GEO',
     'Laravel E-Commerce Developer',
+    'Web Design & UI/UX Development',
+    'تصميم وتطوير المواقع الإلكترونية',
+    'مصمم ومطور متجر سحب suhob.sa',
+    'Suhob Store Designer & Developer',
     'Nuxt.js Storefront',
     'Vue.js Admin Dashboard',
     'MySQL Database Architecture',

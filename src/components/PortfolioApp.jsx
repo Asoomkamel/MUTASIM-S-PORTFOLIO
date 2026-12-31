@@ -59,12 +59,14 @@ const EMAIL_ADDR = "mutasimalkamil@gmail.com";
 
 const ROLE_TICKER = {
   en: [
+    "Web Design & E-Commerce (Creator of suhob.sa)",
     "Multi-Agent Robotics & ROS 2",
     "Enterprise ERP & Laravel / Nuxt",
     "Applied AI, PyTorch & Local RAG",
     "Technical SEO & GEO Architecture",
   ],
   ar: [
+    "تصميم وتطوير المواقع والمتاجر (مصمم ومطوّر سُحب suhob.sa)",
     "الروبوتات متعددة الوكلاء و ROS 2",
     "أنظمة ERP والمتاجر (Laravel / Nuxt)",
     "الذكاء الاصطناعي و PyTorch و RAG",
@@ -289,22 +291,22 @@ const PROJECTS = [
   },
   {
     id: "suhob",
-    title: "SuhobERP & Soullight / Enterprise Operations & Commerce",
-    titleAr: "SuhobERP / منظومة عمليات مؤسسية ومتجر إلكتروني",
-    category: "Enterprise & Full-Stack",
-    categoryAr: "الأنظمة المؤسسية والمتاجر",
+    title: "Suhob (suhob.sa) & SuhobERP / Full Website Design, E-Commerce & ERP",
+    titleAr: "متجر سُحب (suhob.sa) و SuhobERP / تصميم وتطوير كامل للمتجر والمنظومة",
+    category: "Web Design, E-Commerce & ERP",
+    categoryAr: "تصميم المواقع والمتاجر وأنظمة ERP",
     tags: ["enterprise", "commerce", "web"],
-    kicker: "02 / ENTERPRISE ECOSYSTEM",
+    kicker: "02 / WEB DESIGN & ENTERPRISE ECOSYSTEM",
     image: "/suhob-products-lineup.jpg",
     gallery: ["/suhob-products-lineup.jpg", "/suhob-hero2.png"],
     liveUrl: "https://suhob.sa/",
     liveLabel: "suhob.sa",
-    outcome: "5,500+ items · Live GPS Dispatch · Arabic RTL",
-    outcomeAr: "5,500+ صنف · تتبع GPS لحظي · عربي RTL",
+    outcome: "Designed & Built suhob.sa · 5,500+ items · Live GPS Dispatch",
+    outcomeAr: "تصميم وتطوير suhob.sa بالكامل · 5,500+ صنف · تتبع GPS",
     description:
-      "A production multi-portal ecosystem: Laravel 12 REST API backend, Arabic RTL Nuxt 3 storefront with live autocomplete search, and a Vue 3 operations dashboard with real-time technician GPS tracking.",
+      "Designed and engineered end-to-end (UI/UX web design + full-stack architecture): custom Arabic RTL Nuxt 3 storefront (suhob.sa) with live autocomplete search, Laravel 12 REST API backend, and a Vue 3 operations dashboard with real-time technician GPS tracking.",
     descriptionAr:
-      "منظومة إنتاجية متكاملة متعددة البوابات: واجهة برمجية Laravel 12، متجر Nuxt 3 عربي فائق السرعة، ولوحة عمليات Vue 3 مع تتبع حي للفنيين عبر GPS.",
+      "تصميم وتطوير كامل من الصفر (تصميم واجهات UI/UX وهوية الويب + تطوير المتجر والمنظومة الخلفية): متجر سُحب (suhob.sa) بـ Nuxt 3 عربي فائق السرعة، وواجهة برمجية Laravel 12، ولوحة عمليات Vue 3 مع تتبع حي للفنيين عبر GPS.",
     stack: ["Laravel 12", "Vue 3", "Nuxt 3 (SSR)", "MySQL 8.0", "Tailwind RTL", "Docker", "Android"],
     repoUrl: "https://github.com/Asoomkamel/suhob-ecommerce-architecture",
   },
@@ -448,7 +450,7 @@ const COPY = {
     heroTitleEm: "intelligent systems",
     heroTitleB: "& high-impact products.",
     heroLede:
-      "Mutasim Makin Alkamil (معتصم مكين الكامل) — 1st-in-class Computer & Control Engineer in Riyadh. Building scalable E-Commerce & Enterprise ERP (Laravel · Nuxt · Vue · MySQL), Technical SEO & GEO growth engines, Applied AI/RAG, Autonomous Robotics (ROS 2), Drones, and Industrial Automation.",
+      "Mutasim Makin Alkamil (معتصم مكين الكامل) — 1st-in-class Computer & Control Engineer in Riyadh. Designing & developing high-converting Websites, E-Commerce & Enterprise ERP (creator of suhob.sa — Laravel · Nuxt · Vue · MySQL), Technical SEO & GEO growth engines, Applied AI/RAG, Autonomous Robotics (ROS 2), Drones, and Industrial Automation.",
     exploreWork: "Explore Work",
     downloadCv: "Download CV",
     copyEmail: "Copy Email",
@@ -564,7 +566,7 @@ const COPY = {
     heroTitleEm: "الأنظمة الذكية",
     heroTitleB: "والمنتجات الرقمية المؤثرة.",
     heroLede:
-      "المهندس معتصم مكين الكامل — مهندس حاسوب وتحكم في الرياض (الأول على الدفعة بنسبة 90%). متخصص في بناء المتاجر الإلكترونية وأنظمة ERP المؤسسية (Laravel · Nuxt · Vue · MySQL)، وخبير SEO و GEO، والذكاء الاصطناعي و RAG، والروبوتات (ROS 2)، والدرونز والأتمتة الصناعية.",
+      "المهندس معتصم مكين الكامل — مهندس حاسوب وتحكم في الرياض (الأول على الدفعة بنسبة 90%). متخصص في تصميم وتطوير المواقع التعريفية والمتاجر الإلكترونية وأنظمة ERP المؤسسية (مصمم ومطوّر متجر سُحب suhob.sa بـ Laravel · Nuxt · Vue · MySQL)، وخبير SEO و GEO، والذكاء الاصطناعي و RAG، والروبوتات (ROS 2)، والدرونز والأتمتة الصناعية.",
     exploreWork: "استكشف المشاريع",
     downloadCv: "تحميل السيرة الذاتية",
     copyEmail: "نسخ البريد",
