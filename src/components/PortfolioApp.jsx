@@ -755,6 +755,7 @@ export function PortfolioApp({ initialLang = "en" }) {
   const [laithBusy, setLaithBusy] = useState(false);
   const [laithMsgs, setLaithMsgs] = useState([]);
   const [academicOpen, setAcademicOpen] = useState(false);
+  const [activeFolder, setActiveFolder] = useState(null);
   const laithEndRef = useRef(null);
 
   const t = COPY[lang];
@@ -777,6 +778,114 @@ export function PortfolioApp({ initialLang = "en" }) {
     () => (ghFilter === "all" ? uniqueGithubProjects : uniqueGithubProjects.filter((p) => p.filterTag === ghFilter)),
     [ghFilter, uniqueGithubProjects]
   );
+
+  // Organize ALL 40 unique projects into 5 clean Interactive 3D Engineering Folders (Option B)
+  const projectFolders = useMemo(() => {
+    const RESEARCH_REPOS = new Set([
+      "mars-ros2-research-paper",
+      "hospital-management-system-with-java-data-structure-and-algorithm-main",
+      "google-maps-api-tester",
+      "who-will-win-the-million-project",
+    ]);
+    const normalizeGh = (gh) => ({
+      id: `gh-${gh.repo}`,
+      isFlagship: false,
+      title: gh.title,
+      titleAr: gh.titleAr || gh.title,
+      category: gh.category,
+      categoryAr: gh.categoryAr || gh.category,
+      kicker: `GITHUB // ${gh.category.toUpperCase()}`,
+      repo: gh.repo,
+      image: gh.image,
+      gallery: gh.gallery || (gh.image ? [gh.image] : []),
+      videos: gh.videos || [],
+      description: gh.description,
+      descriptionAr: gh.descriptionAr || gh.description,
+      outcome: `Open Source · ${gh.tech.slice(0, 3).join(" · ")}`,
+      outcomeAr: `مستودع مفتوح · ${gh.tech.slice(0, 3).join(" · ")}`,
+      stack: gh.tech,
+      repoUrl: `https://github.com/Asoomkamel/${gh.repo}`,
+      filterTag: gh.filterTag,
+    });
+    const featured = PROJECTS.map((p) => ({ ...p, isFlagship: true }));
+    const ghNorm = uniqueGithubProjects.map(normalizeGh);
+
+    const aiItems = [
+      ...featured.filter((p) => ["ayn-al-laith", "rag"].includes(p.id)),
+      ...ghNorm.filter((g) => g.filterTag === "ai" && !RESEARCH_REPOS.has(g.repo.toLowerCase())),
+    ];
+    const roboticsItems = [
+      ...featured.filter((p) => ["rimal-4d", "aerovtol", "kinect-hospital", "mars"].includes(p.id)),
+      ...ghNorm.filter((g) => g.filterTag === "robotics" && !RESEARCH_REPOS.has(g.repo.toLowerCase())),
+    ];
+    const enterpriseItems = [
+      ...featured.filter((p) => ["suhob", "golden"].includes(p.id)),
+      ...ghNorm.filter((g) => g.filterTag === "enterprise" && !RESEARCH_REPOS.has(g.repo.toLowerCase())),
+    ];
+    const embeddedItems = [
+      ...featured.filter((p) => p.id === "embedded"),
+      ...ghNorm.filter((g) => g.filterTag === "embedded" && !RESEARCH_REPOS.has(g.repo.toLowerCase())),
+    ];
+    const researchItems = ghNorm.filter((g) => RESEARCH_REPOS.has(g.repo.toLowerCase()));
+
+    return [
+      {
+        id: "ai",
+        num: "01",
+        en: "AI, Vision & RAG",
+        ar: "الذكاء الاصطناعي والرؤية الحاسوبية",
+        subEn: "On-Premises Video AI, SFDA Hygiene, ANPR & Local RAG",
+        subAr: "عين الليث Pro، فيجن الجودة SFDA، البحث البصري و RAG المحلي",
+        theme: "ef-emerald",
+        previews: ["/real-ayn-al-laith.jpg", "/real-jawdah-workbench.jpg", "/real-rag-ui.jpg"],
+        items: aiItems,
+      },
+      {
+        id: "robotics",
+        num: "02",
+        en: "Robotics, Drones & LiDAR",
+        ar: "الروبوتات والدرونز والأنظمة الذاتية",
+        subEn: "Rimal-4D LiDAR, AeroVTOL UAV, MARS Fleet & Hospital Robot",
+        subAr: "رِمال-4D، طائرة AeroVTOL، أسطول MARS، وروبوت المستشفى",
+        theme: "ef-sapphire",
+        previews: ["/opt-aerovtol-sar.jpg", "/opt-mars-hero-banner.jpg", "/opt-kinect-hospital.jpg"],
+        items: roboticsItems,
+      },
+      {
+        id: "enterprise",
+        num: "03",
+        en: "Web Design, E-Commerce & ERP",
+        ar: "تصميم المواقع والمتاجر وأنظمة ERP",
+        subEn: "Suhob (suhob.sa), Field-Service ERP, Omnichannel AI & Themes",
+        subAr: "متجر سُحب suhob.sa، أنظمة ERP، التجارة الإلكترونية والثيمات",
+        theme: "ef-indigo",
+        previews: ["/suhob-products-lineup.jpg", "/proj-security-erp.jpg", "/suhob-hero2.png"],
+        items: enterpriseItems,
+      },
+      {
+        id: "embedded",
+        num: "04",
+        en: "Embedded, IoT & Siemens PLC",
+        ar: "الأنظمة المدمجة والأتمتة الصناعية",
+        subEn: "Smart Fuel IoT, Solar Tracker, Airport PLC & 8-Bit CPU",
+        subAr: "محطة الوقود الذكية، متتبع الشمس، أتمتة PLC والآلات الكهربائية",
+        theme: "ef-amber",
+        previews: ["/real-fuel-iot.jpg", "/real-solar-tracker.jpg", "/real-electrical-machinery.jpg"],
+        items: embeddedItems,
+      },
+      {
+        id: "research",
+        num: "05",
+        en: "Research & Software Tools",
+        ar: "الأبحاث والأدوات البرمجية",
+        subEn: "USTJET Peer-Reviewed Paper (DOI), Java DSA & Developer Tools",
+        subAr: "الورقة البحثية المحكّمة USTJET، أنظمة Java وأدوات المطورين",
+        theme: "ef-rose",
+        previews: ["/real-mars-dashboard.jpg", "/proj-hospital-java.jpg", "/real-gmaps-tester.jpg"],
+        items: researchItems,
+      },
+    ];
+  }, [uniqueGithubProjects]);
 
   const PRELOADER_SHOWCASE = useMemo(
     () => [
@@ -1508,205 +1617,64 @@ export function PortfolioApp({ initialLang = "en" }) {
         </div>
       </section>
 
-      {/* 01. FEATURED PROJECTS BENTO SHOWCASE */}
+      {/* 01. INTERACTIVE 3D ENGINEERING FOLDERS (ALL 40 PROJECTS ORGANIZED CLEANLY) */}
       <section className="work-section section-pad" id="work">
+        <span id="github-projects" style={{ position: "relative", top: "-90px" }} aria-hidden="true" />
         <SectionHead
           index={t.workIndex}
-          label={t.workLabel}
-          titleA={t.workTitleA}
-          titleEm={t.workTitleEm}
-          desc={t.workDesc}
+          label={isAr ? "مجلدات المشاريع الهندسية" : "Engineering Project Folders"}
+          titleA={isAr ? "جميع الأعمال في" : "All projects in"}
+          titleEm={isAr ? "5 مجلدات تفاعلية" : "5 interactive folders"}
+          desc={
+            isAr
+              ? `تم تنظيم جميع المشاريع (${PROJECTS.length + uniqueGithubProjects.length} مشروعاً فريداً بدون تكرار) داخل 5 مجلدات ثلاثية الأبعاد حسب التخصص — انقر على أي مجلد لاستعراض مشاريعه وفيديوهاته.`
+              : `All ${PROJECTS.length + uniqueGithubProjects.length} unique engineering builds organized cleanly into 5 interactive 3D domain folders — click any folder to inspect its live demos, videos, and source links.`
+          }
         />
 
-        <div className="filter-row km-reveal">
-          <span className="filter-count" dir="ltr">
-            INDEX / {visibleProjects.length.toString().padStart(2, "0")} SYSTEMS
-          </span>
-          <div className="filter-pills">
-            {t.filters.map(([key, label]) => (
+        <div className="ef-grid">
+          {projectFolders.map((folder, idx) => {
+            const videoCount = folder.items.filter((it) => it.videos && it.videos.length > 0).length;
+            return (
               <button
+                key={folder.id}
                 type="button"
-                className={filter === key ? "active" : ""}
-                key={key}
-                onClick={() => setFilter(key)}
+                className={`ef-folder km-reveal ${folder.theme}`}
+                style={{ "--km-delay": `${idx * 75}ms` }}
+                onClick={() => setActiveFolder(folder)}
+                aria-label={`${isAr ? folder.ar : folder.en} (${folder.items.length})`}
               >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="projects-grid">
-          {visibleProjects.map((project, index) => (
-            <article
-              className={`project-card km-reveal ${index === 0 ? "project-featured" : ""}`}
-              style={{ "--km-delay": `${Math.min(index * 85, 320)}ms` }}
-              key={`${filter}-${project.id}`}
-              onClick={() => openProject(project)}
-              onPointerMove={handleCardSpotlight}
-              onPointerLeave={handleCardReset}
-              tabIndex={0}
-              onKeyDown={(e) => e.key === "Enter" && openProject(project)}
-            >
-              <div className="project-image">
-                <img
-                  src={project.image}
-                  alt={`${project.title} by Mutasim Makin Alkamil`}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="project-kicker">{project.kicker}</span>
-                {project.videos && project.videos.length > 0 && (
-                  <span className="video-badge">
-                    <Play size={11} fill="currentColor" />
-                    <span>{isAr ? "فيديو تجريبي" : "Live Demo"}</span>
-                  </span>
-                )}
-                <span className="project-arrow" aria-hidden="true">
-                  <ArrowUpRight size={18} />
+                <span className="ef-back" aria-hidden="true">
+                  <span className="ef-tab">{folder.num}</span>
                 </span>
-              </div>
-              <div className="project-body">
-                <div className="project-meta">
-                  <span className="pm-cat">{isAr ? project.categoryAr : project.category}</span>
-                  <span className="pm-out">{isAr ? project.outcomeAr : project.outcome}</span>
-                </div>
-                <h3>{isAr ? project.titleAr : project.title}</h3>
-                <p>{isAr ? project.descriptionAr : project.description}</p>
-                <div className="stack-pills">
-                  {project.stack.map((tech) => (
-                    <span key={tech}>{tech}</span>
+                <span className="ef-peeks" aria-hidden="true">
+                  {folder.previews.map((src, pi) => (
+                    <span key={src} className={`ef-peek p${pi + 1}`}>
+                      <img src={src} alt="" loading="lazy" decoding="async" />
+                    </span>
                   ))}
-                </div>
-                <div className="card-footer-row">
-                  <span className="card-cta-hint">
-                    {t.inspectCase} <ArrowUpRight size={14} />
-                  </span>
-                  {project.liveUrl && (
-                    <a
-                      className="card-live-link"
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <Globe2 size={13} />
-                      <span dir="ltr">{project.liveLabel || "Live Site"}</span>
-                      <ExternalLink size={12} />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 02. GITHUB ENGINEERING VAULT */}
-      <section className="github-section section-pad" id="github-projects">
-        <SectionHead
-          index={t.ghIndex}
-          label={t.ghLabel}
-          titleA={t.ghTitleA}
-          titleEm={t.ghTitleEm}
-          desc={t.ghDesc}
-        />
-
-        <div className="filter-row km-reveal">
-          <span className="filter-count" dir="ltr">
-            VAULT / {visibleGithubProjects.length.toString().padStart(2, "0")} OF {uniqueGithubProjects.length} REPOS
-          </span>
-          <div className="filter-pills">
-            {(isAr
-              ? [
-                  ["all", `الكل (${uniqueGithubProjects.length})`],
-                  ["robotics", "الروبوتات والدرونز"],
-                  ["enterprise", "ERP والمتاجر والويب"],
-                  ["ai", "الذكاء الاصطناعي"],
-                  ["embedded", "المدمجة و PLC"],
-                ]
-              : [
-                  ["all", `All (${uniqueGithubProjects.length})`],
-                  ["robotics", "Robotics & Drones"],
-                  ["enterprise", "ERP, E-Commerce & Web"],
-                  ["ai", "AI & Data Science"],
-                  ["embedded", "Embedded & PLC"],
-                ]
-            ).map(([key, label]) => (
-              <button
-                type="button"
-                className={ghFilter === key ? "active" : ""}
-                key={key}
-                onClick={() => setGhFilter(key)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="github-projects-grid">
-          {visibleGithubProjects.map((project, idx) => (
-            <article
-              className="github-project-card km-reveal"
-              style={{ "--km-delay": `${Math.min((idx % 3) * 60, 180)}ms` }}
-              key={`${ghFilter}-${project.repo}`}
-              onClick={() => openGithubProject(project)}
-              onPointerMove={handleCardSpotlight}
-              onPointerLeave={handleCardReset}
-              tabIndex={0}
-              onKeyDown={(e) => e.key === "Enter" && openGithubProject(project)}
-            >
-              <div className="github-project-image">
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={`${isAr ? project.titleAr : project.title} — Mutasim Makin Alkamil`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <div className="gh-code-poster" aria-hidden="true">
-                    <div className="gh-cp-dots"><i /><i /><i /></div>
-                    <span className="gh-cp-cat">{isAr ? project.categoryAr : project.category}</span>
-                    <code className="gh-cp-slug" dir="ltr">Asoomkamel / {project.repo}</code>
-                    <div className="gh-cp-tags">
-                      {project.tech.slice(0, 3).map((tg) => (
-                        <span key={tg}>{tg}</span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {project.videos && project.videos.length > 0 && (
-                  <span className="video-badge gh-vbadge">
-                    <Play size={11} fill="currentColor" />
-                    <span>{isAr ? "تشغيل الفيديو" : "Play Demo"}</span>
-                  </span>
-                )}
-                <a
-                  className="github-project-open"
-                  href={`https://github.com/Asoomkamel/${project.repo}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <GithubIcon size={14} /> {t.openRepo} <ArrowUpRight size={14} />
-                </a>
-              </div>
-              <div className="github-project-body">
-                <span className="github-project-category">
-                  {isAr ? project.categoryAr : project.category}
                 </span>
-                <h3>{isAr ? project.titleAr : project.title}</h3>
-                <p>{isAr ? project.descriptionAr : project.description}</p>
-                <div className="stack-pills compact">
-                  {project.tech.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
+                <span className="ef-front">
+                  <span className="ef-front-top">
+                    <span className="ef-count-pill">
+                      {folder.items.length} {isAr ? "مشروع" : "Projects"}
+                    </span>
+                    {videoCount > 0 && (
+                      <span className="ef-vid-pill">
+                        <Play size={10} fill="currentColor" />
+                        <span>{videoCount} {isAr ? "فيديو" : "Demos"}</span>
+                      </span>
+                    )}
+                    <span className="ef-open-arrow" aria-hidden="true">
+                      <ArrowUpRight size={16} />
+                    </span>
+                  </span>
+                  <strong className="ef-title">{isAr ? folder.ar : folder.en}</strong>
+                  <span className="ef-sub">{isAr ? folder.subAr : folder.subEn}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -2005,6 +1973,74 @@ export function PortfolioApp({ initialLang = "en" }) {
         </div>
         <a href="#top" className="sf-top">↑ {t.backTop}</a>
       </footer>
+
+      {/* INTERACTIVE 3D FOLDER GALLERY ROOM MODAL */}
+      {activeFolder && (
+        <div className="ef-modal-backdrop" onClick={() => setActiveFolder(null)}>
+          <div className="ef-modal" role="dialog" aria-modal="true" aria-label={isAr ? activeFolder.ar : activeFolder.en} onClick={(e) => e.stopPropagation()}>
+            <div className="ef-modal-head">
+              <div>
+                <span className="ef-modal-kicker" dir="ltr">FOLDER {activeFolder.num} · {activeFolder.items.length} PROJECTS</span>
+                <h3>{isAr ? activeFolder.ar : activeFolder.en}</h3>
+                <p>{isAr ? activeFolder.subAr : activeFolder.subEn}</p>
+              </div>
+              <button type="button" className="ef-modal-close" onClick={() => setActiveFolder(null)} aria-label={isAr ? "إغلاق المجلد" : "Close folder"}>
+                <X size={18} />
+                <span>{isAr ? "كل المجلدات" : "All Folders"}</span>
+              </button>
+            </div>
+            <div className="ef-modal-grid">
+              {activeFolder.items.map((item) => (
+                <article
+                  key={item.id}
+                  className={`ef-item-card ${item.isFlagship ? "is-flagship" : ""}`}
+                  onClick={() => openProject(item, true)}
+                  tabIndex={0}
+                  onKeyDown={(e) => e.key === "Enter" && openProject(item, true)}
+                >
+                  <div className="ef-item-media">
+                    {item.image ? (
+                      <img src={item.image} alt={isAr ? item.titleAr : item.title} loading="lazy" decoding="async" />
+                    ) : (
+                      <div className="gh-code-poster" aria-hidden="true">
+                        <div className="gh-cp-dots"><i /><i /><i /></div>
+                        <span className="gh-cp-cat">{isAr ? item.categoryAr : item.category}</span>
+                        <code className="gh-cp-slug" dir="ltr">{item.repo || item.id}</code>
+                      </div>
+                    )}
+                    {item.isFlagship && (
+                      <span className="ef-flag-badge">★ {isAr ? "مشروع رائد" : "Flagship"}</span>
+                    )}
+                    {item.videos && item.videos.length > 0 && (
+                      <span className="video-badge">
+                        <Play size={11} fill="currentColor" />
+                        <span>{isAr ? "فيديو HD" : "HD Video"}</span>
+                      </span>
+                    )}
+                  </div>
+                  <div className="ef-item-body">
+                    <h4>{isAr ? item.titleAr : item.title}</h4>
+                    <p>{isAr ? item.descriptionAr : item.description}</p>
+                    <div className="stack-pills compact">
+                      {(item.stack || []).slice(0, 4).map((tg) => (
+                        <span key={tg}>{tg}</span>
+                      ))}
+                    </div>
+                    <div className="ef-item-foot">
+                      <span className="card-cta-hint">{t.inspectCase} <ArrowUpRight size={13} /></span>
+                      {item.liveUrl && (
+                        <a className="card-live-link" href={item.liveUrl} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
+                          <Globe2 size={12} /> <span dir="ltr">{item.liveLabel || "Live"}</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* EXECUTIVE 2-COLUMN CASE-STUDY MODAL */}
       {selected && (
